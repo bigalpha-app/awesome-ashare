@@ -1,0 +1,50 @@
+---
+import { getSiteStats } from '@/lib/data'
+import { withBase } from '@/lib/url'
+
+const stats = getSiteStats()
+---
+
+<footer class="mt-16 border-t border-[var(--border)] bg-[var(--surface)]">
+  <div class="mx-auto max-w-[1440px] px-4 py-8 sm:px-6">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between text-xs text-[var(--ink-muted)]">
+      <div class="space-y-1">
+        <p class="font-medium text-[var(--ink-secondary)]">
+          Awesome A-Share · A股量化与金融开源生态导航
+        </p>
+        <p>
+          收录 {stats.total} 个精选开源项目（源自
+          <a
+            href="https://github.com/stars/clong365/lists/%E9%87%8F%E5%8C%96"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="underline hover:text-[var(--accent)]"
+          >
+            clong365/lists/量化
+          </a>
+          人工精校与持续同步），仅供量化研究与技术选型参考，不构成任何投资建议。
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-4 shrink-0">
+        <a href={withBase('/')} class="hover:text-[var(--accent)]">全量目录</a>
+        <a href={withBase('/ecosystem/')} class="hover:text-[var(--accent)]">生态图谱</a>
+        <a
+          href="https://github.com/bigalpha-app/awesome-ashare"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-[var(--accent)]"
+        >
+          GitHub 仓库
+        </a>
+        <a
+          href="https://github.com/bigalpha-app/awesome-ashare/issues"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-[var(--accent)]"
+        >
+          提交项目 / 勘误
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>

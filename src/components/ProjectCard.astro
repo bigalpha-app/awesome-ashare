@@ -1,0 +1,183 @@
+---
+import {
+  ACTIVITY_LABELS,
+  categoryMap,
+  formatStars,
+  LANGUAGE_COLORS,
+  MARKET_LABELS,
+} from '@/lib/data'
+import type { Project } from '@/lib/types'
+import { withBase } from '@/lib/url'
+
+interface Props {
+  project: Project
+  showCategoryBadge?: boolean
+  interactiveTags?: boolean
+}
+
+const { project, showCategoryBadge = false, interactiveTags = false } = Astro.props
+
+const marketMeta = MARKET_LABELS[project.market]
+const activityLabel = ACTIVITY_LABELS[project.activity]
+const langColor = LANGUAGE_COLORS[project.language] ?? '#8B949E'
+const categoryObj = categoryMap.get(project.category)
+
+const searchBlob = [
+  project.repo,
+  project.summary,
+  project.rawDescription,
+  project.subcategory,
+  project.language,
+  project.tags.join(' '),
+  project.topics.join(' '),
+  project.note ?? '',
+]
+  .join(' ')
+  .toLowerCase()
+---
+
+<article
+  class:list={[
+    'project-card card-surface group relative flex flex-col rounded-lg p-4',
+    project.isArchived && 'opacity-75',
+  ]}
+  data-project-card
+  data-repo={project.repo}
+  data-name={project.name.toLowerCase()}
+  data-category={project.category}
+  data-market={project.market}
+  data-language={project.language}
+  data-activity={project.activity}
+  data-archived={project.isArchived ? 'true' : 'false'}
+  data-featured={project.featured ? 'true' : 'false'}
+  data-audited={project.note ? 'true' : 'false'}
+  data-stars={String(project.stars)}
+  data-pushed={project.pushedAt}
+  data-tags={project.tags.join('|')}
+  data-search={searchBlob}
+>
+  <!-- Top row: Repo identity + Star counter -->
+  <div class="flex items-start justify-between gap-3">
+    <div class="min-w-0 flex-1">
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <a
+          href={project.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-semibold text-[0.95rem] leading-snug text-[var(--ink)] hover:text-[var(--accent)] transition-colors break-all"
+        >
+          <span class="text-[var(--ink-muted)] font-normal">{project.owner}/</span>{project.name}
+        </a>
+        <button
+          type="button"
+          class="copy-repo-btn opacity-0 group-hover:opacity-100 focus:opacity-100 inline-flex items-center justify-center rounded p-1 text-[var(--ink-muted)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)] transition-all cursor-pointer"
+          data-copy-repo={project.repo}
+          title={`复制 ${project.repo}`}
+          aria-label={`复制仓库名 ${project.repo}`}
+        >
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+          </svg>
+        </button>
+      </div>
+      <div class="mt-1 flex flex-wrap items-center gap-1.5 text-[0.72rem]">
+        <span class:list={['inline-flex items-center rounded px-1.5 py-0.5 font-medium', `pill-market-${project.market}`]}>
+          {marketMeta.short}
+        </span>
+        {project.featured && (
+          <span class="inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 font-medium bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent-border)]">
+            精选
+          </span>
+        )}
+        <span class:list={['inline-flex items-center rounded px-1.5 py-0.5 font-medium', `pill-status-${project.activity}`]}>
+          {activityLabel}
+        </span>
+        {showCategoryBadge && categoryObj && (
+          <a
+            href={withBase(`/category/${categoryObj.slug}/`)}
+            class="inline-flex items-center rounded px-1.5 py-0.5 text-[var(--ink-muted)] bg-[var(--surface-subtle)] hover:text-[var(--accent)] transition-colors"
+          >
+            {categoryObj.name}
+          </a>
+        )}
+      </div>
+    </div>
+
+    <a
+      href={`${project.url}/stargazers`}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="shrink-0 inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface-subtle)] px-2 py-1 text-xs font-mono-num font-medium text-[var(--ink)] hover:border-[var(--accent-border)] hover:text-[var(--accent)] transition-colors"
+      title={`${project.stars.toLocaleString()} Stars`}
+    >
+      <svg class="h-3.5 w-3.5 text-amber-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+      </svg>
+      <span>{formatStars(project.stars)}</span>
+    </a>
+  </div>
+
+  <!-- Chinese editorial summary -->
+  <p class="mt-2.5 text-[0.845rem] leading-relaxed text-[var(--ink-secondary)] flex-1">
+    {project.summary}
+  </p>
+
+  <!-- Optional engineering audit note -->
+  {project.note && (
+    <div class="audit-note mt-2.5 rounded-r-md px-2.5 py-2 text-[0.76rem] leading-relaxed text-[var(--ink-secondary)]">
+      <span class="font-semibold text-[var(--accent)] mr-1">实测注解</span>
+      <span>{project.note}</span>
+    </div>
+  )}
+
+  <!-- Footer: tags + metadata -->
+  <div class="mt-3 pt-2.5 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-[0.73rem] text-[var(--ink-muted)]">
+    <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+      {project.tags.slice(0, 4).map((tag) =>
+        interactiveTags ? (
+          <button
+            type="button"
+            data-tag-trigger={tag}
+            class="rounded bg-[var(--surface-subtle)] px-1.5 py-0.5 text-[0.72rem] text-[var(--ink-secondary)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+          >
+            #{tag}
+          </button>
+        ) : (
+          <span class="rounded bg-[var(--surface-subtle)] px-1.5 py-0.5 text-[0.72rem] text-[var(--ink-secondary)]">
+            #{tag}
+          </span>
+        ),
+      )}
+    </div>
+
+    <div class="flex items-center gap-3 shrink-0 font-mono-num">
+      <span class="inline-flex items-center gap-1.5" title={`主语言：${project.language}`}>
+        <span
+          class="inline-block h-2 w-2 rounded-full"
+          style={`background-color: ${langColor};`}
+        />
+        <span>{project.language}</span>
+      </span>
+      <span title={`最近提交：${project.pushedAt}`}>
+        {project.pushedAt.slice(0, 7)}
+      </span>
+      {project.homepage && (
+        <a
+          href={project.homepage}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[var(--ink-muted)] hover:text-[var(--accent)] transition-colors"
+          title="项目主页 / 文档"
+          aria-label={`${project.name} 项目主页`}
+        >
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+            <polyline points="15 3 21 3 21 9" />
+            <line x1="10" x2="21" y1="14" y2="3" />
+          </svg>
+        </a>
+      )}
+    </div>
+  </div>
+</article>

@@ -1,0 +1,124 @@
+[
+  {
+    "slug": "data-feeds",
+    "name": "行情数据与协议",
+    "enName": "Data & Feeds",
+    "icon": "database",
+    "description": "通达信 7709 协议多语言实现、免费 A 股行情接口 SDK、本地数据湖、Level2 数据与自动化采集管线。",
+    "subcategories": [
+      "通达信（TDX）协议与解析",
+      "A 股综合行情 SDK",
+      "本地数据湖与采集管线",
+      "同花顺 / 雪球 / 全球行情源"
+    ]
+  },
+  {
+    "slug": "backtest-engines",
+    "name": "回测与实盘交易框架",
+    "enName": "Backtest & Trading Engines",
+    "icon": "cpu",
+    "description": "国产与国际开源回测引擎、事件驱动与向量化交易系统，以及 MiniQMT、PTrade、CTP 等实盘柜台接口。",
+    "subcategories": [
+      "国产 / A 股全流程框架",
+      "券商实盘与柜台接口",
+      "国际通用回测与执行引擎",
+      "跨市场 / 加密引擎参考"
+    ]
+  },
+  {
+    "slug": "ai-agents",
+    "name": "AI Agent 与智能投研",
+    "enName": "AI Agents & Research",
+    "icon": "bot",
+    "description": "基于 LLM 与多智能体协同的股票深度投研、辩论决策、盘中盯盘与全自动分析工作台。",
+    "subcategories": [
+      "多智能体投研辩论框架",
+      "A 股 AI 盯盘与自动化分析",
+      "全球 AI 投研与自主交易 Agent"
+    ]
+  },
+  {
+    "slug": "skills-mcp",
+    "name": "Agent Skills 与金融 MCP",
+    "enName": "Skills & Financial MCP",
+    "icon": "puzzle",
+    "description": "面向 Claude Code、Codex、Cursor 等 AI 编程助手的标准化金融 MCP Server 与量化投研 Agent Skills。",
+    "subcategories": [
+      "金融数据 MCP Server",
+      "A 股量化与复盘 Skills",
+      "机构方法论与产业链投研 Skills",
+      "通用金融 Agent Skills 生态"
+    ]
+  },
+  {
+    "slug": "factors-ml",
+    "name": "因子工程、ML 与金融大模型",
+    "enName": "Factors, ML & Foundation Models",
+    "icon": "brain",
+    "description": "K 线与时序基础模型（Kronos/TimesFM）、Qlib 与 RD-Agent 因子挖掘、强化学习交易与机器学习基础设施。",
+    "subcategories": [
+      "金融时序与 K 线基础模型",
+      "因子库、清洗与自动化挖掘",
+      "强化学习与传统 ML 建模"
+    ]
+  },
+  {
+    "slug": "ashare-workflows",
+    "name": "A 股选股、复盘与特色生态",
+    "enName": "A-Share Workflows & Alpha",
+    "icon": "flame",
+    "description": "贴合 A 股实战的短线情绪周期、连板龙虎榜、形态选股、可转债/基金估值工具以及完整的缠论开源生态。",
+    "subcategories": [
+      "短线情绪、复盘与龙虎榜",
+      "形态扫描与策略选股",
+      "缠论（缠中说禅）专题",
+      "可转债、基金与基本面工具"
+    ]
+  },
+  {
+    "slug": "indicators-risk",
+    "name": "技术指标、组合优化与风控",
+    "enName": "Indicators, Portfolio & Risk",
+    "icon": "sliders",
+    "description": "通达信/麦语言指标公式移植、TA-Lib 与多语言技术指标库、绩效归因、组合优化与独立风控组件。",
+    "subcategories": [
+      "技术指标与公式移植",
+      "绩效归因与组合优化",
+      "独立风控与资金管理"
+    ]
+  },
+  {
+    "slug": "terminals-viz",
+    "name": "金融终端与可视化",
+    "enName": "Terminals & Visualization",
+    "icon": "monitor",
+    "description": "开源类彭博金融终端、多资产行情大屏、HTML5/WebAssembly K 线与高性能流式数据可视化组件。",
+    "subcategories": [
+      "开源金融终端与行情大屏",
+      "K 线图表与数据可视化底座"
+    ]
+  },
+  {
+    "slug": "news-sentiment",
+    "name": "舆情监控与资讯雷达",
+    "enName": "News, Sentiment & Macro",
+    "icon": "radio",
+    "description": "全球宏观地缘态势、A 股产业链新闻提炼、全网热榜聚合、市场情绪分析与证券知识图谱。",
+    "subcategories": [
+      "宏观与全网财经资讯雷达",
+      "市场情绪与证券知识图谱"
+    ]
+  },
+  {
+    "slug": "learning-awesome",
+    "name": "量化学习、研报复现与导航",
+    "enName": "Learning & Awesome Lists",
+    "icon": "book",
+    "description": "券商金工研报复现、量化交易开源教材与数学指南、策略语料库以及权威 Awesome 资源索引。",
+    "subcategories": [
+      "金工研报复现与实战语料",
+      "量化入门教材与开源书",
+      "权威 Awesome 导航索引"
+    ]
+  }
+]

@@ -1,0 +1,100 @@
+{
+  "title": "开源量化平台正交选型维度",
+  "subtitle": "引擎架构、信号方法论与实盘能力互相独立，按正交维度定位开源量化项目",
+  "dimensions": [
+    {
+      "code": "A",
+      "name": "引擎架构（回测怎么跑）",
+      "options": [
+        { "label": "向量化", "desc": "矩阵/数组全序列并行，参数扫描极快，但难以表达复杂路径依赖状态", "examples": ["polakowo/vectorbt", "eliasswu/AlphaPurify"] },
+        { "label": "事件驱动", "desc": "逐 Bar / 逐 Tick 回调，贴近真实撮合与实盘订单生命周期，速度相对较慢", "examples": ["vnpy/vnpy", "mementum/backtrader", "nautechsystems/nautilus_trader", "khscience/OSkhQuant"] },
+        { "label": "研究流 / 混合", "desc": "特征与因子截面向量化计算，再交由规则化撮合器或组合层回测", "examples": ["qusong0627/QuantMind", "akfamily/akquant", "fasiondog/hikyuu"] }
+      ]
+    },
+    {
+      "code": "B",
+      "name": "信号方法论（Alpha 从哪来）",
+      "options": [
+        { "label": "截面多因子 / ML", "desc": "全市场横截面中性化打分与定期轮动，侧重 IC/IR 与样本外防过拟合验证", "examples": ["microsoft/RD-Agent", "JustinF8/qlib-factor-zoo", "stefan-jansen/alphalens-reloaded"] },
+        { "label": "技术指标 / 形态 / 缠论", "desc": "基于价格衍生指标、K 线形态或缠论笔段中枢的择时信号", "examples": ["waditu/czsc", "Vespa314/chan.py", "khscience/OSkhQuant", "mpquant/MyTT"] },
+        { "label": "LLM 多智能体与事件驱动", "desc": "融合公告、研报、龙虎榜与舆情的多 Agent 推理与辩论决策", "examples": ["TauricResearch/TradingAgents", "hsliuping/TradingAgents-CN", "simonlin1212/TradingAgents-astock"] },
+        { "label": "基础模型 / 强化学习", "desc": "K 线预训练模型或 DRL 策略梯度直接输出仓位与预测分布", "examples": ["shiyu-coder/Kronos", "google-research/timesfm", "AI4Finance-Foundation/FinRL"] }
+      ]
+    },
+    {
+      "code": "C",
+      "name": "回测与实盘闭环",
+      "options": [
+        { "label": "纯研究 / 回测", "desc": "专注历史回测、因子检验与绩效归因，不直接对接交易柜台", "examples": ["polakowo/vectorbt", "kernc/backtesting.py", "khscience/OSkhQuant", "ranaroussi/quantstats"] },
+        { "label": "A 股实盘 / 柜台适配", "desc": "支持 MiniQMT、PTrade、CTP 期货或同花顺客户端自动化报单", "examples": ["vnpy/vnpy", "quant-king299/EasyXT", "kay-ou/ptradeAPI", "openctp/openctp", "shidenggui/easytrader"] },
+        { "label": "多市场自动化执行", "desc": "内置多券商/交易所适配器与低延迟实盘风控引擎", "examples": ["nautechsystems/nautilus_trader", "QuantConnect/Lean", "Lumiwealth/lumibot"] }
+      ]
+    }
+  ],
+  "benchmarkMatrix": [
+    {
+      "repo": "vnpy/vnpy",
+      "engine": "事件驱动",
+      "signal": "用户自写 / CTA / 组合",
+      "live": "成熟（CTP / 股票多柜台）",
+      "market": "期货为主 / A股",
+      "deploy": "本地库 + PyQt 桌面"
+    },
+    {
+      "repo": "fasiondog/hikyuu",
+      "engine": "C++ 混合 / 高速",
+      "signal": "用户自写 / 系统化择时",
+      "live": "支持实盘扩展",
+      "market": "A股",
+      "deploy": "C++ / Python 库"
+    },
+    {
+      "repo": "akfamily/akquant",
+      "engine": "Rust + Python 混合",
+      "signal": "用户自写 / 因子与择时",
+      "live": "研究为主",
+      "market": "A股 / 多资产",
+      "deploy": "本地库"
+    },
+    {
+      "repo": "khscience/OSkhQuant",
+      "engine": "事件驱动（本地 DuckDB）",
+      "signal": "技术指标 / 缠论",
+      "live": "无（v2.2+ 纯回测）",
+      "market": "A股",
+      "deploy": "PyQt5 桌面 GUI"
+    },
+    {
+      "repo": "nautechsystems/nautilus_trader",
+      "engine": "Rust 确定性事件驱动",
+      "signal": "用户自写 / 高频与多资产",
+      "live": "生产级自动实盘",
+      "market": "多资产 / 加密",
+      "deploy": "Rust / Python 库"
+    },
+    {
+      "repo": "polakowo/vectorbt",
+      "engine": "Numba 向量化",
+      "signal": "参数扫描 / 批量策略研究",
+      "live": "无（纯研究）",
+      "market": "多资产",
+      "deploy": "Python 库"
+    },
+    {
+      "repo": "mementum/backtrader",
+      "engine": "事件驱动",
+      "signal": "用户自写 / 经典指标",
+      "live": "历史集成多已过时",
+      "market": "多资产（A股零原生）",
+      "deploy": "Python 库"
+    },
+    {
+      "repo": "shiyu-coder/Kronos",
+      "engine": "无（K 线预测基座模型）",
+      "signal": "OHLCV 自回归形态预测",
+      "live": "无（需外接回测）",
+      "market": "多资产（45+ 交易所）",
+      "deploy": "PyTorch 模型库"
+    }
+  ]
+}

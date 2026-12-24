@@ -1,0 +1,240 @@
+---
+import { ACTIVITY_LABELS, formatStars, projectMap, tdxLineage } from '@/lib/data'
+import { withBase } from '@/lib/url'
+
+interface Props {
+  compact?: boolean
+}
+
+const { compact = false } = Astro.props
+
+function getRepoUrl(repo: string): string {
+  return projectMap.get(repo)?.url ?? `https://github.com/${repo}`
+}
+
+function getRepoStars(repo: string): string {
+  const s = projectMap.get(repo)?.stars
+  return typeof s === 'number' ? formatStars(s) : ''
+}
+---
+
+<section class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 shadow-xs">
+  <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between border-b border-[var(--border)] pb-4">
+    <div>
+      <span class="inline-flex items-center rounded bg-[var(--accent-soft)] px-2 py-0.5 text-[0.72rem] font-semibold text-[var(--accent)] border border-[var(--accent-border)]">
+        数据层血缘图谱
+      </span>
+      <h2 class="mt-2 text-lg sm:text-xl font-semibold tracking-tight text-[var(--ink)]">
+        {tdxLineage.title}
+      </h2>
+      <p class="mt-1 text-sm text-[var(--ink-secondary)]">
+        {tdxLineage.subtitle}
+      </p>
+    </div>
+    {compact && (
+      <a
+        href={withBase('/ecosystem/')}
+        class="shrink-0 text-xs font-medium text-[var(--accent)] hover:underline"
+      >
+        查看完整生态图谱与平台选型 →
+      </a>
+    )}
+  </div>
+
+  <!-- Architectural SVG Lineage Flow -->
+  <div class="mt-5 overflow-x-auto rounded-lg border border-[var(--border)] bg-[var(--bg)] p-4">
+    <svg
+      viewBox="0 0 980 310"
+      class="w-full min-w-[720px] h-auto"
+      role="img"
+      aria-label="通达信 7709 协议三大开源技术路线血缘关系图"
+    >
+      <defs>
+        <marker id="arrow-tdx" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--border-strong)" />
+        </marker>
+      </defs>
+
+      <!-- Track 1 background -->
+      <rect x="10" y="10" width="960" height="86" rx="8" fill="var(--surface)" stroke="var(--border)" />
+      <text x="26" y="34" fill="var(--ink-muted)" font-size="11" font-weight="600">路线一 · pytdx Python 经典谱系</text>
+
+      <!-- pytdx -->
+      <g>
+        <rect x="26" y="44" width="180" height="40" rx="6" fill="var(--surface-subtle)" stroke="var(--border-strong)" stroke-dasharray="4 3" />
+        <text x="38" y="61" fill="var(--ink)" font-size="12.5" font-weight="600" font-family="var(--font-mono)">rainx/pytdx</text>
+        <text x="38" y="76" fill="var(--ink-muted)" font-size="10.5">Python · 逆向起点（已归档）</text>
+      </g>
+      <line x1="206" y1="64" x2="262" y2="64" stroke="var(--border-strong)" stroke-width="1.6" marker-end="url(#arrow-tdx)" />
+      <!-- tdxpy bridge -->
+      <g>
+        <rect x="268" y="48" width="110" height="32" rx="6" fill="var(--bg)" stroke="var(--border)" />
+        <text x="282" y="68" fill="var(--ink-secondary)" font-size="11.5" font-family="var(--font-mono)">tdxpy (fork)</text>
+      </g>
+      <path d="M 378 64 L 424 64" stroke="var(--border-strong)" stroke-width="1.6" marker-end="url(#arrow-tdx)" />
+      <!-- mootdx -->
+      <g>
+        <rect x="430" y="44" width="215" height="40" rx="6" fill="var(--surface)" stroke="var(--border-strong)" />
+        <text x="442" y="61" fill="var(--ink)" font-size="12.5" font-weight="600" font-family="var(--font-mono)">mootdx/mootdx</text>
+        <text x="442" y="76" fill="var(--ink-muted)" font-size="10.5">Python 高层封装 · 2024 停更</text>
+      </g>
+      <path d="M 378 64 C 402 64, 660 22, 696 44" fill="none" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="3 2" marker-end="url(#arrow-tdx)" />
+      <!-- tdxrs -->
+      <g>
+        <rect x="690" y="44" width="260" height="40" rx="6" fill="var(--accent-soft)" stroke="var(--accent-border)" />
+        <text x="702" y="61" fill="var(--accent)" font-size="12.5" font-weight="600" font-family="var(--font-mono)">jiangtaovan/tdxrs</text>
+        <text x="702" y="76" fill="var(--ink-secondary)" font-size="10.5">Rust + PyO3 高性能兼容实现</text>
+      </g>
+
+      <!-- Track 2 background -->
+      <rect x="10" y="108" width="960" height="86" rx="8" fill="var(--surface)" stroke="var(--border)" />
+      <text x="26" y="132" fill="var(--ink-muted)" font-size="11" font-weight="600">路线二 · injoyai/tdx 现代 Go / Rust 谱系</text>
+
+      <!-- injoyai/tdx -->
+      <g>
+        <rect x="26" y="142" width="215" height="40" rx="6" fill="var(--accent-soft)" stroke="var(--accent-border)" />
+        <text x="38" y="159" fill="var(--accent)" font-size="12.5" font-weight="600" font-family="var(--font-mono)">injoyai/tdx</text>
+        <text x="38" y="174" fill="var(--ink-secondary)" font-size="10.5">Go 独立逆向基石 · v1/v2 活跃</text>
+      </g>
+      <line x1="241" y1="162" x2="314" y2="162" stroke="var(--border-strong)" stroke-width="1.6" marker-end="url(#arrow-tdx)" />
+      <!-- tdx-api -->
+      <g>
+        <rect x="320" y="142" width="245" height="40" rx="6" fill="var(--surface)" stroke="var(--border-strong)" />
+        <text x="332" y="159" fill="var(--ink)" font-size="12.5" font-weight="600" font-family="var(--font-mono)">oficcejo/tdx-api</text>
+        <text x="332" y="174" fill="var(--ink-muted)" font-size="10.5">Go REST 30+ 端点 · Docker 服务</text>
+      </g>
+      <path d="M 241 162 C 275 162, 580 120, 622 142" fill="none" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-tdx)" />
+      <!-- eltdx -->
+      <g>
+        <rect x="615" y="142" width="335" height="40" rx="6" fill="var(--accent-soft)" stroke="var(--accent-border)" />
+        <text x="627" y="159" fill="var(--accent)" font-size="12.5" font-weight="600" font-family="var(--font-mono)">electkismet/eltdx</text>
+        <text x="627" y="174" fill="var(--ink-secondary)" font-size="10.5">启发后独立实现 · Rust+Python · 质量标杆 + MCP</text>
+      </g>
+
+      <!-- Track 3 background -->
+      <rect x="10" y="206" width="960" height="94" rx="8" fill="var(--surface)" stroke="var(--border)" />
+      <text x="26" y="230" fill="var(--ink-muted)" font-size="11" font-weight="600">路线三 · 独立逆向与垂直场景方案（零代码继承，各具极致专长）</text>
+
+      <!-- gotdx -->
+      <g>
+        <rect x="26" y="242" width="215" height="46" rx="6" fill="var(--accent-soft)" stroke="var(--accent-border)" />
+        <text x="38" y="260" fill="var(--accent)" font-size="12.5" font-weight="600" font-family="var(--font-mono)">bensema/gotdx</text>
+        <text x="38" y="276" fill="var(--ink-secondary)" font-size="10.5">Go · 50+ 命令覆盖王者 + F10</text>
+      </g>
+      <!-- tdx2db -->
+      <g>
+        <rect x="256" y="242" width="215" height="46" rx="6" fill="var(--surface)" stroke="var(--border-strong)" />
+        <text x="268" y="260" fill="var(--ink)" font-size="12.5" font-weight="600" font-family="var(--font-mono)">jing2uo/tdx2db</text>
+        <text x="268" y="276" fill="var(--ink-muted)" font-size="10.5">Go · 30s 极速建本地 DuckDB</text>
+      </g>
+      <!-- easy-tdx -->
+      <g>
+        <rect x="486" y="242" width="225" height="46" rx="6" fill="var(--surface)" stroke="var(--border-strong)" />
+        <text x="498" y="260" fill="var(--ink)" font-size="12.5" font-weight="600" font-family="var(--font-mono)">yanwei99521/easy-tdx</text>
+        <text x="498" y="276" fill="var(--ink-muted)" font-size="10.5">Python · 行情 + 离线 + MyTT</text>
+      </g>
+      <!-- xmtdx & reload_rustdx -->
+      <g>
+        <rect x="726" y="242" width="224" height="46" rx="6" fill="var(--surface)" stroke="var(--border-strong)" />
+        <text x="738" y="260" fill="var(--ink)" font-size="12" font-weight="600" font-family="var(--font-mono)">xmtdx / reload_rustdx</text>
+        <text x="738" y="276" fill="var(--ink-muted)" font-size="10.5">零依赖 Py 客户端 · Rust 离线解析</text>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Detailed lineage cards (only on full view) -->
+  {!compact && (
+    <div class="mt-5 grid gap-4 lg:grid-cols-3">
+      {tdxLineage.lineages.map((track) => (
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--bg)] p-4">
+          <h3 class="text-sm font-semibold text-[var(--ink)]">{track.name}</h3>
+          <p class="mt-1 text-xs text-[var(--ink-muted)] leading-relaxed">{track.description}</p>
+          <ul class="mt-3 space-y-2.5">
+            {track.nodes.map((node) => (
+              <li class="rounded-md border border-[var(--border)] bg-[var(--surface)] p-2.5 text-xs">
+                <div class="flex items-center justify-between gap-2">
+                  <a
+                    href={getRepoUrl(node.repo)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="font-mono-num font-semibold text-[var(--ink)] hover:text-[var(--accent)]"
+                  >
+                    {node.repo}
+                  </a>
+                  <span class:list={['rounded px-1.5 py-0.5 text-[0.68rem] font-medium', `pill-status-${node.status}`]}>
+                    {ACTIVITY_LABELS[node.status]}
+                  </span>
+                </div>
+                <div class="mt-1 flex items-center gap-2 text-[0.72rem] text-[var(--ink-muted)] font-mono-num">
+                  <span>{node.role}</span>
+                  <span>·</span>
+                  <span>{node.lang}</span>
+                  {getRepoStars(node.repo) && (
+                    <>
+                      <span>·</span>
+                      <span>★ {getRepoStars(node.repo)}</span>
+                    </>
+                  )}
+                </div>
+                <p class="mt-1.5 text-[0.75rem] leading-relaxed text-[var(--ink-secondary)]">
+                  {node.highlight}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  )}
+
+  <!-- Capability Comparison Matrix -->
+  <div class="mt-5 overflow-x-auto">
+    <table class="w-full min-w-[680px] border-collapse text-left text-xs">
+      <thead>
+        <tr class="border-b border-[var(--border-strong)] text-[var(--ink-muted)]">
+          <th class="py-2.5 pr-4 font-semibold">开源项目</th>
+          <th class="py-2.5 pr-4 font-semibold">语言</th>
+          <th class="py-2.5 pr-4 font-semibold">协议覆盖</th>
+          <th class="py-2.5 pr-3 font-semibold text-center">财务/F10</th>
+          <th class="py-2.5 pr-3 font-semibold text-center">集合竞价</th>
+          <th class="py-2.5 pr-4 font-semibold">对外形态</th>
+          <th class="py-2.5 font-semibold">最佳适用场景</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-[var(--border)]">
+        {tdxLineage.matrix.map((row) => (
+          <tr class="hover:bg-[var(--surface-hover)] transition-colors">
+            <td class="py-2.5 pr-4 font-mono-num font-semibold text-[var(--ink)] whitespace-nowrap">
+              <a
+                href={getRepoUrl(row.repo)}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-[var(--accent)]"
+              >
+                {row.repo}
+              </a>
+            </td>
+            <td class="py-2.5 pr-4 text-[var(--ink-secondary)] whitespace-nowrap">{row.lang}</td>
+            <td class="py-2.5 pr-4 text-[var(--ink-secondary)] whitespace-nowrap">{row.commands}</td>
+            <td class="py-2.5 pr-3 text-center font-mono-num">
+              {row.f10Finance ? (
+                <span class="text-emerald-600 dark:text-emerald-400 font-semibold">✓</span>
+              ) : (
+                <span class="text-[var(--ink-muted)]">—</span>
+              )}
+            </td>
+            <td class="py-2.5 pr-3 text-center font-mono-num">
+              {row.callAuction ? (
+                <span class="text-emerald-600 dark:text-emerald-400 font-semibold">✓</span>
+              ) : (
+                <span class="text-[var(--ink-muted)]">—</span>
+              )}
+            </td>
+            <td class="py-2.5 pr-4 text-[var(--ink-secondary)] whitespace-nowrap">{row.mcpOrRest}</td>
+            <td class="py-2.5 text-[var(--ink-secondary)]">{row.bestFor}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>

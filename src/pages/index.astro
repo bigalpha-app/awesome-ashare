@@ -1,0 +1,397 @@
+---
+import CategoryIcon from '@/components/CategoryIcon.astro'
+import ProjectCard from '@/components/ProjectCard.astro'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { categories, getCategoryCounts, getSiteStats, projects, QUICK_TAGS } from '@/lib/data'
+import { withBase } from '@/lib/url'
+
+const stats = getSiteStats()
+const catCounts = getCategoryCounts()
+const topLangs = stats.topLanguages.filter((item) => item.count >= 2)
+---
+
+<BaseLayout
+  title="Awesome A-Share — A股与量化金融开源生态精选"
+  description={`收录 ${stats.total} 个精选 A 股与量化金融开源项目：通达信协议、免费行情数据湖、回测实盘框架、AI 投研 Agent、金融 MCP 与 Agent Skills、缠论与短线复盘工具全栈导航。`}
+  activeNav="home"
+>
+  <!-- Hero Strip -->
+  <section class="border-b border-[var(--border)] bg-[var(--surface)]">
+    <div class="mx-auto max-w-[1440px] px-4 py-7 sm:px-6 sm:py-8">
+      <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 rounded-md border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2.5 py-1 text-xs font-medium text-[var(--accent)]">
+            <span class="h-1.5 w-1.5 rounded-full bg-[var(--accent)]"></span>
+            <span>数据驱动 · 人工精校 · 持续同步</span>
+          </div>
+          <h1 class="mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-[var(--ink)]">
+            A 股量化开源生态精选目录
+          </h1>
+          <p class="mt-2 text-sm sm:text-[0.94rem] leading-relaxed text-[var(--ink-secondary)]">
+            围绕中国 A 股实战工程链路，系统整理 <strong class="font-mono-num text-[var(--ink)]">{stats.total}</strong> 个高质量开源项目：覆盖通达信 7709 协议、本地数据湖、回测与实盘柜台、AI 多智能体投研、金融 MCP / Agent Skills 与短线复盘生态。
+          </p>
+        </div>
+
+        <!-- Telemetry KPI Strip -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 shrink-0">
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5">
+            <div class="text-[0.7rem] text-[var(--ink-muted)]">精选开源项目</div>
+            <div class="mt-0.5 text-lg font-bold font-mono-num text-[var(--ink)]">{stats.total}</div>
+          </div>
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5">
+            <div class="text-[0.7rem] text-[var(--ink-muted)]">A 股直连生态</div>
+            <div class="mt-0.5 text-lg font-bold font-mono-num text-[var(--accent)]">{stats.ashareDirect}</div>
+          </div>
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5">
+            <div class="text-[0.7rem] text-[var(--ink-muted)]">近半年活跃</div>
+            <div class="mt-0.5 text-lg font-bold font-mono-num text-[var(--ink)]">{stats.activeCount}</div>
+          </div>
+          <a
+            href={withBase('/ecosystem/')}
+            class="rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3.5 py-2.5 hover:border-[var(--accent)] transition-colors"
+          >
+            <div class="text-[0.7rem] text-[var(--accent)]">实测注解 / 图谱</div>
+            <div class="mt-0.5 text-lg font-bold font-mono-num text-[var(--accent)] flex items-center gap-1">
+              <span>{stats.auditedCount}</span>
+              <span class="text-xs font-normal">篇 →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Global Search Input -->
+      <div class="mt-5 relative max-w-3xl">
+        <div class="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-[var(--ink-muted)]">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+        </div>
+        <input
+          id="explorer-search"
+          type="search"
+          autocomplete="off"
+          placeholder="搜索项目名、中文简介、通达信、MCP、QMT、缠论、Kronos、DuckDB..."
+          class="w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] py-2.5 pl-10 pr-20 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent)] focus:bg-[var(--surface)] transition-colors"
+        />
+        <div class="absolute inset-y-0 right-2.5 flex items-center gap-1.5">
+          <button
+            id="clear-search-btn"
+            type="button"
+            class="hidden rounded px-1.5 py-0.5 text-xs text-[var(--ink-muted)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)] cursor-pointer"
+          >
+            清空
+          </button>
+          <span class="kbd-hint hidden sm:inline-block" title="按 / 快速聚焦搜索框">/</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Workspace: Sidebar + Filterable Grid -->
+  <div class="mx-auto max-w-[1440px] px-4 py-6 sm:px-6">
+    <div class="flex flex-col gap-6 lg:flex-row lg:items-start">
+      <!-- Desktop Sticky Category Sidebar -->
+      <aside class="hidden lg:block w-64 shrink-0 sticky top-[calc(var(--header-h)+1.25rem)] max-h-[calc(100vh-var(--header-h)-2.5rem)] overflow-y-auto pr-1">
+        <div class="text-[0.72rem] font-semibold uppercase tracking-wider text-[var(--ink-muted)] px-2.5 mb-2">
+          十大领域分类
+        </div>
+        <nav class="space-y-0.5" aria-label="项目分类筛选">
+          <button
+            type="button"
+            data-cat-btn="all"
+            aria-pressed="true"
+            class="cat-nav-item is-active w-full flex items-center justify-between gap-2 rounded-md px-2.5 py-2 text-left text-[0.83rem] transition-colors cursor-pointer"
+          >
+            <span class="flex items-center gap-2 min-w-0">
+              <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="7" height="7" x="3" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="14" rx="1" />
+                <rect width="7" height="7" x="3" y="14" rx="1" />
+              </svg>
+              <span class="truncate">全部项目</span>
+            </span>
+            <span data-cat-count class="font-mono-num text-xs opacity-75 shrink-0">{stats.total}</span>
+          </button>
+
+          {categories.map((cat) => (
+            <div
+              data-cat-btn={cat.slug}
+              role="button"
+              tabindex="0"
+              aria-pressed="false"
+              class="cat-nav-item group w-full flex items-center justify-between gap-1.5 rounded-md px-2.5 py-2 text-left text-[0.83rem] transition-colors cursor-pointer"
+            >
+              <span class="flex items-center gap-2 min-w-0">
+                <CategoryIcon name={cat.icon} class="h-4 w-4 shrink-0 opacity-80" />
+                <span class="truncate">{cat.name}</span>
+              </span>
+              <span class="flex items-center gap-1 shrink-0">
+                <span data-cat-count class="font-mono-num text-xs opacity-75">
+                  {catCounts[cat.slug] ?? 0}
+                </span>
+                <a
+                  href={withBase(`/category/${cat.slug}/`)}
+                  title={`打开「${cat.name}」独立专题页`}
+                  class="opacity-0 group-hover:opacity-100 focus:opacity-100 rounded p-0.5 text-[var(--ink-muted)] hover:text-[var(--accent)] transition-opacity"
+                  aria-label={`打开${cat.name}专题页`}
+                >
+                  <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7M7 7h10v10" />
+                  </svg>
+                </a>
+              </span>
+            </div>
+          ))}
+        </nav>
+
+        <!-- Ecosystem Guide Callout -->
+        <div class="mt-5 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-3.5">
+          <div class="text-xs font-semibold text-[var(--ink)]">生态图谱与避坑指南</div>
+          <p class="mt-1 text-[0.75rem] leading-relaxed text-[var(--ink-muted)]">
+            查看通达信 7709 协议三大路线血缘图、量化平台正交选型矩阵与 {stats.auditedCount} 项实测注解汇总。
+          </p>
+          <a
+            href={withBase('/ecosystem/')}
+            class="mt-2.5 inline-flex items-center gap-1 text-xs font-medium text-[var(--accent)] hover:underline"
+          >
+            <span>进入生态图谱</span>
+            <span>→</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Right Content Area -->
+      <div class="min-w-0 flex-1">
+        <!-- Mobile Horizontal Category Pills -->
+        <div class="lg:hidden mb-4 -mx-4 px-4 overflow-x-auto pb-1">
+          <div class="flex items-center gap-1.5 w-max">
+            <button
+              type="button"
+              data-cat-btn="all"
+              aria-pressed="true"
+              class="filter-chip is-active"
+            >
+              <span>全部</span>
+              <span data-cat-count class="font-mono-num text-[0.72rem] opacity-75">{stats.total}</span>
+            </button>
+            {categories.map((cat) => (
+              <button
+                type="button"
+                data-cat-btn={cat.slug}
+                aria-pressed="false"
+                class="filter-chip"
+              >
+                <span>{cat.name}</span>
+                <span data-cat-count class="font-mono-num text-[0.72rem] opacity-75">
+                  {catCounts[cat.slug] ?? 0}
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <!-- Multi-Facet Filter Toolbar -->
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-3.5 sm:p-4 space-y-3">
+          <!-- Row 1: Market Scope + Sort/View -->
+          <div class="flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="市场适用筛选">
+              <button type="button" data-market-btn="all" aria-pressed="true" class="filter-chip is-active">
+                全部市场
+              </button>
+              <button type="button" data-market-btn="ashare_direct" aria-pressed="false" class="filter-chip">
+                A股直连 ({stats.ashareDirect})
+              </button>
+              <button type="button" data-market-btn="ashare" aria-pressed="false" class="filter-chip">
+                A股专属 ({stats.ashareOnly})
+              </button>
+              <button type="button" data-market-btn="multi_ashare" aria-pressed="false" class="filter-chip">
+                多市场含A股
+              </button>
+              <button type="button" data-market-btn="general" aria-pressed="false" class="filter-chip">
+                通用底座
+              </button>
+              <button type="button" data-market-btn="global_crypto" aria-pressed="false" class="filter-chip">
+                外盘参考
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2 ml-auto">
+              <select
+                id="filter-lang"
+                aria-label="按编程语言筛选"
+                class="rounded-md border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5 text-xs text-[var(--ink)] cursor-pointer"
+              >
+                <option value="all">全部语言</option>
+                {topLangs.map((l) => (
+                  <option value={l.lang}>{l.lang} ({l.count})</option>
+                ))}
+              </select>
+
+              <select
+                id="filter-sort"
+                aria-label="排序方式"
+                class="rounded-md border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5 text-xs text-[var(--ink)] cursor-pointer"
+              >
+                <option value="featured">编辑精选优先</option>
+                <option value="stars">Star 最高</option>
+                <option value="updated">最近更新</option>
+                <option value="name">名称 A–Z</option>
+              </select>
+
+              <div class="hidden sm:inline-flex items-center rounded-md border border-[var(--border)] bg-[var(--bg)] p-0.5" role="group" aria-label="视图模式">
+                <button
+                  type="button"
+                  data-view-btn="grid"
+                  aria-pressed="true"
+                  title="卡片视图"
+                  class="view-btn is-active rounded p-1 text-[var(--ink-muted)] hover:text-[var(--ink)] cursor-pointer"
+                >
+                  <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect width="7" height="7" x="3" y="3" rx="1" />
+                    <rect width="7" height="7" x="14" y="3" rx="1" />
+                    <rect width="7" height="7" x="14" y="14" rx="1" />
+                    <rect width="7" height="7" x="3" y="14" rx="1" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  data-view-btn="list"
+                  aria-pressed="false"
+                  title="紧凑列表视图"
+                  class="view-btn rounded p-1 text-[var(--ink-muted)] hover:text-[var(--ink)] cursor-pointer"
+                >
+                  <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <line x1="8" x2="21" y1="6" y2="6" />
+                    <line x1="8" x2="21" y1="12" y2="12" />
+                    <line x1="8" x2="21" y1="18" y2="18" />
+                    <line x1="3" x2="3.01" y1="6" y2="6" />
+                    <line x1="3" x2="3.01" y1="12" y2="12" />
+                    <line x1="3" x2="3.01" y1="18" y2="18" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 2: Toggles & Hot Capability Tags -->
+          <div class="flex flex-wrap items-center gap-1.5 pt-2.5 border-t border-[var(--border)]">
+            <button type="button" data-toggle-filter="featured" aria-pressed="false" class="filter-chip text-xs">
+              ★ 仅看精选
+            </button>
+            <button type="button" data-toggle-filter="audited" aria-pressed="false" class="filter-chip text-xs">
+              实测注解 ({stats.auditedCount})
+            </button>
+            <button type="button" data-toggle-filter="hideArchived" aria-pressed="false" class="filter-chip text-xs">
+              隐藏已归档
+            </button>
+            <span class="mx-1 h-4 w-px bg-[var(--border)] hidden sm:inline-block" aria-hidden="true"></span>
+            {QUICK_TAGS.map((tag) => (
+              <button
+                type="button"
+                data-quick-tag={tag}
+                aria-pressed="false"
+                class="filter-chip text-xs"
+              >
+                #{tag}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <!-- Status / Active Tag Bar -->
+        <div class="mt-4 mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--ink-muted)]">
+          <div class="flex items-center gap-2.5">
+            <span>
+              当前匹配 <strong id="result-count" class="font-mono-num text-[var(--ink)]">{stats.total}</strong> / {stats.total} 个项目
+            </span>
+            <span
+              id="active-tag-banner"
+              class="hidden inline-flex items-center gap-1 rounded bg-[var(--accent-soft)] px-2 py-0.5 text-[var(--accent)] border border-[var(--accent-border)]"
+            >
+              <span>标签:</span>
+              <strong id="active-tag-text"></strong>
+              <button id="clear-tag-btn" type="button" class="ml-0.5 hover:opacity-75 cursor-pointer" aria-label="清除标签筛选">×</button>
+            </span>
+          </div>
+          <button
+            id="reset-filters-btn"
+            type="button"
+            class="hidden text-xs font-medium text-[var(--accent)] hover:underline cursor-pointer"
+          >
+            重置全部筛选
+          </button>
+        </div>
+
+        <!-- Projects Grid / Compact List -->
+        <div id="projects-container" class="grid grid-cols-1 xl:grid-cols-2 gap-3.5">
+          {projects.map((project) => (
+            <ProjectCard project={project} showCategoryBadge interactiveTags />
+          ))}
+        </div>
+
+        <!-- Empty State -->
+        <div
+          id="empty-state"
+          class="hidden mt-8 rounded-xl border border-dashed border-[var(--border-strong)] bg-[var(--surface)] px-6 py-12 text-center"
+        >
+          <p class="text-sm font-medium text-[var(--ink)]">没有找到符合当前筛选条件的开源项目</p>
+          <p class="mt-1 text-xs text-[var(--ink-muted)]">可以尝试放宽搜索关键词，或切换至「全部市场 / 全部项目」。</p>
+          <button
+            id="empty-reset-btn"
+            type="button"
+            class="mt-4 inline-flex items-center rounded-md bg-[var(--accent)] px-3.5 py-1.5 text-xs font-medium text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] transition-colors cursor-pointer"
+          >
+            一键重置筛选
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Copy Toast -->
+  <div
+    id="copy-toast"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none fixed bottom-5 right-5 z-50 translate-y-2 rounded-md border border-[var(--border-strong)] bg-[var(--ink)] px-3.5 py-2 text-xs font-mono-num text-[var(--surface)] opacity-0 shadow-lg transition-all duration-150"
+  ></div>
+</BaseLayout>
+
+<style>
+  .cat-nav-item {
+    color: var(--ink-secondary);
+  }
+  .cat-nav-item:hover {
+    background-color: var(--surface-subtle);
+    color: var(--ink);
+  }
+  .cat-nav-item.is-active {
+    background-color: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .view-btn.is-active {
+    background-color: var(--surface);
+    color: var(--accent);
+    box-shadow: var(--shadow-sm);
+  }
+  /* Compact List View Overrides */
+  :global(#projects-container.view-list .project-card) {
+    padding: 0.75rem 1rem;
+  }
+  :global(#projects-container.view-list .project-card p) {
+    margin-top: 0.4rem;
+  }
+  :global(#projects-container.view-list .project-card .audit-note) {
+    margin-top: 0.45rem;
+    padding: 0.35rem 0.6rem;
+  }
+</style>
+
+<script>
+  import { initCopyButtons, initExplorer } from '@/scripts/explorer'
+  initCopyButtons()
+  initExplorer()
+</script>

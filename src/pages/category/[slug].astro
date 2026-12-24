@@ -1,0 +1,188 @@
+---
+import CategoryIcon from '@/components/CategoryIcon.astro'
+import PlatformMatrix from '@/components/PlatformMatrix.astro'
+import ProjectCard from '@/components/ProjectCard.astro'
+import TdxLineageDiagram from '@/components/TdxLineageDiagram.astro'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { categories, projects } from '@/lib/data'
+import type { Category, Project } from '@/lib/types'
+import { withBase } from '@/lib/url'
+
+export function getStaticPaths() {
+  return categories.map((category, index) => ({
+    params: { slug: category.slug },
+    props: {
+      category,
+      prevCategory: index > 0 ? categories[index - 1] : undefined,
+      nextCategory: index < categories.length - 1 ? categories[index + 1] : undefined,
+    },
+  }))
+}
+
+interface Props {
+  category: Category
+  prevCategory?: Category
+  nextCategory?: Category
+}
+
+const { category, prevCategory, nextCategory } = Astro.props
+
+const catProjects = projects.filter((p) => p.category === category.slug)
+const ashareDirectCount = catProjects.filter(
+  (p) => p.market === 'ashare' || p.market === 'multi_ashare',
+).length
+
+// Group by subcategory in canonical order
+const subGroups: Array<{ name: string; items: Project[] }> = []
+for (const sub of category.subcategories) {
+  const items = catProjects.filter((p) => p.subcategory === sub)
+  if (items.length > 0) {
+    subGroups.push({ name: sub, items })
+  }
+}
+const knownSubs = new Set(category.subcategories)
+const otherItems = catProjects.filter((p) => !knownSubs.has(p.subcategory))
+if (otherItems.length > 0) {
+  subGroups.push({ name: '其他相关项目', items: otherItems })
+}
+---
+
+<BaseLayout
+  title={`${category.name} (${catProjects.length}) — Awesome A-Share`}
+  description={`${category.name}（${category.enName}）：${category.description} 共收录 ${catProjects.length} 个精选开源项目。`}
+  activeNav="category"
+>
+  <section class="border-b border-[var(--border)] bg-[var(--surface)]">
+    <div class="mx-auto max-w-[1360px] px-4 py-7 sm:px-6">
+      <nav class="flex items-center gap-2 text-xs text-[var(--ink-muted)]" aria-label="面包屑导航">
+        <a href={withBase('/')} class="hover:text-[var(--accent)]">全部项目</a>
+        <span>/</span>
+        <span class="text-[var(--ink-secondary)]">{category.name}</span>
+      </nav>
+
+      <div class="mt-3 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div class="max-w-3xl">
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent-border)]">
+              <CategoryIcon name={category.icon} class="h-5 w-5" />
+            </span>
+            <div>
+              <h1 class="text-2xl font-bold tracking-tight text-[var(--ink)]">{category.name}</h1>
+              <p class="text-xs font-mono-num text-[var(--ink-muted)]">{category.enName}</p>
+            </div>
+          </div>
+          <p class="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
+            {category.description}
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2 text-center">
+            <div class="text-[0.68rem] text-[var(--ink-muted)]">本类收录</div>
+            <div class="font-mono-num text-base font-bold text-[var(--ink)]">{catProjects.length}</div>
+          </div>
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2 text-center">
+            <div class="text-[0.68rem] text-[var(--ink-muted)]">A股直连</div>
+            <div class="font-mono-num text-base font-bold text-[var(--accent)]">{ashareDirectCount}</div>
+          </div>
+          <a
+            href={withBase(`/?cat=${category.slug}`)}
+            class="rounded-md border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3 py-2 text-xs font-medium text-[var(--accent)] hover:border-[var(--accent)] transition-colors"
+          >
+            在交互搜索台筛选 →
+          </a>
+        </div>
+      </div>
+
+      <!-- Subcategory Quick Anchor Pills -->
+      {subGroups.length > 1 && (
+        <div class="mt-5 flex flex-wrap items-center gap-2">
+          {subGroups.map((grp, idx) => (
+            <a
+              href={`#sub-${idx}`}
+              class="rounded-md border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 text-xs text-[var(--ink-secondary)] hover:border-[var(--accent-border)] hover:text-[var(--accent)] transition-colors"
+            >
+              <span>{grp.name}</span>
+              <span class="ml-1 font-mono-num opacity-70">({grp.items.length})</span>
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-[1360px] px-4 py-8 sm:px-6 space-y-10">
+    {category.slug === 'data-feeds' && <TdxLineageDiagram compact />}
+    {category.slug === 'backtest-engines' && <PlatformMatrix compact />}
+
+    {subGroups.map((grp, idx) => (
+      <section id={`sub-${idx}`} class="scroll-mt-20">
+        <div class="mb-4 flex items-center justify-between border-b border-[var(--border)] pb-2.5">
+          <h2 class="text-base sm:text-lg font-semibold text-[var(--ink)] flex items-center gap-2">
+            <span>{grp.name}</span>
+            <span class="rounded bg-[var(--surface-subtle)] px-2 py-0.5 text-xs font-mono-num text-[var(--ink-muted)]">
+              {grp.items.length}
+            </span>
+          </h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+          {grp.items.map((project) => (
+            <ProjectCard project={project} />
+          ))}
+        </div>
+      </section>
+    ))}
+
+    <!-- Category Pagination -->
+    <nav class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border)] pt-6 text-sm" aria-label="相邻分类">
+      <div>
+        {prevCategory ? (
+          <a
+            href={withBase(`/category/${prevCategory.slug}/`)}
+            class="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 hover:border-[var(--accent-border)] hover:text-[var(--accent)] transition-colors"
+          >
+            <span>←</span>
+            <span>{prevCategory.name}</span>
+          </a>
+        ) : (
+          <a
+            href={withBase('/')}
+            class="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 hover:border-[var(--accent-border)] hover:text-[var(--accent)] transition-colors"
+          >
+            <span>← 返回全量目录</span>
+          </a>
+        )}
+      </div>
+      <div>
+        {nextCategory ? (
+          <a
+            href={withBase(`/category/${nextCategory.slug}/`)}
+            class="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 hover:border-[var(--accent-border)] hover:text-[var(--accent)] transition-colors"
+          >
+            <span>{nextCategory.name}</span>
+            <span>→</span>
+          </a>
+        ) : (
+          <a
+            href={withBase('/ecosystem/')}
+            class="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 hover:border-[var(--accent-border)] hover:text-[var(--accent)] transition-colors"
+          >
+            <span>查看生态图谱与选型 →</span>
+          </a>
+        )}
+      </div>
+    </nav>
+  </div>
+
+  <div
+    id="copy-toast"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none fixed bottom-5 right-5 z-50 translate-y-2 rounded-md border border-[var(--border-strong)] bg-[var(--ink)] px-3.5 py-2 text-xs font-mono-num text-[var(--surface)] opacity-0 shadow-lg transition-all duration-150"
+  ></div>
+</BaseLayout>
+
+<script>
+  import { initCopyButtons } from '@/scripts/explorer'
+  initCopyButtons()
+</script>

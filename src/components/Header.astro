@@ -1,0 +1,179 @@
+---
+import { withBase } from '@/lib/url'
+
+interface Props {
+  activeNav?: 'home' | 'ecosystem' | 'category'
+}
+
+const { activeNav = 'home' } = Astro.props
+---
+
+<header
+  class="sticky top-0 z-40 h-[var(--header-h)] border-b border-[var(--border)] bg-[var(--surface)]/92 backdrop-blur-md"
+>
+  <div class="mx-auto flex h-full max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6">
+    <div class="flex items-center gap-6 min-w-0">
+      <a href={withBase('/')} class="flex items-center gap-2.5 group shrink-0">
+        <span
+          class="flex h-7 w-7 items-center justify-center rounded-md bg-[var(--accent)] text-[var(--accent-ink)] shadow-xs transition-transform group-hover:scale-105"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 17l6-6 4 4 8-8" />
+            <path d="M17 7h4v4" />
+          </svg>
+        </span>
+        <span class="flex flex-col leading-none">
+          <span class="text-[0.95rem] font-semibold tracking-tight text-[var(--ink)]">
+            Awesome A-Share
+          </span>
+          <span class="text-[0.68rem] font-mono-num text-[var(--ink-muted)] mt-0.5 hidden sm:block">
+            A股量化开源生态精选
+          </span>
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-1 text-sm" aria-label="主导航">
+        <a
+          href={withBase('/')}
+          class:list={[
+            'px-3 py-1.5 rounded-md transition-colors',
+            activeNav === 'home'
+              ? 'bg-[var(--accent-soft)] text-[var(--accent)] font-medium'
+              : 'text-[var(--ink-secondary)] hover:text-[var(--ink)] hover:bg-[var(--surface-subtle)]',
+          ]}
+        >
+          全量目录
+        </a>
+        <a
+          href={withBase('/ecosystem/')}
+          class:list={[
+            'px-3 py-1.5 rounded-md transition-colors',
+            activeNav === 'ecosystem'
+              ? 'bg-[var(--accent-soft)] text-[var(--accent)] font-medium'
+              : 'text-[var(--ink-secondary)] hover:text-[var(--ink)] hover:bg-[var(--surface-subtle)]',
+          ]}
+        >
+          生态图谱与选型
+        </a>
+        <a
+          href={withBase('/category/data-feeds/')}
+          class="px-3 py-1.5 rounded-md text-[var(--ink-secondary)] hover:text-[var(--ink)] hover:bg-[var(--surface-subtle)] transition-colors"
+        >
+          TDX 协议血缘
+        </a>
+        <a
+          href={withBase('/category/skills-mcp/')}
+          class="px-3 py-1.5 rounded-md text-[var(--ink-secondary)] hover:text-[var(--ink)] hover:bg-[var(--surface-subtle)] transition-colors"
+        >
+          Skills &amp; MCP
+        </a>
+      </nav>
+    </div>
+
+    <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+      <a
+        href="https://github.com/bigalpha-app/awesome-ashare"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink)] transition-colors"
+      >
+        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+        </svg>
+        <span class="hidden sm:inline">GitHub</span>
+      </a>
+
+      <!-- 3-state theme toggle (light / dark / system) -->
+      <div
+        class="inline-flex items-center rounded-md border border-[var(--border)] bg-[var(--surface-subtle)] p-0.5"
+        role="group"
+        aria-label="主题切换"
+        data-theme-toggle
+      >
+        <button
+          type="button"
+          data-theme-btn="light"
+          title="浅色主题"
+          class="theme-btn rounded px-1.5 py-1 text-[var(--ink-muted)] hover:text-[var(--ink)] transition-colors cursor-pointer"
+        >
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          data-theme-btn="dark"
+          title="深色主题"
+          class="theme-btn rounded px-1.5 py-1 text-[var(--ink-muted)] hover:text-[var(--ink)] transition-colors cursor-pointer"
+        >
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          data-theme-btn="system"
+          title="跟随系统"
+          class="theme-btn rounded px-1.5 py-1 text-[var(--ink-muted)] hover:text-[var(--ink)] transition-colors cursor-pointer"
+        >
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="14" x="2" y="3" rx="2" />
+            <line x1="8" x2="16" y1="21" y2="21" />
+            <line x1="12" x2="12" y1="17" y2="21" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .theme-btn.is-active {
+    background-color: var(--surface);
+    color: var(--accent);
+    box-shadow: var(--shadow-sm);
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    const STORAGE_KEY = 'theme-mode';
+    const root = document.documentElement;
+    const meta = document.querySelector('meta[name="color-scheme"]');
+
+    function applyTheme(mode) {
+      const valid = mode === 'light' || mode === 'dark' || mode === 'system' ? mode : 'light';
+      root.setAttribute('data-theme', valid);
+      if (meta) {
+        meta.setAttribute('content', valid === 'system' ? 'light dark' : valid);
+      }
+      document.querySelectorAll('[data-theme-btn]').forEach((btn) => {
+        const isActive = btn.getAttribute('data-theme-btn') === valid;
+        btn.classList.toggle('is-active', isActive);
+        btn.setAttribute('aria-pressed', String(isActive));
+      });
+    }
+
+    const saved = (() => {
+      try {
+        return localStorage.getItem(STORAGE_KEY) || 'light';
+      } catch {
+        return 'light';
+      }
+    })();
+    applyTheme(saved);
+
+    document.addEventListener('click', (e) => {
+      const btn = e.target instanceof Element ? e.target.closest('[data-theme-btn]') : null;
+      if (!btn) return;
+      const mode = btn.getAttribute('data-theme-btn') || 'light';
+      try {
+        localStorage.setItem(STORAGE_KEY, mode);
+      } catch {
+        // ignore storage errors
+      }
+      applyTheme(mode);
+    });
+  })();
+</script>

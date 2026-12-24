@@ -1,0 +1,171 @@
+/*
+ * Awesome A-Share — Architectural Precision Design System
+ * Light default: cool plaster #F7F8FA / pure #FFFFFF / graphite #0D1117 / Cobalt #1A4BFF
+ * Dark mode: obsidian #090C10 / charcoal #11161E / ice cobalt #4F7CFF
+ */
+
+:root {
+  color-scheme: light dark;
+  --font-sans:
+    "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system,
+    BlinkMacSystemFont, sans-serif;
+  --font-mono:
+    "JetBrains Mono", "SF Mono", "Cascadia Code", "Consolas", "Liberation Mono", ui-monospace,
+    monospace;
+  --header-h: 58px;
+
+  /* Light default tokens */
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --surface-subtle: #f0f2f5;
+  --surface-hover: #f3f6fb;
+  --border: #e2e6ec;
+  --border-strong: #c8d0dc;
+  --ink: #0d1117;
+  --ink-secondary: #424d5d;
+  --ink-muted: #5d6a7e;
+  --accent: #1a4bff;
+  --accent-hover: #1039d6;
+  --accent-soft: #edf2ff;
+  --accent-border: rgba(26, 75, 255, 0.28);
+  --accent-ink: #ffffff;
+
+  /* Semantic status & market badges */
+  --badge-ashare-ink: #b91c1c;
+  --badge-ashare-bg: rgba(220, 38, 38, 0.08);
+  --badge-ashare-border: rgba(220, 38, 38, 0.25);
+
+  --badge-multi-ink: #1d4ed8;
+  --badge-multi-bg: rgba(37, 99, 235, 0.08);
+  --badge-multi-border: rgba(37, 99, 235, 0.25);
+
+  --badge-general-ink: #0f766e;
+  --badge-general-bg: rgba(13, 148, 136, 0.08);
+  --badge-general-border: rgba(13, 148, 136, 0.25);
+
+  --badge-global-ink: #6d28d9;
+  --badge-global-bg: rgba(124, 58, 237, 0.08);
+  --badge-global-border: rgba(124, 58, 237, 0.25);
+
+  --status-active-ink: #047857;
+  --status-active-bg: rgba(5, 150, 105, 0.1);
+  --status-stable-ink: #0369a1;
+  --status-stable-bg: rgba(2, 132, 199, 0.1);
+  --status-stale-ink: #b45309;
+  --status-stale-bg: rgba(217, 119, 6, 0.1);
+  --status-archived-ink: #64748b;
+  --status-archived-bg: rgba(100, 116, 139, 0.12);
+
+  --note-bg: #f8fafc;
+  --note-border: #cbd5e1;
+  --note-accent: #1a4bff;
+
+  --shadow-sm: 0 1px 2px rgba(13, 17, 23, 0.04);
+  --shadow-md: 0 4px 12px rgba(13, 17, 23, 0.06);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #090c10;
+  --surface: #11161e;
+  --surface-subtle: #171e29;
+  --surface-hover: #1a2333;
+  --border: #222b38;
+  --border-strong: #323f52;
+  --ink: #edf1f7;
+  --ink-secondary: #a4b0c2;
+  --ink-muted: #8492a6;
+  --accent: #4f7cff;
+  --accent-hover: #7096ff;
+  --accent-soft: #142240;
+  --accent-border: rgba(79, 124, 255, 0.35);
+  --accent-ink: #ffffff;
+
+  --badge-ashare-ink: #fca5a5;
+  --badge-ashare-bg: rgba(239, 68, 68, 0.15);
+  --badge-ashare-border: rgba(248, 113, 113, 0.32);
+
+  --badge-multi-ink: #93c5fd;
+  --badge-multi-bg: rgba(59, 130, 246, 0.15);
+  --badge-multi-border: rgba(96, 165, 250, 0.32);
+
+  --badge-general-ink: #5eead4;
+  --badge-general-bg: rgba(20, 184, 166, 0.14);
+  --badge-general-border: rgba(45, 212, 191, 0.3);
+
+  --badge-global-ink: #c4b5fd;
+  --badge-global-bg: rgba(139, 92, 246, 0.15);
+  --badge-global-border: rgba(167, 139, 250, 0.3);
+
+  --status-active-ink: #34d399;
+  --status-active-bg: rgba(16, 185, 129, 0.14);
+  --status-stable-ink: #38bdf8;
+  --status-stable-bg: rgba(14, 165, 233, 0.14);
+  --status-stale-ink: #fbbf24;
+  --status-stale-bg: rgba(245, 158, 11, 0.15);
+  --status-archived-ink: #94a3b8;
+  --status-archived-bg: rgba(148, 163, 184, 0.14);
+
+  --note-bg: #0f1724;
+  --note-border: #253349;
+  --note-accent: #4f7cff;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] {
+    color-scheme: dark;
+    --bg: #090c10;
+    --surface: #11161e;
+    --surface-subtle: #171e29;
+    --surface-hover: #1a2333;
+    --border: #222b38;
+    --border-strong: #323f52;
+    --ink: #edf1f7;
+    --ink-secondary: #a4b0c2;
+    --ink-muted: #8492a6;
+    --accent: #4f7cff;
+    --accent-hover: #7096ff;
+    --accent-soft: #142240;
+    --accent-border: rgba(79, 124, 255, 0.35);
+    --accent-ink: #ffffff;
+
+    --badge-ashare-ink: #fca5a5;
+    --badge-ashare-bg: rgba(239, 68, 68, 0.15);
+    --badge-ashare-border: rgba(248, 113, 113, 0.32);
+
+    --badge-multi-ink: #93c5fd;
+    --badge-multi-bg: rgba(59, 130, 246, 0.15);
+    --badge-multi-border: rgba(96, 165, 250, 0.32);
+
+    --badge-general-ink: #5eead4;
+    --badge-general-bg: rgba(20, 184, 166, 0.14);
+    --badge-general-border: rgba(45, 212, 191, 0.3);
+
+    --badge-global-ink: #c4b5fd;
+    --badge-global-bg: rgba(139, 92, 246, 0.15);
+    --badge-global-border: rgba(167, 139, 250, 0.3);
+
+    --status-active-ink: #34d399;
+    --status-active-bg: rgba(16, 185, 129, 0.14);
+    --status-stable-ink: #38bdf8;
+    --status-stable-bg: rgba(14, 165, 233, 0.14);
+    --status-stale-ink: #fbbf24;
+    --status-stale-bg: rgba(245, 158, 11, 0.15);
+    --status-archived-ink: #94a3b8;
+    --status-archived-bg: rgba(148, 163, 184, 0.14);
+
+    --note-bg: #0f1724;
+    --note-border: #253349;
+    --note-accent: #4f7cff;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.35);
+  }
+}

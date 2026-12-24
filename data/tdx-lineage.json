@@ -1,0 +1,190 @@
+{
+  "title": "通达信（TDX 7709）开源协议生态血缘与选型对照",
+  "subtitle": "梳理 A 股免费底层行情最核心的 TCP 7709 协议三大技术路线与代表项目",
+  "updatedAt": "2026-12-24",
+  "lineages": [
+    {
+      "id": "pytdx-line",
+      "name": "路线一：pytdx 经典 Python 谱系",
+      "description": "最早的开源通达信协议逆向基石，派生出 Python 高层封装与 Rust 高性能重写。",
+      "nodes": [
+        {
+          "repo": "rainx/pytdx",
+          "role": "逆向起点（已归档）",
+          "lang": "Python",
+          "status": "archived",
+          "highlight": "最早完整逆向 7709 协议的 Python 库，历史影响力最大，已于 2020 年归档停更"
+        },
+        {
+          "repo": "mootdx/mootdx",
+          "role": "高层封装（偏旧）",
+          "lang": "Python",
+          "parent": "rainx/pytdx",
+          "status": "stale",
+          "highlight": "基于 pytdx/tdxpy 封装 CLI、财务数据包与离线 .day 读取，2024-07 后未再更新"
+        },
+        {
+          "repo": "jiangtaovan/tdxrs",
+          "role": "Rust 高性能重构",
+          "lang": "Rust",
+          "parent": "rainx/pytdx",
+          "status": "active",
+          "highlight": "PyO3/maturin 原生扩展，API 兼容 tdxpy，本地与网络解析性能大幅提升"
+        }
+      ]
+    },
+    {
+      "id": "injoyai-line",
+      "name": "路线二：injoyai/tdx 现代 Go/Rust 谱系",
+      "description": "独立 Go 协议实现，并直接衍生出 Web 服务化网关与高质量 Rust+Python+MCP 现代实现。",
+      "nodes": [
+        {
+          "repo": "injoyai/tdx",
+          "role": "Go 生态基石",
+          "lang": "Go",
+          "status": "active",
+          "highlight": "代码清晰、v1/v2 持续维护，覆盖主行情、扩展市场、集合竞价与财务摘要修正"
+        },
+        {
+          "repo": "oficcejo/tdx-api",
+          "role": "Docker Web 服务化",
+          "lang": "Go",
+          "parent": "injoyai/tdx",
+          "status": "active",
+          "highlight": "基于 injoyai/tdx 封装 30+ REST 接口与 WebUI，适合非 Go 语言快速 HTTP 调用"
+        },
+        {
+          "repo": "electkismet/eltdx",
+          "role": "质量标杆 + MCP",
+          "lang": "Rust",
+          "parent": "injoyai/tdx",
+          "status": "active",
+          "highlight": "受 injoyai/tdx 启发独立实现并演进至 Rust+Python，测试完备、支持集合竞价与 MCP"
+        }
+      ]
+    },
+    {
+      "id": "independent-line",
+      "name": "路线三：独立逆向与垂直场景方案",
+      "description": "各自独立实现协议或离线解析，在命令覆盖广度、本地建库速度或零依赖轻量化上各有极致优势。",
+      "nodes": [
+        {
+          "repo": "bensema/gotdx",
+          "role": "协议覆盖王者",
+          "lang": "Go",
+          "status": "active",
+          "highlight": "独立逆向 50+ 协议命令，覆盖 F10、财务、板块、扩展市场、MAC 与内置 Web Viewer"
+        },
+        {
+          "repo": "jing2uo/tdx2db",
+          "role": "极速本地建库管道",
+          "lang": "Go",
+          "status": "active",
+          "highlight": "侧重历史日线与离线文件高速导入 DuckDB，适合 30 秒搭建个人 A 股行情库"
+        },
+        {
+          "repo": "yanwei99521/easy-tdx",
+          "role": "开箱即用 + 指标",
+          "lang": "Python",
+          "status": "active",
+          "highlight": "零注册行情抓取、离线 .day 读取与内置 MyTT 指标注册表（原 handsomejustin 迁移）"
+        },
+        {
+          "repo": "minionszyw/xmtdx",
+          "role": "零依赖 + 严格校验",
+          "lang": "Python",
+          "status": "active",
+          "highlight": "零运行时依赖 7709 客户端，支持两步握手、逐笔分页去重与涨跌停/资金流计算"
+        },
+        {
+          "repo": "quant1x/gotdx",
+          "role": "Go 协议整合库",
+          "lang": "Go",
+          "status": "active",
+          "highlight": "面向 Go 量化工程的通达信协议整合实现"
+        },
+        {
+          "repo": "bxb1337/reload_rustdx",
+          "role": "离线二进制解析 CLI",
+          "lang": "Rust",
+          "status": "active",
+          "highlight": "Rust 高性能 CLI，专注将通达信客户端本地二进制 .day 文件批量转换导出"
+        }
+      ]
+    }
+  ],
+  "matrix": [
+    {
+      "repo": "bensema/gotdx",
+      "lang": "Go",
+      "commands": "50+（最全）",
+      "f10Finance": true,
+      "callAuction": true,
+      "mcpOrRest": "Web Viewer",
+      "bestFor": "需要最完整 7709/扩展市场/MAC/F10 协议参考或 Go SDK"
+    },
+    {
+      "repo": "electkismet/eltdx",
+      "lang": "Rust / Python",
+      "commands": "20+",
+      "f10Finance": true,
+      "callAuction": true,
+      "mcpOrRest": "HTTP / WS / MCP",
+      "bestFor": "Python/Rust 生产接入、高测试覆盖率与 AI Agent MCP 直连"
+    },
+    {
+      "repo": "injoyai/tdx",
+      "lang": "Go",
+      "commands": "20+",
+      "f10Finance": true,
+      "callAuction": true,
+      "mcpOrRest": "Go SDK",
+      "bestFor": "Go 生态二次开发、持续跟进协议边界修正"
+    },
+    {
+      "repo": "oficcejo/tdx-api",
+      "lang": "Go",
+      "commands": "30+ 接口",
+      "f10Finance": false,
+      "callAuction": false,
+      "mcpOrRest": "Docker REST",
+      "bestFor": "跨语言团队 1 分钟 Docker 起本地 HTTP 行情服务"
+    },
+    {
+      "repo": "jing2uo/tdx2db",
+      "lang": "Go",
+      "commands": "数据管道优先",
+      "f10Finance": false,
+      "callAuction": false,
+      "mcpOrRest": "CLI + DuckDB",
+      "bestFor": "快速落地本地历史日线 DuckDB 数据库"
+    },
+    {
+      "repo": "minionszyw/xmtdx",
+      "lang": "Python",
+      "commands": "核心行情+逐笔",
+      "f10Finance": false,
+      "callAuction": false,
+      "mcpOrRest": "零依赖库",
+      "bestFor": "纯 Python 轻量脚本，重视握手稳定性与逐笔分页严谨性"
+    },
+    {
+      "repo": "yanwei99521/easy-tdx",
+      "lang": "Python",
+      "commands": "行情+离线+指标",
+      "f10Finance": false,
+      "callAuction": false,
+      "mcpOrRest": "Python SDK",
+      "bestFor": "个人研究快速上手，集行情、离线读取与 MyTT 指标于一体"
+    },
+    {
+      "repo": "mootdx/mootdx",
+      "lang": "Python",
+      "commands": "~20（历史最全 Py）",
+      "f10Finance": true,
+      "callAuction": false,
+      "mcpOrRest": "Python + CLI",
+      "bestFor": "存量老脚本兼容参考（2024 年后停更，新项目建议选 eltdx/xmtdx）"
+    }
+  ]
+}

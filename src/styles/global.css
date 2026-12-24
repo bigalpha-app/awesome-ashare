@@ -1,0 +1,161 @@
+@import "tailwindcss";
+@import "./theme.css";
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg);
+    color: var(--ink);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  code,
+  pre,
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Reusable semantic surfaces & pills */
+.card-surface {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease,
+    transform 140ms ease;
+}
+
+.card-surface:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.pill-market-ashare {
+  color: var(--badge-ashare-ink);
+  background-color: var(--badge-ashare-bg);
+  border: 1px solid var(--badge-ashare-border);
+}
+
+.pill-market-multi_ashare {
+  color: var(--badge-multi-ink);
+  background-color: var(--badge-multi-bg);
+  border: 1px solid var(--badge-multi-border);
+}
+
+.pill-market-general {
+  color: var(--badge-general-ink);
+  background-color: var(--badge-general-bg);
+  border: 1px solid var(--badge-general-border);
+}
+
+.pill-market-global_crypto {
+  color: var(--badge-global-ink);
+  background-color: var(--badge-global-bg);
+  border: 1px solid var(--badge-global-border);
+}
+
+.pill-status-active {
+  color: var(--status-active-ink);
+  background-color: var(--status-active-bg);
+}
+
+.pill-status-stable {
+  color: var(--status-stable-ink);
+  background-color: var(--status-stable-bg);
+}
+
+.pill-status-stale {
+  color: var(--status-stale-ink);
+  background-color: var(--status-stale-bg);
+}
+
+.pill-status-archived {
+  color: var(--status-archived-ink);
+  background-color: var(--status-archived-bg);
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.65rem;
+  border-radius: 6px;
+  font-size: 0.8125rem;
+  line-height: 1.25;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease;
+}
+
+.filter-chip:hover {
+  border-color: var(--border-strong);
+  color: var(--ink);
+  background-color: var(--surface-subtle);
+}
+
+.filter-chip[aria-pressed="true"],
+.filter-chip.is-active {
+  background-color: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.audit-note {
+  background-color: var(--note-bg);
+  border: 1px solid var(--note-border);
+  border-left: 3px solid var(--note-accent);
+}
+
+.kbd-hint {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.1rem 0.38rem;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface-subtle);
+  color: var(--ink-muted);
+}
+
+/* Custom slim scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+/* Focus visibility */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

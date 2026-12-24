@@ -1,0 +1,3651 @@
+{
+  "bensema/gotdx": {
+    "category": "data-feeds",
+    "subcategory": "通达信（TDX）协议与解析",
+    "market": "ashare",
+    "summary": "Go 语言完全独立逆向的通达信 7709 协议客户端，覆盖 50+ 命令（主行情、扩展市场、MAC、F10、财务、板块）并自带 Web Viewer。",
+    "tags": [
+      "TDX协议",
+      "Go",
+      "F10",
+      "财务数据"
+    ],
+    "featured": true,
+    "note": "TDX 协议命令覆盖最全的开源参考实现之一（50+ 命令），服务器列表与边界防护维护活跃。"
+  },
+  "electkismet/eltdx": {
+    "category": "data-feeds",
+    "subcategory": "通达信（TDX）协议与解析",
+    "market": "ashare",
+    "summary": "Rust + Python 通达信 A 股行情协议库，支持快照、分时、逐笔、K 线、集合竞价与 HTTP/WebSocket/MCP 服务。",
+    "tags": [
+      "TDX协议",
+      "Rust",
+      "MCP",
+      "集合竞价"
+    ],
+    "featured": true,
+    "note": "代码质量与单元测试覆盖度在 TDX 开源生态中居前，原 Python 实现现已演进为 Rust 内核 + Python 绑定。"
+  },
+  "injoyai/tdx": {
+    "category": "data-feeds",
+    "subcategory": "通达信（TDX）协议与解析",
+    "market": "ashare",
+    "summary": "Go 生态通达信协议解析基石，v1/v2 双线维护，覆盖主行情、扩展市场、集合竞价与财务数据包。",
+    "tags": [
+      "TDX协议",
+      "Go",
+      "集合竞价"
+    ],
+    "featured": true,
+    "note": "Go 侧 TDX 协议核心参考实现，tdx-api 与 eltdx 均受其架构启发，2026 年持续修正 K 线时间与财务字段细节。"
+  },
+  "oficcejo/tdx-api": {
+    "category": "data-feeds",
+    "subcategory": "通达信（TDX）协议与解析",
+    "market": "ashare",
+    "summary": "基于 injoyai/tdx 封装的 Go 通达信行情 REST API 服务，支持 Docker 一键本地部署与 30+ 实时/K 线接口。",
+    "tags": [
+      "TDX协议",
+      "Go",
+      "REST API",
+      "Docker"
+    ],
+    "featured": false,
+    "note": "适合跨语言快速通过 HTTP 调用通达信行情；底层协议能力继承自 injoyai/tdx。"
+  },
+  "jing2uo/tdx2db": {
+    "category": "data-feeds",
+    "subcategory": "通达信（TDX）协议与解析",
+    "market": "ashare",
+    "summary": "Go 编写的高速通达信 A 股行情入库工具，30 秒搭建个人本地 DuckDB 日线行情数据库。",
+    "tags": [
+      "TDX协议",
+      "Go",
+      "DuckDB",
+      "数据管道"
+    ],
+    "featured": true,
+    "note": "数据管道设计简洁高效，专注 .day/日线快速落库；使用历史早期数据时需留意成交量溢出边界版本。"
+  },
+  "mootdx/mootdx": {
+    "category": "data-feeds",
+    "subcategory": "通达信（TDX）协议与解析",
+    "market": "ashare",
+    "summary": "基于 pytdx/tdxpy 封装的 Python 通达信高层接口库，集成在线行情、离线 .day 读取与财务数据包下载。",
+    "tags": [
+      "TDX协议",
+      "CLI",
+      "离线数据"
+    ],
+    "featured": false,
+    "note": "经典 Python TDX 封装，但已自 2024-07 起停更；新项目建议优先评估 eltdx 或 xmtdx。"
+  },
+  "rainx/pytdx": {
+    "category": "data-feeds",
+    "subcategory": "通达信（TDX）协议与解析",
+    "market": "ashare",
+    "summary": "Python 通达信 7709 协议最早的开源逆向实现之一，是 mootdx 等众多后续项目的协议知识起点。",
+    "tags": [
+      "TDX协议",
+      "历史经典"
+    ],
+    "featured": false,
+    "note": "已于 2020 年正式归档（Archived）且不再维护，仅作协议逆向历史参考。"
+  },
+  "jiangtaovan/tdxrs": {
+    "category": "data-feeds",
+    "subcategory": "通达信（TDX）协议与解析",
+    "market": "ashare",
+    "summary": "使用 Rust + PyO3/maturin 重构的高性能通达信行情解析库，无缝兼容 tdxpy 的 Python API。",
+    "tags": [
+      "TDX协议",
+      "Rust",
+      "PyO3"
+    ],
+    "featured": false
+  },
+  "yanwei99521/easy-tdx": {
+    "category": "data-feeds",
+    "subcategory": "通达信（TDX）协议与解析",
+    "market": "ashare",
+    "summary": "零注册、无需 API Key 的 Python 通达信行情工具包，集在线抓取、离线 .day 读取与 70+ MyTT 指标于一体。",
+    "tags": [
+      "TDX协议",
+      "离线数据",
+      "MyTT指标"
+    ],
+    "featured": false,
+    "note": "原 handsomejustin/easy_tdx 迁移至现仓库，内置指标注册表与连接熔断机制。"
+  },
+  "minionszyw/xmtdx": {
+    "category": "data-feeds",
+    "subcategory": "通达信（TDX）协议与解析",
+    "market": "ashare",
+    "summary": "零运行时依赖的 Python 通达信 7709/TCP 协议客户端，支持两步握手、逐笔分页去重、涨跌停与 L1 资金流。",
+    "tags": [
+      "TDX协议",
+      "零依赖",
+      "资金流"
+    ],
+    "featured": false,
+    "note": "在逐笔分页边界去重、两步握手兼容性与全市场涨跌家数口径上做了细致工程校准。"
+  },
+  "quant1x/gotdx": {
+    "category": "data-feeds",
+    "subcategory": "通达信（TDX）协议与解析",
+    "market": "ashare",
+    "summary": "Go 语言实现的通达信行情协议整合库，面向量化数据采集与本地工具开发。",
+    "tags": [
+      "TDX协议",
+      "Go"
+    ],
+    "featured": false
+  },
+  "bxb1337/reload_rustdx": {
+    "category": "data-feeds",
+    "subcategory": "通达信（TDX）协议与解析",
+    "market": "ashare",
+    "summary": "Rust 编写的高性能 CLI 工具，用于批量解析与转换通达信本地二进制日线（.day）数据文件。",
+    "tags": [
+      "TDX协议",
+      "Rust",
+      "离线数据"
+    ],
+    "featured": false
+  },
+  "akfamily/akshare": {
+    "category": "data-feeds",
+    "subcategory": "A 股综合行情 SDK",
+    "market": "multi_ashare",
+    "summary": "最受欢迎的开源 Python 财经数据接口库，覆盖 A 股、期货、基金、债券、宏观与另类数据，生态极其完善。",
+    "tags": [
+      "综合数据",
+      "A股",
+      "宏观",
+      "基本面"
+    ],
+    "featured": true,
+    "note": "社区最活跃的免费 Python 财经数据源，多为公开网页/接口聚合，生产级落地建议配合本地落库与限频。"
+  },
+  "waditu/tushare": {
+    "category": "data-feeds",
+    "subcategory": "A 股综合行情 SDK",
+    "market": "ashare",
+    "summary": "国内知名度最高的 A 股历史与基本面数据工具包（Tushare Pro 生态），结构化财务与行情接口规整。",
+    "tags": [
+      "综合数据",
+      "A股",
+      "财务数据"
+    ],
+    "featured": true,
+    "note": "开源仓库本身更新较少，核心能力依托 Tushare Pro 积分制云接口；适合作为对照或补充基本面数据源。"
+  },
+  "1nchaos/adata": {
+    "category": "data-feeds",
+    "subcategory": "A 股综合行情 SDK",
+    "market": "ashare",
+    "summary": "专注 A 股的免费开源多源聚合数据库接口，自动多源融合与容错，覆盖 K 线、概念板块、资金流与基本面。",
+    "tags": [
+      "综合数据",
+      "A股",
+      "多源容错"
+    ],
+    "featured": true
+  },
+  "Micro-sheep/efinance": {
+    "category": "data-feeds",
+    "subcategory": "A 股综合行情 SDK",
+    "market": "multi_ashare",
+    "summary": "轻量易用的 Python 财经数据抓取库，快速获取 A 股、基金、债券与期货实时及历史行情。",
+    "tags": [
+      "综合数据",
+      "东方财富",
+      "基金",
+      "期货"
+    ],
+    "featured": false
+  },
+  "mpquant/Ashare": {
+    "category": "data-feeds",
+    "subcategory": "A 股综合行情 SDK",
+    "market": "ashare",
+    "summary": "极简单文件 A 股免费行情 API，融合新浪与腾讯双数据源并自动故障切换，直接返回 Pandas DataFrame。",
+    "tags": [
+      "轻量SDK",
+      "新浪腾讯",
+      "日线分钟线"
+    ],
+    "featured": false
+  },
+  "shidenggui/easyquotation": {
+    "category": "data-feeds",
+    "subcategory": "A 股综合行情 SDK",
+    "market": "multi_ashare",
+    "summary": "极简 Python 实时行情抓取库，支持新浪、腾讯（含港股）与集思录可转债/分级基金快照。",
+    "tags": [
+      "实时行情",
+      "新浪腾讯",
+      "集思录"
+    ],
+    "featured": false
+  },
+  "simonlin1212/a-stock-data": {
+    "category": "data-feeds",
+    "subcategory": "A 股综合行情 SDK",
+    "market": "ashare",
+    "summary": "面向 AI Agent 与量化的 A 股全栈数据工具包，整合 37 数据源与 106 端点（含北交所、逐笔、研报、打板、转债与宏观）。",
+    "tags": [
+      "综合数据",
+      "AI Skill",
+      "北交所",
+      "可转债"
+    ],
+    "featured": true
+  },
+  "ChuYiCui1/AshareHub": {
+    "category": "data-feeds",
+    "subcategory": "A 股综合行情 SDK",
+    "market": "ashare",
+    "summary": "Pythonic 风格的中国市场数据 SDK，统一访问 A 股、ETF、指数、财务、资金流与实时行情。",
+    "tags": [
+      "综合数据",
+      "ETF",
+      "资金流"
+    ],
+    "featured": false
+  },
+  "zzquant/zzshare": {
+    "category": "data-feeds",
+    "subcategory": "A 股综合行情 SDK",
+    "market": "ashare",
+    "summary": "自在量化开源的免费 A 股量化数据接口库，主打轻量与开箱即用。",
+    "tags": [
+      "综合数据",
+      "A股"
+    ],
+    "featured": false
+  },
+  "StellarDust-AI/miniqmt-tushare-xtquant-Ashare": {
+    "category": "data-feeds",
+    "subcategory": "A 股综合行情 SDK",
+    "market": "ashare",
+    "summary": "整合 Ashare 免费双源行情、Tushare 结构化数据与 MiniQMT/xtquant 实盘接口的 A 股组合工具包。",
+    "tags": [
+      "综合数据",
+      "QMT",
+      "Tushare"
+    ],
+    "featured": false
+  },
+  "chengzuopeng/stock-sdk": {
+    "category": "data-feeds",
+    "subcategory": "A 股综合行情 SDK",
+    "market": "multi_ashare",
+    "summary": "面向前端与 Node.js 的零依赖 TypeScript 股票数据 SDK，无需 Python 或后端即可拉取 A 股等行情。",
+    "tags": [
+      "TypeScript",
+      "零依赖",
+      "前端SDK"
+    ],
+    "featured": false
+  },
+  "zhangxiangliang/stock-api": {
+    "category": "data-feeds",
+    "subcategory": "A 股综合行情 SDK",
+    "market": "multi_ashare",
+    "summary": "TypeScript 跨市场行情查询工具，支持 A 股、美股、港股与场内基金，可通过 Node.js、浏览器、CLI 或 MCP 接入。",
+    "tags": [
+      "TypeScript",
+      "MCP",
+      "CLI"
+    ],
+    "featured": false
+  },
+  "tickflow-org/tickflow": {
+    "category": "data-feeds",
+    "subcategory": "A 股综合行情 SDK",
+    "market": "multi_ashare",
+    "summary": "面向 A 股、美股与港股的专业金融数据 Python SDK，提供实时行情、K 线与 ETF 数据接口。",
+    "tags": [
+      "实时行情",
+      "ETF",
+      "多市场"
+    ],
+    "featured": false
+  },
+  "mouday/stock-open-api": {
+    "category": "data-feeds",
+    "subcategory": "A 股综合行情 SDK",
+    "market": "ashare",
+    "summary": "聚合互联网公开行情接口的轻量 Python 股票数据抓取封装库。",
+    "tags": [
+      "轻量SDK",
+      "A股"
+    ],
+    "featured": false
+  },
+  "felixglow/Stock": {
+    "category": "data-feeds",
+    "subcategory": "A 股综合行情 SDK",
+    "market": "ashare",
+    "summary": "基于 Python 线程池在终端并发实时拉取与监控 A 股股价的轻量脚本工具。",
+    "tags": [
+      "终端盯盘",
+      "实时行情"
+    ],
+    "featured": false
+  },
+  "kingschan1204/istock": {
+    "category": "data-feeds",
+    "subcategory": "A 股综合行情 SDK",
+    "market": "ashare",
+    "summary": "基于 Spring Boot + Vue 的 Java A 股数据爬虫与历史行情入库管理系统。",
+    "tags": [
+      "Java",
+      "爬虫",
+      "Spring Boot"
+    ],
+    "featured": false
+  },
+  "rootSunc/CNEquity": {
+    "category": "data-feeds",
+    "subcategory": "本地数据湖与采集管线",
+    "market": "ashare",
+    "summary": "开源 A 股本地数据湖（DuckDB/Parquet），内置 86 个日更数据集、复权、历史成分、PIT 溯源与原生 MCP，免注册使用。",
+    "tags": [
+      "数据湖",
+      "DuckDB",
+      "PIT",
+      "MCP"
+    ],
+    "featured": true,
+    "note": "离线架构审计显示其数据契约、strict_adj 校验与 PIT 口径定义极为严谨；注意历史回填行属 reconstructed 级别而非实时观测 strict PIT。"
+  },
+  "hello245m/free-stockdb": {
+    "category": "data-feeds",
+    "subcategory": "本地数据湖与采集管线",
+    "market": "ashare",
+    "summary": "面向 A 股日 K、分钟 K 与 ETF 分钟数据的本地量化数据库引擎，集成增量同步、复权、批量查询、指标与轻量回测。",
+    "tags": [
+      "本地数据库",
+      "分钟线",
+      "ETF",
+      "复权"
+    ],
+    "featured": true
+  },
+  "submato/ashare-l2": {
+    "category": "data-feeds",
+    "subcategory": "本地数据湖与采集管线",
+    "market": "ashare",
+    "summary": "A 股 Level2 高频数据（十档盘口、逐笔委托、逐笔成交 CSV，2017 年至今）免费下载索引与 Python 读取样例。",
+    "tags": [
+      "Level2",
+      "逐笔数据",
+      "十档盘口"
+    ],
+    "featured": true
+  },
+  "YangSal/ashares_data_collect": {
+    "category": "data-feeds",
+    "subcategory": "本地数据湖与采集管线",
+    "market": "ashare",
+    "summary": "自动化 A 股金融数据采集平台，支持行情/财务/Tick 的 DAG 编排、定时调度与自动查漏补缺。",
+    "tags": [
+      "数据管道",
+      "DAG调度",
+      "Tick"
+    ],
+    "featured": false
+  },
+  "man-group/ArcticDB": {
+    "category": "data-feeds",
+    "subcategory": "本地数据湖与采集管线",
+    "market": "general",
+    "summary": "全球知名量化对冲基金 Man Group 开源的高性能无服务器 DataFrame 时序数据库，C++ 内核 + Python API。",
+    "tags": [
+      "C++",
+      "时序数据库",
+      "机构级"
+    ],
+    "featured": true
+  },
+  "asxinyu/Stock": {
+    "category": "data-feeds",
+    "subcategory": "本地数据湖与采集管线",
+    "market": "ashare",
+    "summary": "中国 A 股 2000–2018 年历史基础信息与日线交易数据归档仓库（C# 工具与静态数据集）。",
+    "tags": [
+      "历史数据集",
+      "C#"
+    ],
+    "featured": false
+  },
+  "Hithink-Tech-Org/Financial-API": {
+    "category": "data-feeds",
+    "subcategory": "同花顺 / 雪球 / 全球行情源",
+    "market": "ashare",
+    "summary": "同花顺官方推出的 A 股金融数据服务，提供实时/历史行情、财报、板块与涨停数据，原生支持 API、MCP、CLI 与 Python。",
+    "tags": [
+      "同花顺官方",
+      "MCP",
+      "DuckDB",
+      "CLI"
+    ],
+    "featured": true
+  },
+  "panghu11033/thsdk": {
+    "category": "data-feeds",
+    "subcategory": "同花顺 / 雪球 / 全球行情源",
+    "market": "multi_ashare",
+    "summary": "同花顺协议 Python 同步证券数据 SDK，覆盖股/指/基/债/期权/板块与问财选股及自选管理。",
+    "tags": [
+      "同花顺",
+      "行情SDK",
+      "板块"
+    ],
+    "featured": false,
+    "note": "2.0 版本已改为封装闭源 native 动态库（hq.so/dll）；1.x 纯协议参考对理解同花顺竞价异动类型表颇有价值。"
+  },
+  "zsrl/pywencai": {
+    "category": "data-feeds",
+    "subcategory": "同花顺 / 雪球 / 全球行情源",
+    "market": "ashare",
+    "summary": "通过 Python 获取同花顺问财自然语言选股与条件筛选结果的效率工具。",
+    "tags": [
+      "同花顺问财",
+      "选股数据"
+    ],
+    "featured": false,
+    "note": "因问财上游风控策略调整，当前版本必须手动配置登录 Cookie 方可调用。"
+  },
+  "uname-yang/pysnowball": {
+    "category": "data-feeds",
+    "subcategory": "同花顺 / 雪球 / 全球行情源",
+    "market": "multi_ashare",
+    "summary": "雪球股票数据 Python 接口封装，获取实时行情、资金流、公告、机构评级与财务指标。",
+    "tags": [
+      "雪球",
+      "行情SDK",
+      "财务数据"
+    ],
+    "featured": false
+  },
+  "decaywood/XueQiuSuperSpider": {
+    "category": "data-feeds",
+    "subcategory": "同花顺 / 雪球 / 全球行情源",
+    "market": "multi_ashare",
+    "summary": "Java 实现的雪球网组合调仓、讨论与行情信息分布式爬虫。",
+    "tags": [
+      "雪球",
+      "Java",
+      "爬虫"
+    ],
+    "featured": false
+  },
+  "simonlin1212/global-stock-data": {
+    "category": "data-feeds",
+    "subcategory": "同花顺 / 雪球 / 全球行情源",
+    "market": "global_crypto",
+    "summary": "面向 AI 编程助手的美股与全球市场数据工具包，主打官方源优先、零鉴权与合规级别标注。",
+    "tags": [
+      "美股数据",
+      "AI Skill",
+      "零鉴权"
+    ],
+    "featured": false
+  },
+  "JerBouma/FinanceDatabase": {
+    "category": "data-feeds",
+    "subcategory": "同花顺 / 雪球 / 全球行情源",
+    "market": "global_crypto",
+    "summary": "收录全球 30 万+ 证券标的（股票、ETF、基金、指数、外汇与加密资产）的分类元数据检索库。",
+    "tags": [
+      "全球标的库",
+      "元数据"
+    ],
+    "featured": false
+  },
+  "AllTick-Official/alltick-realtime-forex-crypto-stock-tick-finance-websocket-api": {
+    "category": "data-feeds",
+    "subcategory": "同花顺 / 雪球 / 全球行情源",
+    "market": "global_crypto",
+    "summary": "AllTick 实时行情 REST/WebSocket 接口示例集，覆盖美港股、外汇、大宗商品与加密货币逐笔行情。",
+    "tags": [
+      "WebSocket",
+      "Tick",
+      "多资产"
+    ],
+    "featured": false
+  },
+  "longbridge/developers": {
+    "category": "data-feeds",
+    "subcategory": "同花顺 / 雪球 / 全球行情源",
+    "market": "global_crypto",
+    "summary": "长桥证券（Longbridge）OpenAPI 开发者文档与多语言行情/交易接口生态站点。",
+    "tags": [
+      "券商OpenAPI",
+      "港美股"
+    ],
+    "featured": false
+  },
+  "vnpy/vnpy": {
+    "category": "backtest-engines",
+    "subcategory": "国产 / A 股全流程框架",
+    "market": "multi_ashare",
+    "summary": "国内最具影响力的开源 Python 量化交易平台框架，事件驱动架构，涵盖 CTA、组合策略、期权与多柜台实盘。",
+    "tags": [
+      "事件驱动",
+      "实盘",
+      "CTP",
+      "桌面GUI"
+    ],
+    "featured": true,
+    "note": "国内期货/商品 CTA 实盘最成熟的开源框架，模块生态完备，股票实盘需配对应券商网关。"
+  },
+  "yutiansut/QUANTAXIS": {
+    "category": "backtest-engines",
+    "subcategory": "国产 / A 股全流程框架",
+    "market": "multi_ashare",
+    "summary": "老牌国产全栈本地量化解决方案，覆盖股票/期货/期权的数据采集、分布式调度、回测、模拟与多账户可视化。",
+    "tags": [
+      "全栈框架",
+      "分布式",
+      "回测"
+    ],
+    "featured": false
+  },
+  "fasiondog/hikyuu": {
+    "category": "backtest-engines",
+    "subcategory": "国产 / A 股全流程框架",
+    "market": "ashare",
+    "summary": "基于 C++ 内核与 Python 接口的高性能 A 股量化交易与系统化回测框架，组件解耦且执行速度极快。",
+    "tags": [
+      "C++",
+      "高性能",
+      "回测",
+      "A股"
+    ],
+    "featured": true
+  },
+  "wondertrader/wondertrader": {
+    "category": "backtest-engines",
+    "subcategory": "国产 / A 股全流程框架",
+    "market": "multi_ashare",
+    "summary": "C++ 核心驱动、Python 策略层的机构级一站式量化研发与低延迟交易框架，覆盖 CTA/HFT/SEL 引擎。",
+    "tags": [
+      "C++",
+      "低延迟",
+      "机构级",
+      "实盘"
+    ],
+    "featured": true
+  },
+  "akfamily/akquant": {
+    "category": "backtest-engines",
+    "subcategory": "国产 / A 股全流程框架",
+    "market": "multi_ashare",
+    "summary": "AKShare 团队推出的 Rust + Python 高性能开源量化回测与交易框架，原生衔接 AKShare 生态。",
+    "tags": [
+      "Rust",
+      "高性能",
+      "回测",
+      "AKShare"
+    ],
+    "featured": true
+  },
+  "khscience/OSkhQuant": {
+    "category": "backtest-engines",
+    "subcategory": "国产 / A 股全流程框架",
+    "market": "ashare",
+    "summary": "看海量化开源版 A 股桌面回测软件（PyQt5），免开户免 QMT，支持 BaoStock/Tushare/通达信导入本地 DuckDB 一键出报告。",
+    "tags": [
+      "桌面GUI",
+      "DuckDB",
+      "回测",
+      "A股"
+    ],
+    "featured": true,
+    "note": "v2.2+ 已弃 CSV/假实盘桩改用本地 DuckDB，补齐涨跌停拒单与分段税费；偏技术指标/缠论择时回测，暂不含动态截面选股。"
+  },
+  "FinHackCN/finhack": {
+    "category": "backtest-engines",
+    "subcategory": "国产 / A 股全流程框架",
+    "market": "ashare",
+    "summary": "易于扩展的国产全流程量化金融框架，贯通数据采集、因子计算/挖掘、机器学习、策略回测到实盘接入。",
+    "tags": [
+      "全栈框架",
+      "因子",
+      "机器学习"
+    ],
+    "featured": false
+  },
+  "bbfamily/abu": {
+    "category": "backtest-engines",
+    "subcategory": "国产 / A 股全流程框架",
+    "market": "multi_ashare",
+    "summary": "阿布量化开源 Python 量化交易系统，内置择时、选股、仓位管理与机器学习模块，支持股票/期货/期权。",
+    "tags": [
+      "全栈框架",
+      "机器学习",
+      "回测"
+    ],
+    "featured": false
+  },
+  "tkfy920/qstock": {
+    "category": "backtest-engines",
+    "subcategory": "国产 / A 股全流程框架",
+    "market": "ashare",
+    "summary": "面向个人研究者的轻量 A 股量化投研包，集成数据获取、可视化绘图、选股与简易回测模块。",
+    "tags": [
+      "个人投研",
+      "选股",
+      "回测"
+    ],
+    "featured": false
+  },
+  "QuantFans/quantdigger": {
+    "category": "backtest-engines",
+    "subcategory": "国产 / A 股全流程框架",
+    "market": "multi_ashare",
+    "summary": "早期国产 Python 开源量化回测框架，支持股票与期货事件驱动回测及图表展示。",
+    "tags": [
+      "回测",
+      "历史项目"
+    ],
+    "featured": false
+  },
+  "AlphaPilotHQ/apilot": {
+    "category": "backtest-engines",
+    "subcategory": "国产 / A 股全流程框架",
+    "market": "multi_ashare",
+    "summary": "自带免费数据源的开源量化交易引擎，覆盖 A 股、美股与加密资产，支持从因子研究到实盘执行。",
+    "tags": [
+      "回测",
+      "多市场",
+      "因子投资"
+    ],
+    "featured": false
+  },
+  "mvpbaggio/backtest-system": {
+    "category": "backtest-engines",
+    "subcategory": "国产 / A 股全流程框架",
+    "market": "ashare",
+    "summary": "专注严谨验证的 A 股轻量回测框架，集成 easy-tdx 数据、自研前复权、7 窗样本外 Walk-Forward 与真实交易成本。",
+    "tags": [
+      "Walk-Forward",
+      "前复权",
+      "真实成本"
+    ],
+    "featured": false
+  },
+  "xxjwxc/shares": {
+    "category": "backtest-engines",
+    "subcategory": "国产 / A 股全流程框架",
+    "market": "ashare",
+    "summary": "Go + UniApp 构建的开源 A 股量化选股与交易辅助系统，包含数据库结构与移动端界面。",
+    "tags": [
+      "Go",
+      "全栈应用",
+      "A股"
+    ],
+    "featured": false
+  },
+  "shidenggui/easytrader": {
+    "category": "backtest-engines",
+    "subcategory": "券商实盘与柜台接口",
+    "market": "ashare",
+    "summary": "A 股个人实盘自动化报单经典工具，支持同花顺客户端、MiniQMT、雪球模拟与跟踪聚宽/米筐组合。",
+    "tags": [
+      "实盘接口",
+      "QMT",
+      "同花顺",
+      "雪球"
+    ],
+    "featured": true
+  },
+  "shidenggui/easyquant": {
+    "category": "backtest-engines",
+    "subcategory": "券商实盘与柜台接口",
+    "market": "ashare",
+    "summary": "与 easyquotation/easytrader 配套的事件驱动轻量 Python A 股量化行情与交易框架。",
+    "tags": [
+      "事件驱动",
+      "实盘接口",
+      "A股"
+    ],
+    "featured": false
+  },
+  "quant-king299/EasyXT": {
+    "category": "backtest-engines",
+    "subcategory": "券商实盘与柜台接口",
+    "market": "ashare",
+    "summary": "面向券商 MiniQMT（xtquant）的二次开发封装库，统一接口、智能参数校验与错误处理，大幅降低实盘接入门槛。",
+    "tags": [
+      "QMT",
+      "xtquant",
+      "实盘接口"
+    ],
+    "featured": true
+  },
+  "kay-ou/ptradeAPI": {
+    "category": "backtest-engines",
+    "subcategory": "券商实盘与柜台接口",
+    "market": "ashare",
+    "summary": "面向恒生 PTrade 量化平台的策略开发、回测与实盘交易 API 文档与示例代码集合。",
+    "tags": [
+      "PTrade",
+      "实盘接口",
+      "A股"
+    ],
+    "featured": false
+  },
+  "sinall/StrategyEase-Python-SDK": {
+    "category": "backtest-engines",
+    "subcategory": "券商实盘与柜台接口",
+    "market": "ashare",
+    "summary": "策略易（StrategyEase）Python SDK，提供 A 股自动化报单与账户监控 HTTP API 接入。",
+    "tags": [
+      "实盘接口",
+      "自动化交易"
+    ],
+    "featured": false
+  },
+  "openctp/openctp": {
+    "category": "backtest-engines",
+    "subcategory": "券商实盘与柜台接口",
+    "market": "ashare",
+    "summary": "国内全柜台 CTPAPI 兼容中间层，让 CTP 程序无缝对接中泰 XTP、华鑫奇点 TORA、东方 OST、东财 EMT 等证券柜台。",
+    "tags": [
+      "C++",
+      "CTP",
+      "券商柜台",
+      "实盘接口"
+    ],
+    "featured": true
+  },
+  "shinnytech/tqsdk-python": {
+    "category": "backtest-engines",
+    "subcategory": "券商实盘与柜台接口",
+    "market": "ashare",
+    "summary": "天勤量化（TqSdk）官方 Python 开发包，国内商品与股指期货实时行情、历史回测与实盘交易标杆工具。",
+    "tags": [
+      "期货",
+      "实盘接口",
+      "回测"
+    ],
+    "featured": true
+  },
+  "timercrack/trader": {
+    "category": "backtest-engines",
+    "subcategory": "券商实盘与柜台接口",
+    "market": "ashare",
+    "summary": "基于原生 CTP 网关（C/C++）与 Django 管理后台构建的期货自动交易与监控系统。",
+    "tags": [
+      "CTP",
+      "期货",
+      "实盘接口"
+    ],
+    "featured": false
+  },
+  "atomat/10jqka-API": {
+    "category": "backtest-engines",
+    "subcategory": "券商实盘与柜台接口",
+    "market": "ashare",
+    "summary": "同花顺客户端底层交易协议研究实现，支持基础账户查询与可转债打新等实验性接口。",
+    "tags": [
+      "同花顺",
+      "协议逆向",
+      "可转债"
+    ],
+    "featured": false
+  },
+  "nautechsystems/nautilus_trader": {
+    "category": "backtest-engines",
+    "subcategory": "国际通用回测与执行引擎",
+    "market": "general",
+    "summary": "生产级 Rust 原生确定性事件驱动量化交易引擎，兼顾纳秒级回测复现与多交易所/多资产低延迟实盘。",
+    "tags": [
+      "Rust",
+      "事件驱动",
+      "低延迟",
+      "机构级"
+    ],
+    "featured": true
+  },
+  "QuantConnect/Lean": {
+    "category": "backtest-engines",
+    "subcategory": "国际通用回测与执行引擎",
+    "market": "general",
+    "summary": "QuantConnect 开源的工业级算法交易与回测引擎（C#/Python），支持股票、期权、期货与外汇全流程回测与实盘。",
+    "tags": [
+      "C#",
+      "事件驱动",
+      "机构级",
+      "实盘"
+    ],
+    "featured": true
+  },
+  "mementum/backtrader": {
+    "category": "backtest-engines",
+    "subcategory": "国际通用回测与执行引擎",
+    "market": "general",
+    "summary": "Python 最经典的事件驱动回测库，策略 API 直观灵活，内置数十种技术指标与绘图分析器。",
+    "tags": [
+      "事件驱动",
+      "回测",
+      "经典框架"
+    ],
+    "featured": true,
+    "note": "生态教程最丰富，但上游自 2024 年后几乎停滞、A 股零原生支持（无涨跌停/T+1/分段费率），实盘集成大多过时。"
+  },
+  "polakowo/vectorbt": {
+    "category": "backtest-engines",
+    "subcategory": "国际通用回测与执行引擎",
+    "market": "general",
+    "summary": "基于 Numba 与 Pandas 的极速向量化量化研究引擎，可在数秒内完成成千上万组策略参数网格回测。",
+    "tags": [
+      "向量化",
+      "Numba",
+      "参数扫描",
+      "高性能"
+    ],
+    "featured": true
+  },
+  "kernc/backtesting.py": {
+    "category": "backtest-engines",
+    "subcategory": "国际通用回测与执行引擎",
+    "market": "general",
+    "summary": "设计极其简洁优雅的 Python 轻量级策略回测库，交互式 Bokeh 净值与交易点可视化报告开箱即用。",
+    "tags": [
+      "轻量回测",
+      "可视化"
+    ],
+    "featured": false
+  },
+  "edtechre/pybroker": {
+    "category": "backtest-engines",
+    "subcategory": "国际通用回测与执行引擎",
+    "market": "general",
+    "summary": "专为机器学习策略设计的 Python 量化回测框架，原生内置 Walk-Forward 样本外验证与 Bootstrap 显著性检验。",
+    "tags": [
+      "Walk-Forward",
+      "机器学习",
+      "回测"
+    ],
+    "featured": true
+  },
+  "Lumiwealth/lumibot": {
+    "category": "backtest-engines",
+    "subcategory": "国际通用回测与执行引擎",
+    "market": "global_crypto",
+    "summary": "面向实盘与 AI Agent 的 Python 交易框架，支持回测、模拟与对接 12+ 海外券商及交易所。",
+    "tags": [
+      "实盘接口",
+      "回测",
+      "AI Agent"
+    ],
+    "featured": false
+  },
+  "StockSharp/StockSharp": {
+    "category": "backtest-engines",
+    "subcategory": "国际通用回测与执行引擎",
+    "market": "general",
+    "summary": "成熟的 C#/.NET 开源算法交易平台，提供可视化策略设计器、历史回测与海量海外券商/交易所连接器。",
+    "tags": [
+      "C#",
+      "桌面GUI",
+      "实盘"
+    ],
+    "featured": false
+  },
+  "Mathieu2301/TickWire": {
+    "category": "backtest-engines",
+    "subcategory": "国际通用回测与执行引擎",
+    "market": "general",
+    "summary": "面向 TypeScript 生态的开源行情数据、本地技术指标与策略回测工具包。",
+    "tags": [
+      "TypeScript",
+      "回测",
+      "技术指标"
+    ],
+    "featured": false
+  },
+  "tripolskypetr/backtest-kit": {
+    "category": "backtest-engines",
+    "subcategory": "国际通用回测与执行引擎",
+    "market": "general",
+    "summary": "结构清晰的 TypeScript 策略回测与实时执行引擎，支持无状态模块化策略编排。",
+    "tags": [
+      "TypeScript",
+      "回测",
+      "实盘"
+    ],
+    "featured": false
+  },
+  "UFund-Me/Qbot": {
+    "category": "backtest-engines",
+    "subcategory": "国际通用回测与执行引擎",
+    "market": "multi_ashare",
+    "summary": "支持本地部署的 AI 自动量化投研与交易机器人平台，整合多框架回测、因子与机器学习策略模板。",
+    "tags": [
+      "AI量化",
+      "本地部署",
+      "回测"
+    ],
+    "featured": false
+  },
+  "0xemmkty/QuantMuse": {
+    "category": "backtest-engines",
+    "subcategory": "国际通用回测与执行引擎",
+    "market": "general",
+    "summary": "集成 AI 辅助分析、实时行情处理与风险管理模块的综合量化交易系统。",
+    "tags": [
+      "AI量化",
+      "风控",
+      "回测"
+    ],
+    "featured": false
+  },
+  "squidKid-deluxe/QTradeX-Algo-Trading-SDK": {
+    "category": "backtest-engines",
+    "subcategory": "跨市场 / 加密引擎参考",
+    "market": "global_crypto",
+    "summary": "集成多目标优化引擎与回测模块的 AI 量化交易 SDK，支持对接 100+ 加密与衍生品交易所。",
+    "tags": [
+      "加密量化",
+      "参数优化",
+      "回测"
+    ],
+    "featured": false
+  },
+  "Superalgos/Superalgos": {
+    "category": "backtest-engines",
+    "subcategory": "跨市场 / 加密引擎参考",
+    "market": "global_crypto",
+    "summary": "全开源可视化加密货币算法交易与数据挖掘平台，具备图形化策略编排与集群回测能力。",
+    "tags": [
+      "加密量化",
+      "可视化编排",
+      "JavaScript"
+    ],
+    "featured": false
+  },
+  "51bitquant/howtrader": {
+    "category": "backtest-engines",
+    "subcategory": "跨市场 / 加密引擎参考",
+    "market": "global_crypto",
+    "summary": "脱胎于 vn.py 架构的加密货币量化交易框架，支持策略研发、回测与主流交易所实盘部署。",
+    "tags": [
+      "加密量化",
+      "vn.py生态",
+      "实盘"
+    ],
+    "featured": false
+  },
+  "AlephTX/aleph-tx": {
+    "category": "backtest-engines",
+    "subcategory": "跨市场 / 加密引擎参考",
+    "market": "global_crypto",
+    "summary": "Rust + Go 编写的永续合约交易基础设施，具备多交易所订单簿录制、按到达序精准回放与守护执行能力。",
+    "tags": [
+      "Rust",
+      "订单簿",
+      "加密量化",
+      "高性能"
+    ],
+    "featured": false
+  },
+  "TauricResearch/TradingAgents": {
+    "category": "ai-agents",
+    "subcategory": "多智能体投研辩论框架",
+    "market": "general",
+    "summary": "现象级开源多智能体金融投研框架，模拟真实机构团队（基本面/技术面/新闻/情绪分析师 + 多空辩论 + 风控经理）协作决策。",
+    "tags": [
+      "多智能体",
+      "LLM",
+      "辩论机制"
+    ],
+    "featured": true
+  },
+  "hsliuping/TradingAgents-CN": {
+    "category": "ai-agents",
+    "subcategory": "多智能体投研辩论框架",
+    "market": "multi_ashare",
+    "summary": "TradingAgents 中文增强版，深度适配国产大模型与 A/港/美股数据源，提供开箱即用的 Web 投研界面。",
+    "tags": [
+      "多智能体",
+      "A股适配",
+      "中文增强"
+    ],
+    "featured": true
+  },
+  "simonlin1212/TradingAgents-astock": {
+    "category": "ai-agents",
+    "subcategory": "多智能体投研辩论框架",
+    "market": "ashare",
+    "summary": "针对大 A 规则深度改造的多 Agent 投研框架，原生接入龙虎榜、游资、解禁等数据，由 7 位分析师按 A 股逻辑辩论决策。",
+    "tags": [
+      "多智能体",
+      "A股适配",
+      "龙虎榜",
+      "辩论机制"
+    ],
+    "featured": true
+  },
+  "KylinMountain/TradingAgents-AShare": {
+    "category": "ai-agents",
+    "subcategory": "多智能体投研辩论框架",
+    "market": "ashare",
+    "summary": "基于 TradingAgents 架构扩展的 15 角色 A 股多智能体投研系统，支持全流程可视化、Claude Code 集成与 Docker 一键部署。",
+    "tags": [
+      "多智能体",
+      "A股适配",
+      "Docker"
+    ],
+    "featured": false
+  },
+  "oficcejo/tradingagents-cn-plus": {
+    "category": "ai-agents",
+    "subcategory": "多智能体投研辩论框架",
+    "market": "multi_ashare",
+    "summary": "TradingAgents-CN 运营增强版，扩展批量股票并行分析、会员点数计费与多用户部署能力。",
+    "tags": [
+      "多智能体",
+      "批量分析",
+      "Web平台"
+    ],
+    "featured": false
+  },
+  "51bodila/Gemini-TradingAgents": {
+    "category": "ai-agents",
+    "subcategory": "多智能体投研辩论框架",
+    "market": "general",
+    "summary": "结合 TradingAgents、Vibe-Trading 与 Google ADK 构建的多 Gemini 模型协同对冲基金投研工作台。",
+    "tags": [
+      "多智能体",
+      "Gemini",
+      "ADK"
+    ],
+    "featured": false
+  },
+  "virattt/ai-hedge-fund": {
+    "category": "ai-agents",
+    "subcategory": "多智能体投研辩论框架",
+    "market": "global_crypto",
+    "summary": "极高人气的开源 AI 对冲基金模拟框架，内置巴菲特、芒格、估值、技术面与风控等多个投资大师 Agent 联合投票。",
+    "tags": [
+      "多智能体",
+      "大师人格",
+      "投研模拟"
+    ],
+    "featured": true
+  },
+  "HKUDS/Vibe-Trading": {
+    "category": "ai-agents",
+    "subcategory": "多智能体投研辩论框架",
+    "market": "general",
+    "summary": "港大数据科学实验室出品的个人多智能体交易助手，打通自然语言策略构想、自动回测与量化研究闭环。",
+    "tags": [
+      "多智能体",
+      "回测",
+      "自然语言"
+    ],
+    "featured": true
+  },
+  "HKUDS/AI-Trader": {
+    "category": "ai-agents",
+    "subcategory": "多智能体投研辩论框架",
+    "market": "general",
+    "summary": "港大开源的 100% 全自动 Agent 原生交易实验框架，评测与运行大模型在真实市场环境下的自主交易表现。",
+    "tags": [
+      "自主交易",
+      "Agent评测",
+      "LLM"
+    ],
+    "featured": true
+  },
+  "AI4Finance-Foundation/FinRobot": {
+    "category": "ai-agents",
+    "subcategory": "多智能体投研辩论框架",
+    "market": "general",
+    "summary": "AI4Finance 开源的企业级金融 AI Agent 平台，内置市场预测、财报深度研报生成与多角色投研工作流。",
+    "tags": [
+      "多智能体",
+      "财报研报",
+      "AI4Finance"
+    ],
+    "featured": true
+  },
+  "AI4Finance-Foundation/FinGPT": {
+    "category": "ai-agents",
+    "subcategory": "多智能体投研辩论框架",
+    "market": "general",
+    "summary": "开源金融大语言模型全栈框架，涵盖金融语料管线、LoRA 轻量微调与多任务情绪/研报分析模型。",
+    "tags": [
+      "金融大模型",
+      "LoRA微调",
+      "AI4Finance"
+    ],
+    "featured": true
+  },
+  "ValueCell-ai/valuecell": {
+    "category": "ai-agents",
+    "subcategory": "多智能体投研辩论框架",
+    "market": "global_crypto",
+    "summary": "社区驱动的开源金融多智能体应用平台，支持模块化组合行情、研报与交易分析 Agent。",
+    "tags": [
+      "多智能体",
+      "开源平台"
+    ],
+    "featured": false
+  },
+  "HuaYaoAI/FinGenius": {
+    "category": "ai-agents",
+    "subcategory": "多智能体投研辩论框架",
+    "market": "ashare",
+    "summary": "面向 A 股市场博弈逻辑设计的多智能体投研应用，通过多视角研判与对抗推理生成标的诊断。",
+    "tags": [
+      "多智能体",
+      "A股适配",
+      "博弈推理"
+    ],
+    "featured": false
+  },
+  "oficcejo/aiagents-stock": {
+    "category": "ai-agents",
+    "subcategory": "多智能体投研辩论框架",
+    "market": "ashare",
+    "summary": "复合多 AI 智能体 A 股盯盘与分析系统，集成游资龙虎榜跟踪、板块轮动预警、关键点位监测并预留 MiniQMT 接入。",
+    "tags": [
+      "多智能体",
+      "龙虎榜",
+      "盯盘预警",
+      "QMT"
+    ],
+    "featured": false
+  },
+  "liangdabiao/easy_investment_Agent_crewai": {
+    "category": "ai-agents",
+    "subcategory": "多智能体投研辩论框架",
+    "market": "ashare",
+    "summary": "基于 AKShare 与 CrewAI 的 A 股 4 角色协同投研平台，自动整合行情、财务、资金流向与市场情绪输出报告。",
+    "tags": [
+      "CrewAI",
+      "AKShare",
+      "多智能体"
+    ],
+    "featured": false
+  },
+  "dongxnb/gupiao": {
+    "category": "ai-agents",
+    "subcategory": "多智能体投研辩论框架",
+    "market": "ashare",
+    "summary": "基于多智能体架构的 A 股交易分析助手，分工完成技术面、基本面与风险评估后汇总决策建议。",
+    "tags": [
+      "多智能体",
+      "A股适配"
+    ],
+    "featured": false
+  },
+  "imanoop7/Financial-Analysis--Multi-Agent-Open-Source-LLM": {
+    "category": "ai-agents",
+    "subcategory": "多智能体投研辩论框架",
+    "market": "general",
+    "summary": "基于开源本地大模型与多智能体协作的股票综合基本面与技术面分析工具。",
+    "tags": [
+      "多智能体",
+      "开源LLM"
+    ],
+    "featured": false
+  },
+  "wangpage/quant-ashare": {
+    "category": "ai-agents",
+    "subcategory": "多智能体投研辩论框架",
+    "market": "ashare",
+    "summary": "定位机构级实践的 A 股量化实验系统，融合多智能体工作流、Barra 中性化与 Level2 微结构因子实现。",
+    "tags": [
+      "多智能体",
+      "Barra中性化",
+      "Level2"
+    ],
+    "featured": false
+  },
+  "ZhuLinsen/daily_stock_analysis": {
+    "category": "ai-agents",
+    "subcategory": "A 股 AI 盯盘与自动化分析",
+    "market": "multi_ashare",
+    "summary": "超高人气 LLM 多市场股票每日智能分析系统，聚合多源行情、实时新闻与决策看板，支持 GitHub Actions 零成本定时推送。",
+    "tags": [
+      "定时推送",
+      "每日复盘",
+      "零成本运行",
+      "A股"
+    ],
+    "featured": true
+  },
+  "ZhuLinsen/alphasift": {
+    "category": "ai-agents",
+    "subcategory": "A 股 AI 盯盘与自动化分析",
+    "market": "multi_ashare",
+    "summary": "覆盖 A/美/港/日/韩/台/印 7 市场的 AI 量化选股与公开验真引擎，支持 YAML 多因子、公告排雷与 14 工具 MCP。",
+    "tags": [
+      "选股",
+      "公告排雷",
+      "MCP",
+      "多市场"
+    ],
+    "featured": true
+  },
+  "ArvinLovegood/go-stock": {
+    "category": "ai-agents",
+    "subcategory": "A 股 AI 盯盘与自动化分析",
+    "market": "multi_ashare",
+    "summary": "Go + Wails 打造的本地桌面 AI 股票分析工作台，支持 A/港/美/ETF K 线、15 路买卖点预警、提示词回测与本地 MCP。",
+    "tags": [
+      "Go",
+      "桌面应用",
+      "MCP",
+      "预警推送"
+    ],
+    "featured": true
+  },
+  "TNT-Likely/PanWatch": {
+    "category": "ai-agents",
+    "subcategory": "A 股 AI 盯盘与自动化分析",
+    "market": "multi_ashare",
+    "summary": "支持自托管与 PWA 的 AI 盯盘监控台，结合 TradingAgents 提供 A/港/美股持仓洞察与盘中异动推送。",
+    "tags": [
+      "自托管",
+      "PWA",
+      "盯盘预警"
+    ],
+    "featured": true
+  },
+  "shy3130/tick-stock-panel": {
+    "category": "ai-agents",
+    "subcategory": "A 股 AI 盯盘与自动化分析",
+    "market": "ashare",
+    "summary": "零运维自托管 A 股插件化量化工作台（DuckDB 底座），融合 LLM 辅助策略定制、个股分析、盘中监控与回测复盘。",
+    "tags": [
+      "DuckDB",
+      "插件化",
+      "回测",
+      "A股"
+    ],
+    "featured": true
+  },
+  "jundizhou/easy-stock": {
+    "category": "ai-agents",
+    "subcategory": "A 股 AI 盯盘与自动化分析",
+    "market": "ashare",
+    "summary": "Go 构建的轻量级 A 股 AI 智能投研桌面工作台，主打本地运行与流畅行情交互。",
+    "tags": [
+      "Go",
+      "桌面应用",
+      "A股"
+    ],
+    "featured": false
+  },
+  "24mlight/A_Share_investment_Agent": {
+    "category": "ai-agents",
+    "subcategory": "A 股 AI 盯盘与自动化分析",
+    "market": "ashare",
+    "summary": "面向 A 股投资决策辅助的开源 Python AI Agent 系统，提供多维度股票分析与策略研判工作流。",
+    "tags": [
+      "AI Agent",
+      "A股适配"
+    ],
+    "featured": false
+  },
+  "ZhiweiChen-coder/OpenAshare": {
+    "category": "ai-agents",
+    "subcategory": "A 股 AI 盯盘与自动化分析",
+    "market": "ashare",
+    "summary": "新一代 A 股 AI 投研桌面，将个股行情、实时财经新闻与 AI 深度研判整合于单一联动视图。",
+    "tags": [
+      "AI投研台",
+      "A股适配"
+    ],
+    "featured": false
+  },
+  "Ogannesson/ashare-llm-analyst": {
+    "category": "ai-agents",
+    "subcategory": "A 股 AI 盯盘与自动化分析",
+    "market": "ashare",
+    "summary": "Python 编写的 A 股大语言模型智能分析工具，结合结构化行情数据生成投资洞察与个股研报。",
+    "tags": [
+      "LLM分析",
+      "A股适配"
+    ],
+    "featured": false
+  },
+  "wjt0321/china-stock-analyst": {
+    "category": "ai-agents",
+    "subcategory": "A 股 AI 盯盘与自动化分析",
+    "market": "ashare",
+    "summary": "面向中国 A 股的 AI 股票分析师工具，辅助开展行情梳理与标的基本面解读。",
+    "tags": [
+      "LLM分析",
+      "A股适配"
+    ],
+    "featured": false
+  },
+  "run-bigpig/jcp": {
+    "category": "ai-agents",
+    "subcategory": "A 股 AI 盯盘与自动化分析",
+    "market": "ashare",
+    "summary": "韭菜盘（JCP AI），基于 Wails + Go + React 的桌面多 Agent 协作 A 股分析工具。",
+    "tags": [
+      "Go",
+      "桌面应用",
+      "多智能体"
+    ],
+    "featured": false,
+    "note": "仓库已于 2026 年归档（Archived），可参考其 Wails + React 桌面端交互架构，不建议新部署依赖。"
+  },
+  "x-pai/AlphaBot": {
+    "category": "ai-agents",
+    "subcategory": "A 股 AI 盯盘与自动化分析",
+    "market": "multi_ashare",
+    "summary": "对话式 AI 智能股票分析助手，支持行情查询、指标解读与趋势辅助研判。",
+    "tags": [
+      "AI助手",
+      "个股分析"
+    ],
+    "featured": false
+  },
+  "hengruiyun/AI-Stock-Master": {
+    "category": "ai-agents",
+    "subcategory": "A 股 AI 盯盘与自动化分析",
+    "market": "multi_ashare",
+    "summary": "覆盖中/港/美三地的 AI 股票趋势分析平台，结合多维数据预分析与大模型解读。",
+    "tags": [
+      "趋势分析",
+      "多市场",
+      "LLM"
+    ],
+    "featured": false
+  },
+  "qilihei/StockAgent": {
+    "category": "ai-agents",
+    "subcategory": "A 股 AI 盯盘与自动化分析",
+    "market": "ashare",
+    "summary": "AI 驱动的智能量化分析与个股诊断智能体平台。",
+    "tags": [
+      "AI Agent",
+      "个股分析"
+    ],
+    "featured": false
+  },
+  "AnacondaKC/Aniu": {
+    "category": "ai-agents",
+    "subcategory": "A 股 AI 盯盘与自动化分析",
+    "market": "ashare",
+    "summary": "结合东方财富妙想与 Agent 工作流的 A 股 AI 模拟炒股实验平台。",
+    "tags": [
+      "模拟炒股",
+      "东方财富",
+      "Agent工作流"
+    ],
+    "featured": false
+  },
+  "SilentFleetKK/ai-market-pulse": {
+    "category": "ai-agents",
+    "subcategory": "A 股 AI 盯盘与自动化分析",
+    "market": "multi_ashare",
+    "summary": "基于 AKShare 与 GitHub Pages 的零代码每日 AI 市场研报工具，一键将自选股清单转为每日复盘简报。",
+    "tags": [
+      "每日简报",
+      "AKShare",
+      "GitHub Pages"
+    ],
+    "featured": false
+  },
+  "HustWolfzzb/easyQuantify": {
+    "category": "ai-agents",
+    "subcategory": "A 股 AI 盯盘与自动化分析",
+    "market": "ashare",
+    "summary": "结合 RAG 知识库深度分析个股，并探索用视觉大模型（VLM）操控 PC 券商客户端实现自动化交易的实验框架。",
+    "tags": [
+      "RAG",
+      "VLM操控",
+      "A股"
+    ],
+    "featured": false
+  },
+  "agentpit-io/hunter-community": {
+    "category": "ai-agents",
+    "subcategory": "A 股 AI 盯盘与自动化分析",
+    "market": "multi_ashare",
+    "summary": "开源本地化金融 AI Agent 工作台（社区版），支持 Docker Compose 部署与 MCP 工具扩展。",
+    "tags": [
+      "本地部署",
+      "MCP",
+      "Docker"
+    ],
+    "featured": false
+  },
+  "YoungCan-Wang/WyckoffTradingAgent": {
+    "category": "ai-agents",
+    "subcategory": "A 股 AI 盯盘与自动化分析",
+    "market": "ashare",
+    "summary": "融合威科夫（Wyckoff）量价分析方法论的开源 AI 选股与交易智能体，提供 A 股扫描与 CLI 工作流。",
+    "tags": [
+      "威科夫",
+      "量价分析",
+      "CLI",
+      "A股"
+    ],
+    "featured": false
+  },
+  "OpenByteInc/QuantDinger": {
+    "category": "ai-agents",
+    "subcategory": "全球 AI 投研与自主交易 Agent",
+    "market": "general",
+    "summary": "全栈自托管开源 Agentic 量化操作系统，集成 AI 投研、Python 策略编写、因子发现与回测执行。",
+    "tags": [
+      "Agent OS",
+      "因子发现",
+      "回测",
+      "自托管"
+    ],
+    "featured": true
+  },
+  "virattt/dexter": {
+    "category": "ai-agents",
+    "subcategory": "全球 AI 投研与自主交易 Agent",
+    "market": "global_crypto",
+    "summary": "TypeScript 构建的自主深度金融研究 Agent，能够自动拆解财报问题、多步拉取数据并交叉核验得出结论。",
+    "tags": [
+      "TypeScript",
+      "深度投研",
+      "财报分析"
+    ],
+    "featured": true
+  },
+  "virattt/ai-financial-agent": {
+    "category": "ai-agents",
+    "subcategory": "全球 AI 投研与自主交易 Agent",
+    "market": "global_crypto",
+    "summary": "轻量 TypeScript 金融投研智能体模板，演示工具调用与基本面研判自动化流程。",
+    "tags": [
+      "TypeScript",
+      "投研Agent"
+    ],
+    "featured": false
+  },
+  "TraderAlice/OpenAlice": {
+    "category": "ai-agents",
+    "subcategory": "全球 AI 投研与自主交易 Agent",
+    "market": "global_crypto",
+    "summary": "定位“一人华尔街”的 TypeScript AI 交易智能体，覆盖股票、加密、商品、外汇与宏观全链条投研。",
+    "tags": [
+      "TypeScript",
+      "多资产",
+      "自主交易"
+    ],
+    "featured": false
+  },
+  "NoFxAiOS/nofx": {
+    "category": "ai-agents",
+    "subcategory": "全球 AI 投研与自主交易 Agent",
+    "market": "global_crypto",
+    "summary": "Go 编写的跨市场 AI 交易终端助手，支持美股、大宗商品、外汇与加密货币分析与套利辅助。",
+    "tags": [
+      "Go",
+      "交易终端",
+      "多资产"
+    ],
+    "featured": false
+  },
+  "ginlix-ai/LangAlpha": {
+    "category": "ai-agents",
+    "subcategory": "全球 AI 投研与自主交易 Agent",
+    "market": "general",
+    "summary": "基于 LangGraph 构建的“金融市场版 Claude Code”，面向专业投资者的交互式自主研究 Agent。",
+    "tags": [
+      "LangGraph",
+      "深度投研",
+      "交互式"
+    ],
+    "featured": false
+  },
+  "BruceLanLan/augur": {
+    "category": "ai-agents",
+    "subcategory": "全球 AI 投研与自主交易 Agent",
+    "market": "multi_ashare",
+    "summary": "本地优先的投资研究记忆系统，内置 18 位投资大师独立分析与加权共识，带时间语义证据溯源与 MCP 接口。",
+    "tags": [
+      "研究记忆",
+      "大师共识",
+      "MCP",
+      "本地优先"
+    ],
+    "featured": true
+  },
+  "OnePunchMonk/AgentQuant": {
+    "category": "ai-agents",
+    "subcategory": "全球 AI 投研与自主交易 Agent",
+    "market": "general",
+    "summary": "面向自主量化研究 Agent 的可复现、失败感知实验框架，让 Agent 提出假设、记录证伪并持续迭代策略。",
+    "tags": [
+      "LangGraph",
+      "自主研究",
+      "实验治理"
+    ],
+    "featured": false
+  },
+  "mirror29/inalpha": {
+    "category": "ai-agents",
+    "subcategory": "全球 AI 投研与自主交易 Agent",
+    "market": "general",
+    "summary": "专业向开源量化 Agent 框架，由智能体动态挑选当前有效因子择时，并自动生成完整策略代码进行回测。",
+    "tags": [
+      "因子择时",
+      "代码生成",
+      "回测"
+    ],
+    "featured": false
+  },
+  "TradingGoose/TradingGoose-Studio": {
+    "category": "ai-agents",
+    "subcategory": "全球 AI 投研与自主交易 Agent",
+    "market": "general",
+    "summary": "可视化 AI 投资工作流编排平台，支持 PineScript 技术分析与模块化智能体流水线搭建。",
+    "tags": [
+      "TypeScript",
+      "工作流编排",
+      "PineScript"
+    ],
+    "featured": false
+  },
+  "Wind-Alice/AliceMarket": {
+    "category": "skills-mcp",
+    "subcategory": "金融数据 MCP Server",
+    "market": "ashare",
+    "summary": "万得（Wind）生态面向 AI Agent 开放的金融数据、专业工具与 Skills 接入层，通过 MCP/Skill/API 提供股债基期宏观数据。",
+    "tags": [
+      "Wind万得",
+      "MCP",
+      "Agent Skill",
+      "A股"
+    ],
+    "featured": true
+  },
+  "FtShare-Lab/FtShare-MCP": {
+    "category": "skills-mcp",
+    "subcategory": "金融数据 MCP Server",
+    "market": "ashare",
+    "summary": "面向 AI Agent 的标准金融数据 MCP Server，接入基础行情与 FtShare 特色因子，返回结构化可核对结果。",
+    "tags": [
+      "MCP",
+      "特色因子",
+      "A股"
+    ],
+    "featured": false
+  },
+  "guangxiangdebizi/FinanceMCP": {
+    "category": "skills-mcp",
+    "subcategory": "金融数据 MCP Server",
+    "market": "multi_ashare",
+    "summary": "集成 Tushare 与 Binance API 的 TypeScript 金融 MCP Server，为 Claude 等模型提供股票、基金、宏观与加密实时数据。",
+    "tags": [
+      "MCP",
+      "TypeScript",
+      "Tushare"
+    ],
+    "featured": true
+  },
+  "akfamily/aktools": {
+    "category": "skills-mcp",
+    "subcategory": "金融数据 MCP Server",
+    "market": "multi_ashare",
+    "summary": "AKShare 官方推出的 HTTP API 与 MCP Server 封装，让任意编程语言及 Claude/Cursor 助手零代码调用全部 AKShare 接口。",
+    "tags": [
+      "MCP",
+      "AKShare",
+      "FastAPI"
+    ],
+    "featured": true
+  },
+  "zwldarren/akshare-one-mcp": {
+    "category": "skills-mcp",
+    "subcategory": "金融数据 MCP Server",
+    "market": "ashare",
+    "summary": "基于 akshare-one 封装的轻量级中国股市数据 MCP Server，专注为 AI 助手提供规整的 A 股查询工具。",
+    "tags": [
+      "MCP",
+      "AKShare",
+      "A股"
+    ],
+    "featured": false
+  },
+  "komako-workshop/digital-oracle": {
+    "category": "skills-mcp",
+    "subcategory": "金融数据 MCP Server",
+    "market": "general",
+    "summary": "“少看新闻，直读价格”——零依赖开源宏观与全球市场真实价格图谱 MCP Server，专为 AI 投研 Agent 设计。",
+    "tags": [
+      "MCP",
+      "宏观价格",
+      "零依赖"
+    ],
+    "featured": false
+  },
+  "6551Team/opennews-mcp": {
+    "category": "skills-mcp",
+    "subcategory": "金融数据 MCP Server",
+    "market": "global_crypto",
+    "summary": "集实时财经新闻聚合、AI 情绪评级与交易信号推送于一体的 MCP Server。",
+    "tags": [
+      "MCP",
+      "新闻聚合",
+      "情绪评级"
+    ],
+    "featured": false
+  },
+  "okx/agent-trade-kit": {
+    "category": "skills-mcp",
+    "subcategory": "金融数据 MCP Server",
+    "market": "global_crypto",
+    "summary": "OKX 官方交易 MCP Server，支持 AI Agent 通过标准协议连接现货、合约、期权与网格机器人。",
+    "tags": [
+      "MCP",
+      "加密交易",
+      "TypeScript"
+    ],
+    "featured": false
+  },
+  "quantskills/quantskills": {
+    "category": "skills-mcp",
+    "subcategory": "A 股量化与复盘 Skills",
+    "market": "ashare",
+    "summary": "QuantSkills（PandaAI）开源量化 Agent Skill 全景导航，覆盖从数据、因子研究、回测验证到风险监控的契约化技能目录。",
+    "tags": [
+      "Agent Skill",
+      "A股",
+      "生态目录"
+    ],
+    "featured": true,
+    "note": "200+ 契约化量化技能目录，适合作为 AI Agent 工作流设计参考；具体策略与回测仍需搭配专业数据/引擎落地。"
+  },
+  "quantskills/QuantStudio": {
+    "category": "skills-mcp",
+    "subcategory": "A 股量化与复盘 Skills",
+    "market": "ashare",
+    "summary": "QuantSkills 配套的本地 AI 研究与办公工作台，用于编排量化技能、专家角色、本地数据与报告产出。",
+    "tags": [
+      "Agent工作台",
+      "Agent Skill",
+      "JavaScript"
+    ],
+    "featured": false
+  },
+  "quantskills/skill-market-daily-review": {
+    "category": "skills-mcp",
+    "subcategory": "A 股量化与复盘 Skills",
+    "market": "ashare",
+    "summary": "面向 Claude/Codex/Cursor 的 A 股盘后每日市场复盘报告生成 Agent Skill。",
+    "tags": [
+      "Agent Skill",
+      "盘后复盘",
+      "A股"
+    ],
+    "featured": false
+  },
+  "quantskills/skill-b7-lhb-monitor": {
+    "category": "skills-mcp",
+    "subcategory": "A 股量化与复盘 Skills",
+    "market": "ashare",
+    "summary": "A 股龙虎榜监控与营业部席位标签匹配（北向/机构/游资/量化）Skill，自动生成次日关注清单与交互式 HTML 看板。",
+    "tags": [
+      "Agent Skill",
+      "龙虎榜",
+      "游资席位"
+    ],
+    "featured": true
+  },
+  "quantskills/skill-quant-factor-skill-factory": {
+    "category": "skills-mcp",
+    "subcategory": "A 股量化与复盘 Skills",
+    "market": "ashare",
+    "summary": "QuantSkills 因子研究专用 Skill 工厂仓库，封装标准化因子构建与检验工作流。",
+    "tags": [
+      "Agent Skill",
+      "因子研究"
+    ],
+    "featured": false
+  },
+  "wbh604/UZI-Skill": {
+    "category": "skills-mcp",
+    "subcategory": "A 股量化与复盘 Skills",
+    "market": "multi_ashare",
+    "summary": "游资（UZI）投研 Skills 集合，整合 66 位投资名家视角、22 维数据与 180 条量化规则，覆盖 A/港/美股。",
+    "tags": [
+      "Agent Skill",
+      "游资思维",
+      "多维规则"
+    ],
+    "featured": true
+  },
+  "jwangkun/claude-for-financial-services-cn": {
+    "category": "skills-mcp",
+    "subcategory": "A 股量化与复盘 Skills",
+    "market": "ashare",
+    "summary": "基于 Anthropic 官方金融技能库深度本土化的 63 个 Claude Skills，全面适配中国 A 股财报准则与国内投研流程。",
+    "tags": [
+      "Agent Skill",
+      "Claude Code",
+      "A股本土化"
+    ],
+    "featured": true
+  },
+  "lzwme/finance-quant-skills": {
+    "category": "skills-mcp",
+    "subcategory": "A 股量化与复盘 Skills",
+    "market": "ashare",
+    "summary": "持续维护的金融量化交易 Agent Skills 技能仓，重点聚焦 A 股行情分析与策略辅助。",
+    "tags": [
+      "Agent Skill",
+      "A股"
+    ],
+    "featured": false
+  },
+  "shouldnotappearcalm/a-share-skill": {
+    "category": "skills-mcp",
+    "subcategory": "A 股量化与复盘 Skills",
+    "market": "ashare",
+    "summary": "基于 AKShare 的 A 股数据分析、量化选股与本地模拟买卖账户 Claude Code Skill 集合。",
+    "tags": [
+      "Agent Skill",
+      "AKShare",
+      "模拟交易"
+    ],
+    "featured": false
+  },
+  "VernonOY/alpha-skills": {
+    "category": "skills-mcp",
+    "subcategory": "A 股量化与复盘 Skills",
+    "market": "ashare",
+    "summary": "面向 AI 编程助手的中国 A 股量化因子挖掘与回测验证专用 Skills 集合。",
+    "tags": [
+      "Agent Skill",
+      "因子研究",
+      "A股"
+    ],
+    "featured": false
+  },
+  "zhangpelf/ashare-factor-agent-workflow": {
+    "category": "skills-mcp",
+    "subcategory": "A 股量化与复盘 Skills",
+    "market": "ashare",
+    "summary": "A 股因子挖掘与 Agent 工作流引擎，支持 IC/IR、分组回测、Fama-MacBeth 回归、24 张出版级图表与对抗式评审。",
+    "tags": [
+      "Agent Skill",
+      "因子检验",
+      "Fama-MacBeth"
+    ],
+    "featured": true
+  },
+  "terancejiang/financial-report-minesweeper": {
+    "category": "skills-mcp",
+    "subcategory": "A 股量化与复盘 Skills",
+    "market": "ashare",
+    "summary": "基于唐朝《手把手教你读财报》方法论打造的 A 股财报排雷 Claude Code Skill，内置 28 条财务造假与风险检测规则。",
+    "tags": [
+      "Agent Skill",
+      "财报排雷",
+      "基本面"
+    ],
+    "featured": true
+  },
+  "lyra81604/zhengxi-views": {
+    "category": "skills-mcp",
+    "subcategory": "机构方法论与产业链投研 Skills",
+    "market": "ashare",
+    "summary": "可溯源原文的易方达郑希投研方法论 Agent Skill，结合全市场公募基金真实数据实现零杜撰问答与基金打分。",
+    "tags": [
+      "Agent Skill",
+      "公募基金",
+      "可溯源"
+    ],
+    "featured": false
+  },
+  "xbtlin/ai-berkshire": {
+    "category": "skills-mcp",
+    "subcategory": "机构方法论与产业链投研 Skills",
+    "market": "multi_ashare",
+    "summary": "支持 Claude Code/Codex 的价值投资多 Agent 并行研究框架，融合巴菲特、芒格、段永平、李录四位大师方法论。",
+    "tags": [
+      "Agent Skill",
+      "价值投资",
+      "多Agent"
+    ],
+    "featured": true
+  },
+  "muxuuu/serenity-skill": {
+    "category": "skills-mcp",
+    "subcategory": "机构方法论与产业链投研 Skills",
+    "market": "multi_ashare",
+    "summary": "基于知名产业链分析师 Serenity 方法论提炼的供应链瓶颈（卡脖子）股票研究 Agent Skill。",
+    "tags": [
+      "Agent Skill",
+      "产业链研究",
+      "Serenity"
+    ],
+    "featured": false
+  },
+  "fadewalk/serenity-stock-choke": {
+    "category": "skills-mcp",
+    "subcategory": "机构方法论与产业链投研 Skills",
+    "market": "multi_ashare",
+    "summary": "零依赖 A/港/美股“卡脖子”产业链瓶颈选股 Skill，适用于 Claude Code 与 Codex。",
+    "tags": [
+      "Agent Skill",
+      "产业链研究",
+      "Serenity"
+    ],
+    "featured": false
+  },
+  "haskaomni/serenity-skill": {
+    "category": "skills-mcp",
+    "subcategory": "机构方法论与产业链投研 Skills",
+    "market": "general",
+    "summary": "面向 Codex 的 Serenity 投研技能包，将市场动态转化为可验证的产业链投资假设框架。",
+    "tags": [
+      "Agent Skill",
+      "Codex",
+      "Serenity"
+    ],
+    "featured": false
+  },
+  "yijiashu/serenity-skill": {
+    "category": "skills-mcp",
+    "subcategory": "机构方法论与产业链投研 Skills",
+    "market": "multi_ashare",
+    "summary": "蒸馏 5000+ 条 Serenity 公开推文逻辑沉淀而成的产业链研究 Agent Skill。",
+    "tags": [
+      "Agent Skill",
+      "产业链研究",
+      "Serenity"
+    ],
+    "featured": false
+  },
+  "leslieyeo/serenity-reply": {
+    "category": "skills-mcp",
+    "subcategory": "机构方法论与产业链投研 Skills",
+    "market": "general",
+    "summary": "聚焦 AI 与半导体供应链分析的 Serenity 思维框架蒸馏提示词与技能库。",
+    "tags": [
+      "Agent Skill",
+      "半导体AI",
+      "Serenity"
+    ],
+    "featured": false
+  },
+  "rollingSirius/equity-research-skill": {
+    "category": "skills-mcp",
+    "subcategory": "机构方法论与产业链投研 Skills",
+    "market": "general",
+    "summary": "深度个股与财报研究 AI Skill，按九章节机构研报范式输出单股深度剖析与 DCF 估值。",
+    "tags": [
+      "Agent Skill",
+      "深度研报",
+      "DCF估值"
+    ],
+    "featured": false
+  },
+  "agi-now/buffett-skills": {
+    "category": "skills-mcp",
+    "subcategory": "机构方法论与产业链投研 Skills",
+    "market": "general",
+    "summary": "基于巴菲特护城河与长期复利投资哲学构建的 AI 分析 Skills 集合。",
+    "tags": [
+      "Agent Skill",
+      "价值投资"
+    ],
+    "featured": false
+  },
+  "Allencake/mit-trader-skill": {
+    "category": "skills-mcp",
+    "subcategory": "机构方法论与产业链投研 Skills",
+    "market": "general",
+    "summary": "将 MIT 18.S096 量化公开课核心方法封装为 Claude Skill，含回测三关校验、GARCH 止损、Kelly 仓位、VaR 与模拟账本。",
+    "tags": [
+      "Agent Skill",
+      "风控",
+      "Kelly仓位",
+      "MIT课程"
+    ],
+    "featured": true
+  },
+  "CheshireMew/Price-action-analysis": {
+    "category": "skills-mcp",
+    "subcategory": "机构方法论与产业链投研 Skills",
+    "market": "general",
+    "summary": "面向 Codex 的价格行为学（Price Action）图表自动标注与结构分析 Skill。",
+    "tags": [
+      "Agent Skill",
+      "价格行为",
+      "图表分析"
+    ],
+    "featured": false
+  },
+  "anthropics/financial-services": {
+    "category": "skills-mcp",
+    "subcategory": "通用金融 Agent Skills 生态",
+    "market": "general",
+    "summary": "Anthropic 官方开源的金融服务领域参考 Agents、Skills 与数据连接器，覆盖投行、权益研究与私募工作流。",
+    "tags": [
+      "官方标杆",
+      "Agent Skill",
+      "Claude"
+    ],
+    "featured": true
+  },
+  "tradermonty/claude-trading-skills": {
+    "category": "skills-mcp",
+    "subcategory": "通用金融 Agent Skills 生态",
+    "market": "global_crypto",
+    "summary": "面向股票投资者与交易员的 Claude Code 技能库，覆盖大盘诊断、技术绘图、经济日历与条件选股。",
+    "tags": [
+      "Agent Skill",
+      "Claude Code",
+      "选股"
+    ],
+    "featured": true
+  },
+  "himself65/finance-skills": {
+    "category": "skills-mcp",
+    "subcategory": "通用金融 Agent Skills 生态",
+    "market": "general",
+    "summary": "高关注度 AI 金融分析 Agent Skills 合集，开箱即用于 Claude Code 等主流 Agent 运行时。",
+    "tags": [
+      "Agent Skill",
+      "Claude Code"
+    ],
+    "featured": false
+  },
+  "RKiding/Awesome-finance-skills": {
+    "category": "skills-mcp",
+    "subcategory": "通用金融 Agent Skills 生态",
+    "market": "general",
+    "summary": "免费开源的金融分析 Agent Skills 精选合集与快速入门指南。",
+    "tags": [
+      "Agent Skill",
+      "资源合集"
+    ],
+    "featured": false
+  },
+  "ml4t/skills": {
+    "category": "skills-mcp",
+    "subcategory": "通用金融 Agent Skills 生态",
+    "market": "general",
+    "summary": "《机器学习与算法交易（ML4T）》配套 Agent Skills，专注防数据泄露的量化 ML、严谨回测与样本外验证。",
+    "tags": [
+      "Agent Skill",
+      "防过拟合",
+      "ML4T"
+    ],
+    "featured": true
+  },
+  "HimanshuJ16/Algo-Trading-Skills": {
+    "category": "skills-mcp",
+    "subcategory": "通用金融 Agent Skills 生态",
+    "market": "general",
+    "summary": "遵循 agentskills.io 标准的 500+ 算法交易技能库，每项技能均附带可执行 Python 量化代码。",
+    "tags": [
+      "Agent Skill",
+      "算法交易",
+      "500+技能"
+    ],
+    "featured": false
+  },
+  "JerryLiu369/awesome-quant-skills": {
+    "category": "skills-mcp",
+    "subcategory": "通用金融 Agent Skills 生态",
+    "market": "multi_ashare",
+    "summary": "聚焦量化金融领域的 Agent Skills、金融 MCP Server 与 Skill 原生系统精选索引，涵盖 A 股、加密与美股。",
+    "tags": [
+      "Awesome列表",
+      "Agent Skill",
+      "MCP"
+    ],
+    "featured": false
+  },
+  "shiyu-coder/Kronos": {
+    "category": "factors-ml",
+    "subcategory": "金融时序与 K 线基础模型",
+    "market": "multi_ashare",
+    "summary": "清华大学开源的金融市场 K 线语言基础模型（AAAI 2026），通过 BSQ 分层量化编码 OHLCV 实现零样本走势预测。",
+    "tags": [
+      "基础模型",
+      "Kronos",
+      "K线预测",
+      "PyTorch"
+    ],
+    "featured": true,
+    "note": "纯 OHLCV 形态预测基座模型（不含回测引擎）；在 A 股多头选股中直接当打分信号易受噪声影响，提取预测波动路径特征更有参考价值。"
+  },
+  "Vincentwei1021/kronos-guide-cn": {
+    "category": "factors-ml",
+    "subcategory": "金融时序与 K 线基础模型",
+    "market": "ashare",
+    "summary": "Kronos 金融 K 线基础模型中文实战指南，系统讲解 A 股数据准备、预测推理、模型微调与回测集成。",
+    "tags": [
+      "Kronos",
+      "中文指南",
+      "微调"
+    ],
+    "featured": false
+  },
+  "Fidingks/facecat-kronos": {
+    "category": "factors-ml",
+    "subcategory": "金融时序与 K 线基础模型",
+    "market": "ashare",
+    "summary": "花卷猫量化团队基于清华 Kronos 模型打造的 A 股历史走势分析与 K 线预测桌面/交互工具。",
+    "tags": [
+      "Kronos",
+      "A股",
+      "预测应用"
+    ],
+    "featured": false
+  },
+  "raydez/kronos-ai": {
+    "category": "factors-ml",
+    "subcategory": "金融时序与 K 线基础模型",
+    "market": "ashare",
+    "summary": "基于 Kronos 金融大模型的前后端分离 A 股走势预测分析系统（FastAPI 后端 + 现代 Web 界面）。",
+    "tags": [
+      "Kronos",
+      "FastAPI",
+      "Web应用"
+    ],
+    "featured": false
+  },
+  "poetony/Kronos-stock-prediction": {
+    "category": "factors-ml",
+    "subcategory": "金融时序与 K 线基础模型",
+    "market": "ashare",
+    "summary": "基于 Kronos 深度学习模型的交互式 A 股实时数据拉取与未来 K 线走势预测应用。",
+    "tags": [
+      "Kronos",
+      "A股",
+      "预测应用"
+    ],
+    "featured": false
+  },
+  "google-research/timesfm": {
+    "category": "factors-ml",
+    "subcategory": "金融时序与 K 线基础模型",
+    "market": "general",
+    "summary": "Google Research 开源的预训练时序基础模型（Time Series Foundation Model），支持零样本多步金融与宏观序列预测。",
+    "tags": [
+      "基础模型",
+      "时序预测",
+      "Google"
+    ],
+    "featured": true
+  },
+  "awslabs/gluonts": {
+    "category": "factors-ml",
+    "subcategory": "金融时序与 K 线基础模型",
+    "market": "general",
+    "summary": "AWS 开源的概率时序深度学习建模工具包，支持输出分位数与预测区间（适合波动率与风险建模）。",
+    "tags": [
+      "概率预测",
+      "时序预测",
+      "PyTorch"
+    ],
+    "featured": false
+  },
+  "Nixtla/mlforecast": {
+    "category": "factors-ml",
+    "subcategory": "金融时序与 K 线基础模型",
+    "market": "general",
+    "summary": "Nixtla 出品的高扩展机器学习时序预测框架，与 LightGBM/XGBoost 深度配合处理大规模多标的面板序列。",
+    "tags": [
+      "时序预测",
+      "LightGBM",
+      "XGBoost"
+    ],
+    "featured": false
+  },
+  "microsoft/RD-Agent": {
+    "category": "factors-ml",
+    "subcategory": "因子库、清洗与自动化挖掘",
+    "market": "general",
+    "summary": "微软亚洲研究院开源的自动化研发 Agent 框架，支持自动提出金融因子假设、生成代码并联动 Qlib 迭代演化。",
+    "tags": [
+      "因子挖掘",
+      "Qlib",
+      "AI研发",
+      "微软"
+    ],
+    "featured": true
+  },
+  "qusong0627/QuantMind": {
+    "category": "factors-ml",
+    "subcategory": "因子库、清洗与自动化挖掘",
+    "market": "multi_ashare",
+    "summary": "深度集成微软 Qlib、RD-Agent 因子演化与 13 种 ML/DL 模型的开源 AI 原生多市场量化平台（300+ 维因子挖掘）。",
+    "tags": [
+      "Qlib",
+      "RD-Agent",
+      "LightGBM",
+      "因子挖掘"
+    ],
+    "featured": true
+  },
+  "LLMQuant/quant-mind": {
+    "category": "factors-ml",
+    "subcategory": "因子库、清洗与自动化挖掘",
+    "market": "general",
+    "summary": "面向金融研报与论文的 Agent 原生量化知识抽取、公式沉淀与因子检索框架。",
+    "tags": [
+      "研报抽取",
+      "因子知识库",
+      "LLM"
+    ],
+    "featured": false
+  },
+  "touhoufan2024/qlibAssistant": {
+    "category": "factors-ml",
+    "subcategory": "因子库、清洗与自动化挖掘",
+    "market": "ashare",
+    "summary": "面向个人研究者的微软 Qlib 自动化助手，封装 A 股每日数据更新、模型推理与选股预测流水线。",
+    "tags": [
+      "Qlib",
+      "A股",
+      "每日预测"
+    ],
+    "featured": false
+  },
+  "JustinF8/qlib-factor-zoo": {
+    "category": "factors-ml",
+    "subcategory": "因子库、清洗与自动化挖掘",
+    "market": "ashare",
+    "summary": "基于 Qlib 针对中国 A 股优化的六大因子动物园，涵盖 Alpha360/158/101、GTJA191、TDXGS 与 JQ110 共 1000+ 因子。",
+    "tags": [
+      "Qlib",
+      "因子库",
+      "Alpha158",
+      "GTJA191"
+    ],
+    "featured": true
+  },
+  "eliasswu/AlphaPurify": {
+    "category": "factors-ml",
+    "subcategory": "因子库、清洗与自动化挖掘",
+    "market": "general",
+    "summary": "基于 Polars 构建的极速量化因子去极值、中性化清洗与分层回测评估库。",
+    "tags": [
+      "Polars",
+      "因子清洗",
+      "高性能"
+    ],
+    "featured": true
+  },
+  "stefan-jansen/alphalens-reloaded": {
+    "category": "factors-ml",
+    "subcategory": "因子库、清洗与自动化挖掘",
+    "market": "general",
+    "summary": "由 ML4T 作者维护的 Quantopian Alphalens 现代兼容版，标准化的因子 IC/IR、分组收益与换手率检验工具。",
+    "tags": [
+      "因子检验",
+      "IC/IR",
+      "经典工具"
+    ],
+    "featured": true
+  },
+  "quantopian/alphalens": {
+    "category": "factors-ml",
+    "subcategory": "因子库、清洗与自动化挖掘",
+    "market": "general",
+    "summary": "Quantopian 经典开源股票 Alpha 因子预测性能评估库（新环境建议直接使用社区维护的 alphalens-reloaded）。",
+    "tags": [
+      "因子检验",
+      "Quantopian"
+    ],
+    "featured": false
+  },
+  "popbo/alphas": {
+    "category": "factors-ml",
+    "subcategory": "因子库、清洗与自动化挖掘",
+    "market": "ashare",
+    "summary": "WorldQuant Alpha101 与国泰君安 Alpha191 因子在 A 股上的 Python 实现与 Alphalens/Backtrader 检验笔记。",
+    "tags": [
+      "Alpha101",
+      "Alpha191",
+      "因子库"
+    ],
+    "featured": false
+  },
+  "Miasyster/QuantGPT": {
+    "category": "factors-ml",
+    "subcategory": "因子库、清洗与自动化挖掘",
+    "market": "multi_ashare",
+    "summary": "由 LLM 驱动的自主 Alpha 因子工厂，自动构思、回测并向 WorldQuant BRAIN 等平台提交评估因子。",
+    "tags": [
+      "因子挖掘",
+      "WorldQuant",
+      "AI Agent"
+    ],
+    "featured": false
+  },
+  "yupoet/aurumq-rl": {
+    "category": "factors-ml",
+    "subcategory": "强化学习与传统 ML 建模",
+    "market": "ashare",
+    "summary": "基于 Polars 原生因子库（Alpha101 + GTJA191 共 296 因子）的中国 A 股强化学习选股框架。",
+    "tags": [
+      "Polars",
+      "强化学习",
+      "Alpha191",
+      "A股"
+    ],
+    "featured": false
+  },
+  "AI4Finance-Foundation/FinRL": {
+    "category": "factors-ml",
+    "subcategory": "强化学习与传统 ML 建模",
+    "market": "general",
+    "summary": "最知名的金融深度强化学习（DRL）开源框架，内置 PPO/A2C/DDPG/SAC 等算法与多市场交易环境。",
+    "tags": [
+      "强化学习",
+      "PyTorch",
+      "AI4Finance"
+    ],
+    "featured": true
+  },
+  "AI4Finance-Foundation/FinRL-Trading": {
+    "category": "factors-ml",
+    "subcategory": "强化学习与传统 ML 建模",
+    "market": "general",
+    "summary": "FinRL-X 模块化 AI 原生量化交易基础设施，面向强化学习策略从仿真到实盘的工程化部署。",
+    "tags": [
+      "强化学习",
+      "实盘部署",
+      "AI4Finance"
+    ],
+    "featured": false
+  },
+  "tensortrade-org/tensortrade": {
+    "category": "factors-ml",
+    "subcategory": "强化学习与传统 ML 建模",
+    "market": "general",
+    "summary": "模块化开源强化学习交易环境框架，方便自定义行情流、动作空间与奖励函数训练交易智能体。",
+    "tags": [
+      "强化学习",
+      "交易环境"
+    ],
+    "featured": false
+  },
+  "TradeMaster-NTU/TradeMaster": {
+    "category": "factors-ml",
+    "subcategory": "强化学习与传统 ML 建模",
+    "market": "general",
+    "summary": "南洋理工大学开源的金融强化学习全栈平台，涵盖高频、组合管理、择时与订单执行等标准基准任务。",
+    "tags": [
+      "强化学习",
+      "学术基准",
+      "PyTorch"
+    ],
+    "featured": false
+  },
+  "TorchTrade/torchtrade": {
+    "category": "factors-ml",
+    "subcategory": "强化学习与传统 ML 建模",
+    "market": "global_crypto",
+    "summary": "基于 PyTorch/TorchRL 的现代模块化算法交易强化学习框架，兼顾 LLM 特征融合。",
+    "tags": [
+      "强化学习",
+      "PyTorch"
+    ],
+    "featured": false
+  },
+  "wangshub/RL-Stock": {
+    "category": "factors-ml",
+    "subcategory": "强化学习与传统 ML 建模",
+    "market": "ashare",
+    "summary": "面向初学者的 A 股深度强化学习（PPO）自动炒股实战教学 Notebook 项目。",
+    "tags": [
+      "强化学习",
+      "教学实战",
+      "A股"
+    ],
+    "featured": false
+  },
+  "sunnyswag/StockRL": {
+    "category": "factors-ml",
+    "subcategory": "强化学习与传统 ML 建模",
+    "market": "ashare",
+    "summary": "基于 FinRL 在中国 A 股市场定制奖励函数并训练强化学习交易智能体的开源实验。",
+    "tags": [
+      "强化学习",
+      "FinRL",
+      "A股"
+    ],
+    "featured": false
+  },
+  "dmlc/xgboost": {
+    "category": "factors-ml",
+    "subcategory": "强化学习与传统 ML 建模",
+    "market": "general",
+    "summary": "分布式梯度提升树（GBDT）工业标杆库，A 股截面多因子非线性合成最常用的主力学习器之一。",
+    "tags": [
+      "GBDT",
+      "C++",
+      "截面建模"
+    ],
+    "featured": true
+  },
+  "optuna/optuna": {
+    "category": "factors-ml",
+    "subcategory": "强化学习与传统 ML 建模",
+    "market": "general",
+    "summary": "现代自动化超参数搜索框架，支持贝叶斯 TPE、剪枝与多目标优化，广泛用于策略与因子模型调优。",
+    "tags": [
+      "超参优化",
+      "机器学习"
+    ],
+    "featured": true
+  },
+  "mlflow/mlflow": {
+    "category": "factors-ml",
+    "subcategory": "强化学习与传统 ML 建模",
+    "market": "general",
+    "summary": "开源机器学习与 AI 实验追踪、模型版本注册与评估管理平台，适合沉淀量化试验账本与回测对比。",
+    "tags": [
+      "实验追踪",
+      "MLOps"
+    ],
+    "featured": true
+  },
+  "bashtage/arch": {
+    "category": "factors-ml",
+    "subcategory": "强化学习与传统 ML 建模",
+    "market": "general",
+    "summary": "Python 计量经济学波动率建模标准库，提供 GARCH/EGARCH、协整检验、单位根检验与多重检验校正。",
+    "tags": [
+      "GARCH",
+      "波动率",
+      "金融计量"
+    ],
+    "featured": false
+  },
+  "LightingFx/hs300_stock_predict": {
+    "category": "factors-ml",
+    "subcategory": "强化学习与传统 ML 建模",
+    "market": "ashare",
+    "summary": "沪深 300 成分股数据采集、清洗与 LSTM 深度学习走势预测全流程教学代码。",
+    "tags": [
+      "LSTM",
+      "沪深300",
+      "A股"
+    ],
+    "featured": false
+  },
+  "huseinzol05/Stock-Prediction-Models": {
+    "category": "factors-ml",
+    "subcategory": "强化学习与传统 ML 建模",
+    "market": "general",
+    "summary": "收录数十种深度学习（LSTM/GRU/Transformer/演化策略）股价预测模型的经典开源合集（已归档）。",
+    "tags": [
+      "深度学习",
+      "模型合集"
+    ],
+    "featured": false,
+    "note": "仓库已归档（Archived），仅适合作为时序深度学习模型结构参考，切勿直接用于实盘预测。"
+  },
+  "borisbanushev/stockpredictionai": {
+    "category": "factors-ml",
+    "subcategory": "强化学习与传统 ML 建模",
+    "market": "general",
+    "summary": "结合技术指标、ARIMA、NLP 情绪与 GAN 预测股价走势的完整端到端深度学习示例。",
+    "tags": [
+      "深度学习",
+      "教学案例"
+    ],
+    "featured": false
+  },
+  "VivekPa/AIAlpha": {
+    "category": "factors-ml",
+    "subcategory": "强化学习与传统 ML 建模",
+    "market": "general",
+    "summary": "演示结合无监督聚类与有监督神经网络挖掘股票 Alpha 信号的实验项目。",
+    "tags": [
+      "神经网络",
+      "机器学习"
+    ],
+    "featured": false
+  },
+  "morganstanley/MSML": {
+    "category": "factors-ml",
+    "subcategory": "强化学习与传统 ML 建模",
+    "market": "general",
+    "summary": "摩根士丹利机器学习研究团队（MSML）公开发表的金融 AI 与量化研究论文配套代码仓。",
+    "tags": [
+      "机构研究",
+      "金融AI"
+    ],
+    "featured": false
+  },
+  "ailabx/agilab": {
+    "category": "factors-ml",
+    "subcategory": "强化学习与传统 ML 建模",
+    "market": "ashare",
+    "summary": "AgiLab 开源实验项目，探索多智能体与前沿机器学习技术在 A 股量化投资中的工程落地。",
+    "tags": [
+      "AI量化",
+      "机器学习",
+      "A股"
+    ],
+    "featured": false
+  },
+  "simonlin1212/vibe-astock": {
+    "category": "ashare-workflows",
+    "subcategory": "短线情绪、复盘与龙虎榜",
+    "market": "ashare",
+    "summary": "A 股短线复盘与跟踪工作台，集成盘中异动、连板天梯、题材轮动、明日验证、交易日志与 230 个数据端点。",
+    "tags": [
+      "短线复盘",
+      "连板天梯",
+      "题材轮动",
+      "TypeScript"
+    ],
+    "featured": true
+  },
+  "314405571-star/a-share-sentiment-cycle": {
+    "category": "ashare-workflows",
+    "subcategory": "短线情绪、复盘与龙虎榜",
+    "market": "ashare",
+    "summary": "规则化的 A 股游资短线情绪周期量化引擎，从涨停宽度、板块领涨结构推导 L1/L2/L3 情绪分与仓位档位。",
+    "tags": [
+      "情绪周期",
+      "涨停宽度",
+      "仓位管理"
+    ],
+    "featured": true
+  },
+  "rausmenolascina-png/ashare-quant-workbench": {
+    "category": "ashare-workflows",
+    "subcategory": "短线情绪、复盘与龙虎榜",
+    "market": "ashare",
+    "summary": "A 股全链路辅助决策工作台，含上证多周期 MACD×布林裁判、全市场情绪温度计、D1→D2/D3 主线雷达与回测校准。",
+    "tags": [
+      "情绪温度计",
+      "主线选股",
+      "复盘工作台"
+    ],
+    "featured": false
+  },
+  "tongxuanrui/ashare-trading-assistant": {
+    "category": "ashare-workflows",
+    "subcategory": "短线情绪、复盘与龙虎榜",
+    "market": "ashare",
+    "summary": "面向 A 股投研与交易复盘的本地工具，支持导入券商成交回执、核对真实盈亏、历史信号回看与飞书推送。",
+    "tags": [
+      "交割单复盘",
+      "风控",
+      "飞书推送"
+    ],
+    "featured": true
+  },
+  "wenyuanw/a-share-heatmap": {
+    "category": "ashare-workflows",
+    "subcategory": "短线情绪、复盘与龙虎榜",
+    "market": "ashare",
+    "summary": "免费开源的 A 股实时大盘云图与板块涨跌热力图 Web 应用，直观呈现全市场市值与资金强弱分布。",
+    "tags": [
+      "热力图",
+      "板块云图",
+      "TypeScript"
+    ],
+    "featured": true
+  },
+  "LostMoonkin/ashare-volpulse": {
+    "category": "ashare-workflows",
+    "subcategory": "短线情绪、复盘与龙虎榜",
+    "market": "ashare",
+    "summary": "A 股盘中桌面悬浮窗（HUD）实时量能监控看板，追踪两市总成交额、核心指数与自选股放缩量异动。",
+    "tags": [
+      "量能监控",
+      "桌面HUD",
+      "TypeScript"
+    ],
+    "featured": false
+  },
+  "b2522/hot_tdx": {
+    "category": "ashare-workflows",
+    "subcategory": "短线情绪、复盘与龙虎榜",
+    "market": "ashare",
+    "summary": "基于 Flask 的 A 股涨停板与热门题材数据抓取、存储与盘后复盘分析 Web 系统。",
+    "tags": [
+      "涨停复盘",
+      "热门题材",
+      "Flask"
+    ],
+    "featured": false
+  },
+  "bankrollhunter/market-breadth": {
+    "category": "ashare-workflows",
+    "subcategory": "短线情绪、复盘与龙虎榜",
+    "market": "multi_ashare",
+    "summary": "计算 A 股与美股各行业市场宽度（高于均线个股占比）的经典情绪择时统计工具。",
+    "tags": [
+      "市场宽度",
+      "大盘择时"
+    ],
+    "featured": false
+  },
+  "myhhub/stock": {
+    "category": "ashare-workflows",
+    "subcategory": "形态扫描与策略选股",
+    "market": "ashare",
+    "summary": "高星 A 股综合选股与分析系统，涵盖数据抓取、技术指标、筹码分布、K 线形态识别、策略回测与移动端展示。",
+    "tags": [
+      "筹码分布",
+      "形态识别",
+      "选股",
+      "Web应用"
+    ],
+    "featured": true
+  },
+  "sngyai/Sequoia-X": {
+    "category": "ashare-workflows",
+    "subcategory": "形态扫描与策略选股",
+    "market": "ashare",
+    "summary": "A 股盘后自动技术形态选股系统，内置海龟法则、放量突破等多种经典形态扫描并支持飞书推送。",
+    "tags": [
+      "形态扫描",
+      "TA-Lib",
+      "飞书推送"
+    ],
+    "featured": true
+  },
+  "ling-0729/KHunter": {
+    "category": "ashare-workflows",
+    "subcategory": "形态扫描与策略选股",
+    "market": "ashare",
+    "summary": "开箱即用的个人 A 股量化选股与交易系统，集数据管理、形态选股、择时、风控与回测验证于一体。",
+    "tags": [
+      "形态识别",
+      "选股",
+      "回测"
+    ],
+    "featured": false
+  },
+  "Dzy-HW-XD/a-share-quant-selector": {
+    "category": "ashare-workflows",
+    "subcategory": "形态扫描与策略选股",
+    "market": "ashare",
+    "summary": "基于碗口反弹等经典技术形态的 A 股量化选股工具，带 Web 界面与钉钉推送通知。",
+    "tags": [
+      "形态选股",
+      "钉钉推送",
+      "Web应用"
+    ],
+    "featured": false
+  },
+  "Shanvision-star/a-share-quant-selector-Stock": {
+    "category": "ashare-workflows",
+    "subcategory": "形态扫描与策略选股",
+    "market": "ashare",
+    "summary": "在 a-share-quant-selector 基础上进行策略优化与参数改进的 A 股技术形态选股衍生版。",
+    "tags": [
+      "形态选股",
+      "A股"
+    ],
+    "featured": false
+  },
+  "SebastienZh/StockTradebyZ": {
+    "category": "ashare-workflows",
+    "subcategory": "形态扫描与策略选股",
+    "market": "ashare",
+    "summary": "A 股半自动选股与 AI 看图复评工具：Tushare 拉日线 → 规则初选 → 导出 K 线图交由 Gemini 视觉打分。",
+    "tags": [
+      "AI看图",
+      "Gemini",
+      "形态选股"
+    ],
+    "featured": false
+  },
+  "OuterCloud/tdx-quant": {
+    "category": "ashare-workflows",
+    "subcategory": "形态扫描与策略选股",
+    "market": "ashare",
+    "summary": "基于 FastAPI + React + PostgreSQL 的 4 层漏斗 A 股量化选股平台（基础过滤→趋势确认→量价择时→风控）。",
+    "tags": [
+      "漏斗选股",
+      "FastAPI",
+      "React"
+    ],
+    "featured": false
+  },
+  "imdodd/AIStock4A": {
+    "category": "ashare-workflows",
+    "subcategory": "形态扫描与策略选股",
+    "market": "ashare",
+    "summary": "内置温斯坦（Weinstein）四阶段理论的 A 股 AI 辅助工具，帮助识别大盘与板块筑底/上升/滞涨/下跌阶段并指导仓位。",
+    "tags": [
+      "温斯坦阶段",
+      "仓位管理",
+      "AI分析"
+    ],
+    "featured": false
+  },
+  "DR-lin-eng/stock-scanner": {
+    "category": "ashare-workflows",
+    "subcategory": "形态扫描与策略选股",
+    "market": "ashare",
+    "summary": "结合量化条件扫描与大语言模型二次研判的开源 A 股选股扫描器。",
+    "tags": [
+      "选股扫描",
+      "LLM"
+    ],
+    "featured": false
+  },
+  "mvpbaggio/chaogexuangu": {
+    "category": "ashare-workflows",
+    "subcategory": "形态扫描与策略选股",
+    "market": "ashare",
+    "summary": "结合 Serenity 瓶颈投资法与 Python+AKShare 的 A 股漏斗选股工具链：全市场粗筛→财务拐点→精确终审→红队证伪。",
+    "tags": [
+      "财务拐点",
+      "红队证伪",
+      "AKShare"
+    ],
+    "featured": false
+  },
+  "markmini1234/AJstock": {
+    "category": "ashare-workflows",
+    "subcategory": "形态扫描与策略选股",
+    "market": "ashare",
+    "summary": "A 股正乖离趋势延续短线策略系统，基于 MA20/MA60 正乖离区间与成交额放量条件进行分层筛选。",
+    "tags": [
+      "趋势延续",
+      "正乖离",
+      "短线策略"
+    ],
+    "featured": false
+  },
+  "Theclues/TradeGenuis-box": {
+    "category": "ashare-workflows",
+    "subcategory": "形态扫描与策略选股",
+    "market": "multi_ashare",
+    "summary": "面向 A 股与加密货币的箱体突破与震荡区间形态自动识别工具。",
+    "tags": [
+      "箱体形态",
+      "形态识别"
+    ],
+    "featured": false
+  },
+  "henrylin99/quantitative_analysis": {
+    "category": "ashare-workflows",
+    "subcategory": "形态扫描与策略选股",
+    "market": "ashare",
+    "summary": "零外部中间件依赖（Parquet + SQLite + React + Flask）的 A 股多因子选股、机器学习建模、回测与盘后预警系统。",
+    "tags": [
+      "多因子",
+      "Parquet",
+      "Flask",
+      "React"
+    ],
+    "featured": false
+  },
+  "albert-feng/blade-fury": {
+    "category": "ashare-workflows",
+    "subcategory": "形态扫描与策略选股",
+    "market": "ashare",
+    "summary": "基于统计计算与历史数据采集的轻量 A 股策略选股工具。",
+    "tags": [
+      "统计选股",
+      "A股"
+    ],
+    "featured": false
+  },
+  "benitoro/stockholm": {
+    "category": "ashare-workflows",
+    "subcategory": "形态扫描与策略选股",
+    "market": "ashare",
+    "summary": "经典的沪深 A 股历史数据抓取与选股策略批量测试框架。",
+    "tags": [
+      "选股回测",
+      "历史项目"
+    ],
+    "featured": false
+  },
+  "pythonstock/stock": {
+    "category": "ashare-workflows",
+    "subcategory": "形态扫描与策略选股",
+    "market": "ashare",
+    "summary": "老牌 Docker 化 Python A 股全栈数据抓取、技术指标筛选与 Web 看板系统。",
+    "tags": [
+      "Docker",
+      "Web看板",
+      "选股"
+    ],
+    "featured": false
+  },
+  "wkingnet/stock-analysis": {
+    "category": "ashare-workflows",
+    "subcategory": "形态扫描与策略选股",
+    "market": "ashare",
+    "summary": "基于 Python 实现的 A 股常见形态、资金与基本面选股分析脚本集。",
+    "tags": [
+      "选股",
+      "数据分析"
+    ],
+    "featured": false
+  },
+  "waditu/czsc": {
+    "category": "ashare-workflows",
+    "subcategory": "缠论（缠中说禅）专题",
+    "market": "multi_ashare",
+    "summary": "国内最具影响力的缠论开源量化工具库（Rust 内核 + Python），完整实现分型、笔、线段、中枢与量化信号工程化。",
+    "tags": [
+      "缠论",
+      "Rust",
+      "技术分析"
+    ],
+    "featured": true
+  },
+  "Vespa314/chan.py": {
+    "category": "ashare-workflows",
+    "subcategory": "缠论（缠中说禅）专题",
+    "market": "multi_ashare",
+    "summary": "开放式 Python 缠论完整计算框架，支持形态学/动力学买卖点、多级别联立、区间套、可视化绘图与策略对接。",
+    "tags": [
+      "缠论",
+      "区间套",
+      "多级别联立"
+    ],
+    "featured": true
+  },
+  "yijixiuxin/chanlun-pro": {
+    "category": "ashare-workflows",
+    "subcategory": "缠论（缠中说禅）专题",
+    "market": "multi_ashare",
+    "summary": "基于缠论理论的开源量化行情分析与图表工具，支持股票、期货与数字货币多品种缠论画线与监控。",
+    "tags": [
+      "缠论",
+      "图表监控",
+      "多市场"
+    ],
+    "featured": true
+  },
+  "chan2zen/rust-chan": {
+    "category": "ashare-workflows",
+    "subcategory": "缠论（缠中说禅）专题",
+    "market": "ashare",
+    "summary": "使用 Rust 编写的高性能缠论通达信 DLL 插件，直接在通达信客户端主图实时绘制笔段与中枢。",
+    "tags": [
+      "缠论",
+      "Rust",
+      "通达信插件"
+    ],
+    "featured": false
+  },
+  "neil-pan-s/one-quant-doc": {
+    "category": "ashare-workflows",
+    "subcategory": "缠论（缠中说禅）专题",
+    "market": "multi_ashare",
+    "summary": "缠论实时自动笔段画线、中枢标识与递归走势分析开源量化工具与说明文档。",
+    "tags": [
+      "缠论",
+      "自动画线"
+    ],
+    "featured": false
+  },
+  "yescion/chanlun": {
+    "category": "ashare-workflows",
+    "subcategory": "缠论（缠中说禅）专题",
+    "market": "ashare",
+    "summary": "轻量 Python 缠论分析引擎，支持笔/线段/中枢划分及逐 K 推送与批量计算。",
+    "tags": [
+      "缠论",
+      "逐K推送"
+    ],
+    "featured": false
+  },
+  "stockServ/chzhshch-108-plus": {
+    "category": "ashare-workflows",
+    "subcategory": "缠论（缠中说禅）专题",
+    "market": "ashare",
+    "summary": "《缠中说禅教你炒股票 108 课》开源加强版电子整理与注释项目。",
+    "tags": [
+      "缠论",
+      "原文典籍"
+    ],
+    "featured": false
+  },
+  "gavfu/chzhshch-blog-site": {
+    "category": "ashare-workflows",
+    "subcategory": "缠论（缠中说禅）专题",
+    "market": "ashare",
+    "summary": "缠中说禅博客全集开源归档站点，系统收录全网公开原文与回复，便于检索研读。",
+    "tags": [
+      "缠论",
+      "原文归档"
+    ],
+    "featured": false
+  },
+  "Rockyzsu/convertible_bond": {
+    "category": "ashare-workflows",
+    "subcategory": "可转债、基金与基本面工具",
+    "market": "ashare",
+    "summary": "聚焦低风险套利与双低策略的中国 A 股可转债量化数据分析与筛选工具。",
+    "tags": [
+      "可转债",
+      "双低策略",
+      "低风险"
+    ],
+    "featured": true
+  },
+  "Ye-Yu-Mo/FundVal-Live": {
+    "category": "ashare-workflows",
+    "subcategory": "可转债、基金与基本面工具",
+    "market": "ashare",
+    "summary": "公募基金盘中实时估值与净值跟踪工具，帮助估算场外基金当日涨跌波动。",
+    "tags": [
+      "公募基金",
+      "实时估值"
+    ],
+    "featured": false
+  },
+  "axiaoxin-com/investool": {
+    "category": "ashare-workflows",
+    "subcategory": "可转债、基金与基本面工具",
+    "market": "ashare",
+    "summary": "Go 编写的 A 股基本面财报检测与公募基金“4433 法则”筛选、持仓相似度及基金经理评估工具。",
+    "tags": [
+      "Go",
+      "基本面",
+      "公募基金",
+      "财报检测"
+    ],
+    "featured": true
+  },
+  "TA-Lib/ta-lib-python": {
+    "category": "indicators-risk",
+    "subcategory": "技术指标与公式移植",
+    "market": "general",
+    "summary": "经典 C 语言技术分析库 TA-Lib 的官方 Python 封装，提供 150+ 标准技术指标与 K 线形态识别。",
+    "tags": [
+      "TA-Lib",
+      "Cython",
+      "技术指标"
+    ],
+    "featured": true
+  },
+  "mpquant/MyTT": {
+    "category": "indicators-risk",
+    "subcategory": "技术指标与公式移植",
+    "market": "ashare",
+    "summary": "单文件纯 Python 实现通达信、同花顺与文华麦语言核心指标公式，零 TA-Lib 依赖即可在 Python 精确复刻通达信指标。",
+    "tags": [
+      "通达信公式",
+      "麦语言",
+      "零依赖"
+    ],
+    "featured": true,
+    "note": "A 股从通达信公式迁往 Python 最常用的轻量库；部分边界函数（如 BARSSINCEN 空值口径）在不同版本间存在差异，对账时需注意。"
+  },
+  "cedricporter/funcat": {
+    "category": "indicators-risk",
+    "subcategory": "技术指标与公式移植",
+    "market": "ashare",
+    "summary": "米筐系开源的 Python 公式引擎，将通达信/同花顺/文华麦语言表达式语法直接移植到 Python 环境。",
+    "tags": [
+      "通达信公式",
+      "麦语言"
+    ],
+    "featured": false
+  },
+  "cinar/indicator": {
+    "category": "indicators-risk",
+    "subcategory": "技术指标与公式移植",
+    "market": "general",
+    "summary": "零依赖高性能 Go 语言技术分析指标与策略回测库，适合 Go 量化基础设施直接集成。",
+    "tags": [
+      "Go",
+      "技术指标",
+      "零依赖"
+    ],
+    "featured": false
+  },
+  "aarigs/pandas-ta": {
+    "category": "indicators-risk",
+    "subcategory": "技术指标与公式移植",
+    "market": "general",
+    "summary": "纯 Python Pandas 扩展库，提供 70+ 常用技术分析指标的链式 DataFrame 计算接口。",
+    "tags": [
+      "Pandas",
+      "技术指标"
+    ],
+    "featured": false
+  },
+  "ranaroussi/quantstats": {
+    "category": "indicators-risk",
+    "subcategory": "绩效归因与组合优化",
+    "market": "general",
+    "summary": "最受欢迎的 Python 量化组合绩效分析库，一行代码生成媲美机构 tearsheet 的 HTML 收益、回撤与风险报告。",
+    "tags": [
+      "绩效报告",
+      "Tearsheet",
+      "风险指标"
+    ],
+    "featured": true
+  },
+  "PyPortfolio/PyPortfolioOpt": {
+    "category": "indicators-risk",
+    "subcategory": "绩效归因与组合优化",
+    "market": "general",
+    "summary": "Python 经典投资组合优化库，涵盖均值-方差有效前沿、Black-Litterman 模型与层次风险平价（HRP）。",
+    "tags": [
+      "组合优化",
+      "HRP",
+      "Black-Litterman"
+    ],
+    "featured": true
+  },
+  "dcajasn/Riskfolio-Lib": {
+    "category": "indicators-risk",
+    "subcategory": "绩效归因与组合优化",
+    "market": "general",
+    "summary": "功能极其完备的凸优化与风险预算组合管理库，支持 CVaR、回撤约束、因子风险平价与稳健估计。",
+    "tags": [
+      "组合优化",
+      "风险平价",
+      "CVaR"
+    ],
+    "featured": true
+  },
+  "quantopian/pyfolio": {
+    "category": "indicators-risk",
+    "subcategory": "绩效归因与组合优化",
+    "market": "general",
+    "summary": "Quantopian 出品的经典投资组合绩效与风险归因分析库，与 Zipline/Alphalens 深度集成。",
+    "tags": [
+      "绩效报告",
+      "Quantopian"
+    ],
+    "featured": false
+  },
+  "quantopian/empyrical": {
+    "category": "indicators-risk",
+    "subcategory": "绩效归因与组合优化",
+    "market": "general",
+    "summary": "轻量标准金融风险与收益指标库（Sharpe/Sortino/Calmar/Alpha/Beta/MaxDD），为 pyfolio 与 zipline 底层依赖。",
+    "tags": [
+      "风险指标",
+      "Quantopian"
+    ],
+    "featured": false
+  },
+  "pmorissette/ffn": {
+    "category": "indicators-risk",
+    "subcategory": "绩效归因与组合优化",
+    "market": "general",
+    "summary": "简洁优雅的 Python 金融绩效函数库，方便快速统计净值回撤、滚动相关性与组合权重表现。",
+    "tags": [
+      "绩效分析",
+      "轻量库"
+    ],
+    "featured": false
+  },
+  "goldmansachs/gs-quant": {
+    "category": "indicators-risk",
+    "subcategory": "绩效归因与组合优化",
+    "market": "general",
+    "summary": "高盛开源的机构级量化金融 Python 工具包，涵盖衍生品定价、风险因子拆解与组合分析框架。",
+    "tags": [
+      "机构级",
+      "衍生品",
+      "风控"
+    ],
+    "featured": false
+  },
+  "JerBouma/FinanceToolkit": {
+    "category": "indicators-risk",
+    "subcategory": "绩效归因与组合优化",
+    "market": "general",
+    "summary": "透明开源的财务比率与风险分析工具包，内置 1400+ 财务估值模型、杜邦分解、绩效与行业对比指标。",
+    "tags": [
+      "财务指标",
+      "估值模型",
+      "基本面"
+    ],
+    "featured": false
+  },
+  "shashankvemuri/Finance": {
+    "category": "indicators-risk",
+    "subcategory": "绩效归因与组合优化",
+    "market": "general",
+    "summary": "聚合技术指标、股票分析、基础回测与组合优化功能的综合 Python 金融脚本库。",
+    "tags": [
+      "金融工具集",
+      "组合优化"
+    ],
+    "featured": false
+  },
+  "SilentFleetKK/riskguard": {
+    "category": "indicators-risk",
+    "subcategory": "独立风控与资金管理",
+    "market": "general",
+    "summary": "零核心依赖的独立开源交易风控层，提供仓位上限、回撤熔断、Kelly/波动率动态仓位与防篡改审计守护。",
+    "tags": [
+      "独立风控",
+      "回撤熔断",
+      "Kelly仓位",
+      "零依赖"
+    ],
+    "featured": true
+  },
+  "openbq-org/OpenBB": {
+    "category": "terminals-viz",
+    "subcategory": "开源金融终端与行情大屏",
+    "market": "general",
+    "summary": "全球星标最高的开源金融数据与投研工作台平台，面向分析师、量化研究者与 AI Agent 提供统一工作区与扩展生态。",
+    "tags": [
+      "开源终端",
+      "投研平台",
+      "AI Agent"
+    ],
+    "featured": true
+  },
+  "Fincept-Corporation/FinceptTerminal": {
+    "category": "terminals-viz",
+    "subcategory": "开源金融终端与行情大屏",
+    "market": "general",
+    "summary": "现代开源类彭博金融终端（C++ 驱动），提供市场分析、宏微观经济指标、投研模块与专业终端交互。",
+    "tags": [
+      "类彭博终端",
+      "C++",
+      "宏微观"
+    ],
+    "featured": true
+  },
+  "Open-Dev-Society/OpenStock": {
+    "category": "terminals-viz",
+    "subcategory": "开源金融终端与行情大屏",
+    "market": "global_crypto",
+    "summary": "面向个人投资者的开源现代行情追踪与预警 Web 平台（Next.js + shadcn/ui），定位付费行情软件平替。",
+    "tags": [
+      "TypeScript",
+      "Web看板",
+      "预警"
+    ],
+    "featured": false
+  },
+  "theBigGavin/marketingdashboard": {
+    "category": "terminals-viz",
+    "subcategory": "开源金融终端与行情大屏",
+    "market": "multi_ashare",
+    "summary": "面向金融与产业研究的一屏式实时行情大屏：A/港/美股指数、板块热点、主力资金流、美债商品、7×24 快讯与 AI 追踪。",
+    "tags": [
+      "行情大屏",
+      "React",
+      "A股",
+      "多资产"
+    ],
+    "featured": true
+  },
+  "gloom-sh/gloomberb": {
+    "category": "terminals-viz",
+    "subcategory": "开源金融终端与行情大屏",
+    "market": "global_crypto",
+    "summary": "在命令行终端内运行的极客风类彭博金融终端（TUI），支持行情监控与持仓追踪。",
+    "tags": [
+      "终端TUI",
+      "TypeScript",
+      "类彭博"
+    ],
+    "featured": false
+  },
+  "ErTasselli/OpenTerminal": {
+    "category": "terminals-viz",
+    "subcategory": "开源金融终端与行情大屏",
+    "market": "global_crypto",
+    "summary": "完全基于免费公开行情源构建的终端风格交易看板，无需 API Key 与订阅费用。",
+    "tags": [
+      "交易看板",
+      "TypeScript",
+      "免费数据源"
+    ],
+    "featured": false
+  },
+  "feremabraz/bloomberg-terminal": {
+    "category": "terminals-viz",
+    "subcategory": "开源金融终端与行情大屏",
+    "market": "global_crypto",
+    "summary": "集成 AI 分析与 Redis 缓存模拟的开源类彭博 Web 金融终端。",
+    "tags": [
+      "类彭博终端",
+      "TypeScript",
+      "AI"
+    ],
+    "featured": false
+  },
+  "nhovongoc0-max/trend-workbench": {
+    "category": "terminals-viz",
+    "subcategory": "开源金融终端与行情大屏",
+    "market": "multi_ashare",
+    "summary": "支持 A 股、美股、加密与大宗商品的本地多周期趋势判断与多空方向复盘看盘工作台。",
+    "tags": [
+      "趋势看盘",
+      "多周期",
+      "TypeScript"
+    ],
+    "featured": false
+  },
+  "tradoor-terminal/tradoor": {
+    "category": "terminals-viz",
+    "subcategory": "开源金融终端与行情大屏",
+    "market": "global_crypto",
+    "summary": "浏览器内运行的高性能开源订单流交易终端，支持足迹图（Footprint）、TPO 市场轮廓与订单簿热力图。",
+    "tags": [
+      "订单流",
+      "足迹图",
+      "加密终端"
+    ],
+    "featured": false
+  },
+  "investbrainapp/investbrain": {
+    "category": "terminals-viz",
+    "subcategory": "开源金融终端与行情大屏",
+    "market": "global_crypto",
+    "summary": "支持自托管与 LLM 辅助的跨券商投资组合统一记账与净值监控平台。",
+    "tags": [
+      "组合记账",
+      "自托管",
+      "PHP"
+    ],
+    "featured": false
+  },
+  "kain26/SPX-Price-Action-Compass": {
+    "category": "terminals-viz",
+    "subcategory": "开源金融终端与行情大屏",
+    "market": "global_crypto",
+    "summary": "聚焦标普 500（SPX）价格行为结构与关键位的可视化罗盘看板。",
+    "tags": [
+      "价格行为",
+      "美股",
+      "TypeScript"
+    ],
+    "featured": false
+  },
+  "tradingview/lightweight-charts": {
+    "category": "terminals-viz",
+    "subcategory": "K 线图表与数据可视化底座",
+    "market": "general",
+    "summary": "TradingView 官方开源的超轻量 HTML5 Canvas 金融 K 线图表库，渲染极快，是自建量化看板的首选图表底座。",
+    "tags": [
+      "K线图表",
+      "TypeScript",
+      "Canvas",
+      "官方标杆"
+    ],
+    "featured": true
+  },
+  "perspective-dev/perspective": {
+    "category": "terminals-viz",
+    "subcategory": "K 线图表与数据可视化底座",
+    "market": "general",
+    "summary": "源自 FINOS/摩根大通的 Rust + WebAssembly 高性能流式大数据透视与金融实时监控可视化组件。",
+    "tags": [
+      "WebAssembly",
+      "Rust",
+      "流式可视化",
+      "机构级"
+    ],
+    "featured": true
+  },
+  "plotly/plotly.py": {
+    "category": "terminals-viz",
+    "subcategory": "K 线图表与数据可视化底座",
+    "market": "general",
+    "summary": "Python 交互式金融与科学绘图标准库，广泛用于因子分层曲线、净值回撤与多维交互报表导出。",
+    "tags": [
+      "交互图表",
+      "Python"
+    ],
+    "featured": false
+  },
+  "streamlit/streamlit": {
+    "category": "terminals-viz",
+    "subcategory": "K 线图表与数据可视化底座",
+    "market": "general",
+    "summary": "纯 Python 快速搭建量化研究看板、因子监控台与交互式数据应用的事实标准框架。",
+    "tags": [
+      "数据应用",
+      "快速看板",
+      "Python"
+    ],
+    "featured": false
+  },
+  "koala73/worldmonitor": {
+    "category": "news-sentiment",
+    "subcategory": "宏观与全网财经资讯雷达",
+    "market": "general",
+    "summary": "开源实时全球情报与宏观态势大屏（含 REST API 与 MCP Server），追踪地缘冲突、航运与宏观突发事件。",
+    "tags": [
+      "宏观地缘",
+      "MCP",
+      "实时大屏",
+      "TypeScript"
+    ],
+    "featured": true
+  },
+  "sansan0/TrendRadar": {
+    "category": "news-sentiment",
+    "subcategory": "宏观与全网财经资讯雷达",
+    "market": "multi_ashare",
+    "summary": "AI 驱动的全网多平台舆情热点、RSS 与智能告警雷达，支持 MCP 接入，适合捕捉 A 股题材发酵信号。",
+    "tags": [
+      "舆情热点",
+      "MCP",
+      "智能告警",
+      "题材捕捉"
+    ],
+    "featured": true
+  },
+  "simonlin1212/investment-news": {
+    "category": "news-sentiment",
+    "subcategory": "宏观与全网财经资讯雷达",
+    "market": "ashare",
+    "summary": "专为 A 股投资者打造的全球产业链资讯看板，将 100+ 权威外媒映射至 12 大 A 股赛道并用本地大模型每日提炼中文要点。",
+    "tags": [
+      "A股赛道",
+      "产业链资讯",
+      "AI摘要",
+      "本地运行"
+    ],
+    "featured": true
+  },
+  "newsnext/newsnow": {
+    "category": "news-sentiment",
+    "subcategory": "宏观与全网财经资讯雷达",
+    "market": "multi_ashare",
+    "summary": "设计优雅的实时全网与财经热榜聚合阅读器，支持财联社、华尔街见闻等多源快讯一站浏览。",
+    "tags": [
+      "快讯聚合",
+      "TypeScript",
+      "财联社"
+    ],
+    "featured": true
+  },
+  "Thysrael/Horizon": {
+    "category": "news-sentiment",
+    "subcategory": "宏观与全网财经资讯雷达",
+    "market": "general",
+    "summary": "可定制的个人 AI 驱动新闻雷达与中英双语每日情报简报生成器，支持 MCP 集成。",
+    "tags": [
+      "AI简报",
+      "MCP",
+      "信息聚合"
+    ],
+    "featured": false
+  },
+  "lemonhu/stock-knowledge-graph": {
+    "category": "news-sentiment",
+    "subcategory": "市场情绪与证券知识图谱",
+    "market": "ashare",
+    "summary": "基于公开数据与 Neo4j 构建的开源 A 股上市公司产业链、股东与概念关联知识图谱示例。",
+    "tags": [
+      "知识图谱",
+      "Neo4j",
+      "A股"
+    ],
+    "featured": false
+  },
+  "algosenses/Stock_Market_Sentiment_Analysis": {
+    "category": "news-sentiment",
+    "subcategory": "市场情绪与证券知识图谱",
+    "market": "ashare",
+    "summary": "中文股市文本情绪分析实验项目，探索投资者群体情绪波动与 A 股市场拐点的关联。",
+    "tags": [
+      "情绪分析",
+      "NLP",
+      "A股"
+    ],
+    "featured": false
+  },
+  "shirosaidev/stocksight": {
+    "category": "news-sentiment",
+    "subcategory": "市场情绪与证券知识图谱",
+    "market": "global_crypto",
+    "summary": "结合 Elasticsearch、新闻标题与社交媒体 NLP 情绪进行股价舆情监控与分析的开源工具。",
+    "tags": [
+      "情绪分析",
+      "NLP",
+      "Elasticsearch"
+    ],
+    "featured": false
+  },
+  "hugo2046/QuantsPlaybook": {
+    "category": "learning-awesome",
+    "subcategory": "金工研报复现与实战语料",
+    "market": "ashare",
+    "summary": "国内最具口碑的券商金融工程研报开源复现仓库，覆盖择时、行业轮动、高频因子与资金流等大量实战代码。",
+    "tags": [
+      "研报复现",
+      "金工",
+      "Jupyter",
+      "A股"
+    ],
+    "featured": true
+  },
+  "WAYLON/ashare-quant-strategies": {
+    "category": "learning-awesome",
+    "subcategory": "金工研报复现与实战语料",
+    "market": "ashare",
+    "summary": "收录 119 篇 A 股量化策略研究文章与配套 Python 代码的实战学习语料库。",
+    "tags": [
+      "策略合集",
+      "A股",
+      "Python"
+    ],
+    "featured": true
+  },
+  "chinobing/QuantInvest": {
+    "category": "learning-awesome",
+    "subcategory": "金工研报复现与实战语料",
+    "market": "ashare",
+    "summary": "以 Jupyter Notebook 呈现的 A 股市场微观现象统计、策略建模与量化杂谈实证代码集。",
+    "tags": [
+      "实证研究",
+      "Jupyter",
+      "A股"
+    ],
+    "featured": false
+  },
+  "je-suis-tm/quant-trading": {
+    "category": "learning-awesome",
+    "subcategory": "金工研报复现与实战语料",
+    "market": "general",
+    "summary": "高星经典 Python 量化策略代码大全，涵盖 CTA、配对交易、蒙特卡洛、形态识别与期权定价等独立实现。",
+    "tags": [
+      "策略合集",
+      "算法交易"
+    ],
+    "featured": true
+  },
+  "brainbrick-trades/The-Quant-Trading-Vault": {
+    "category": "learning-awesome",
+    "subcategory": "金工研报复现与实战语料",
+    "market": "general",
+    "summary": "整理收录 5800+ 量化交易策略思路与公开资料的索引宝库。",
+    "tags": [
+      "策略合集",
+      "资料索引"
+    ],
+    "featured": false
+  },
+  "suoha888/Trader-Archives": {
+    "category": "learning-awesome",
+    "subcategory": "金工研报复现与实战语料",
+    "market": "general",
+    "summary": "公开收录全球顶级实战派交易员长文与思维模型的开源语料与认知大典。",
+    "tags": [
+      "交易员语料",
+      "思维模型"
+    ],
+    "featured": false
+  },
+  "stefan-jansen/machine-learning-for-trading": {
+    "category": "learning-awesome",
+    "subcategory": "量化入门教材与开源书",
+    "market": "general",
+    "summary": "殿堂级经典教材《机器学习与算法交易（第 3 版）》官方配套代码，贯通数据获取、因子工程、DL/RL 到实盘验证。",
+    "tags": [
+      "经典教材",
+      "机器学习",
+      "Jupyter"
+    ],
+    "featured": true
+  },
+  "PacktPublishing/Machine-Learning-for-Algorithmic-Trading-Second-Edition_Original": {
+    "category": "learning-awesome",
+    "subcategory": "量化入门教材与开源书",
+    "market": "general",
+    "summary": "《机器学习与算法交易（第 2 版）》出版社官方原版 Notebook 配套代码仓库。",
+    "tags": [
+      "经典教材",
+      "Jupyter"
+    ],
+    "featured": false
+  },
+  "PacktPublishing/Hands-On-Machine-Learning-for-Algorithmic-Trading": {
+    "category": "learning-awesome",
+    "subcategory": "量化入门教材与开源书",
+    "market": "general",
+    "summary": "《动手学机器学习算法交易（第 1 版）》出版社官方 Notebook 教学代码。",
+    "tags": [
+      "经典教材",
+      "Jupyter"
+    ],
+    "featured": false
+  },
+  "datawhalechina/whale-quant": {
+    "category": "learning-awesome",
+    "subcategory": "量化入门教材与开源书",
+    "market": "ashare",
+    "summary": "Datawhale 开源社区出品的中文量化金融系统教程，帮助零基础开发者快速掌握 Python 量化开发全流程。",
+    "tags": [
+      "中文教程",
+      "Datawhale",
+      "Jupyter"
+    ],
+    "featured": true
+  },
+  "xingwudao/xquant-beginner": {
+    "category": "learning-awesome",
+    "subcategory": "量化入门教材与开源书",
+    "market": "multi_ashare",
+    "summary": "《XQuant：人人都是量化交易员》开源自学书籍，讲解用 AI 与 Python 从零跑通回测、风控、执行与因子研究。",
+    "tags": [
+      "开源书",
+      "AI量化",
+      "新手友好"
+    ],
+    "featured": true
+  },
+  "xingwudao/xquant-learning": {
+    "category": "learning-awesome",
+    "subcategory": "量化入门教材与开源书",
+    "market": "multi_ashare",
+    "summary": "《人人都是量化交易员》配套实战练习仓库，提供分阶段回测实验、Spec 与 Jupyter Notebook。",
+    "tags": [
+      "实战练习",
+      "Jupyter",
+      "新手友好"
+    ],
+    "featured": false
+  },
+  "51bodila/quant-trading-math": {
+    "category": "learning-awesome",
+    "subcategory": "量化入门教材与开源书",
+    "market": "general",
+    "summary": "系统拆解量化交易背后的核心数学（10 个进阶层级、50 条核心公式、148 个可测 Python 函数），兼顾量化面试准备。",
+    "tags": [
+      "量化数学",
+      "公式实现",
+      "量化面试"
+    ],
+    "featured": true
+  },
+  "QuantMLResearch/quant-handbook": {
+    "category": "learning-awesome",
+    "subcategory": "量化入门教材与开源书",
+    "market": "general",
+    "summary": "开源量化研究手册（Quantitative Research Handbook），系统梳理现代统计套利与机器学习研究方法论。",
+    "tags": [
+      "研究手册",
+      "方法论"
+    ],
+    "featured": false
+  },
+  "Rockyzsu/stock": {
+    "category": "learning-awesome",
+    "subcategory": "量化入门教材与开源书",
+    "market": "ashare",
+    "summary": "面向 A 股实战的《30 天掌握量化交易》高星中文开源教程与代码库。",
+    "tags": [
+      "中文教程",
+      "A股",
+      "实战"
+    ],
+    "featured": false
+  },
+  "charliedream1/ai_quant_trade": {
+    "category": "learning-awesome",
+    "subcategory": "量化入门教材与开源书",
+    "market": "ashare",
+    "summary": "一站式股票 AI 量化学习与模拟实战教程仓库，涵盖股票基础、因子挖掘、机器学习与大模型应用。",
+    "tags": [
+      "中文教程",
+      "AI量化",
+      "A股"
+    ],
+    "featured": false
+  },
+  "jrothschild33/learn_backtrader": {
+    "category": "learning-awesome",
+    "subcategory": "量化入门教材与开源书",
+    "market": "ashare",
+    "summary": "公众号「量化投资与机器学习」出品的最全面 Backtrader 中文系统教程笔记（数据/指标/策略/可视化）。",
+    "tags": [
+      "Backtrader",
+      "中文教程"
+    ],
+    "featured": false
+  },
+  "xhlgogo/Quantitative-Investment-Trading-system": {
+    "category": "learning-awesome",
+    "subcategory": "量化入门教材与开源书",
+    "market": "ashare",
+    "summary": "中国人民大学财政金融学院《金融计量与量化策略分析》及《量化投资交易系统设计》公开课程资料与代码。",
+    "tags": [
+      "高校课程",
+      "金融计量",
+      "A股"
+    ],
+    "featured": false
+  },
+  "plouto-quants/FBDQA-2019A": {
+    "category": "learning-awesome",
+    "subcategory": "量化入门教材与开源书",
+    "market": "ashare",
+    "summary": "高校《金融大数据量化分析》15 讲完整课件与 Jupyter Notebook 实战课程仓库。",
+    "tags": [
+      "高校课程",
+      "Jupyter"
+    ],
+    "featured": false
+  },
+  "Jack-Cherish/quantitative": {
+    "category": "learning-awesome",
+    "subcategory": "量化入门教材与开源书",
+    "market": "ashare",
+    "summary": "Python 3 量化交易入门教程与常用指标/策略基础示例合集。",
+    "tags": [
+      "中文教程",
+      "入门"
+    ],
+    "featured": false
+  },
+  "AdvancingStone/stock-learning": {
+    "category": "learning-awesome",
+    "subcategory": "量化入门教材与开源书",
+    "market": "ashare",
+    "summary": "面向散户与入门者的股票投资基础知识系统化学习资料与电子目录。",
+    "tags": [
+      "投资入门",
+      "基础知识"
+    ],
+    "featured": false
+  },
+  "codeman008/Financial_freedom": {
+    "category": "learning-awesome",
+    "subcategory": "量化入门教材与开源书",
+    "market": "general",
+    "summary": "覆盖多品类资产配置与投资认知框架的中文开源理财与投资指南。",
+    "tags": [
+      "投资指南",
+      "资产配置"
+    ],
+    "featured": false
+  },
+  "xuchonglang/investing-for-beginners": {
+    "category": "learning-awesome",
+    "subcategory": "量化入门教材与开源书",
+    "market": "global_crypto",
+    "summary": "面向中文投资者的美股、期权与加密货币系统化入门知识框架。",
+    "tags": [
+      "投资入门",
+      "美股期权"
+    ],
+    "featured": false
+  },
+  "wilsonfreitas/awesome-quant": {
+    "category": "learning-awesome",
+    "subcategory": "权威 Awesome 导航索引",
+    "market": "general",
+    "summary": "GitHub 历史最悠久、星标最高的全球量化金融开源库与工具精选总导航。",
+    "tags": [
+      "Awesome列表",
+      "全球标杆"
+    ],
+    "featured": true
+  },
+  "paperswithbacktest/awesome-systematic-trading": {
+    "category": "learning-awesome",
+    "subcategory": "权威 Awesome 导航索引",
+    "market": "general",
+    "summary": "系统化交易（Systematic Trading）精选资源导航，涵盖开源库、经典书籍、论文、博客与回测研究工具。",
+    "tags": [
+      "Awesome列表",
+      "论文与书籍"
+    ],
+    "featured": true
+  },
+  "wangzhe3224/awesome-systematic-trading": {
+    "category": "learning-awesome",
+    "subcategory": "权威 Awesome 导航索引",
+    "market": "general",
+    "summary": "涵盖股票、期货、外汇与加密资产的系统化量化交易开源库与数据源综合 Awesome 列表。",
+    "tags": [
+      "Awesome列表",
+      "多资产"
+    ],
+    "featured": false
+  },
+  "LLMQuant/awesome-trading-agents": {
+    "category": "learning-awesome",
+    "subcategory": "权威 Awesome 导航索引",
+    "market": "general",
+    "summary": "专注 LLM 驱动交易智能体、金融 MCP Server 与 Agent Skills 的专题精选 Awesome 列表。",
+    "tags": [
+      "Awesome列表",
+      "AI Agent",
+      "MCP"
+    ],
+    "featured": true
+  },
+  "leoncuhk/awesome-quant-ai": {
+    "category": "learning-awesome",
+    "subcategory": "权威 Awesome 导航索引",
+    "market": "general",
+    "summary": "聚焦人工智能、大语言模型与强化学习在量化投资与交易策略中应用的论文与开源资源导航。",
+    "tags": [
+      "Awesome列表",
+      "AI量化",
+      "学术论文"
+    ],
+    "featured": false
+  }
+}

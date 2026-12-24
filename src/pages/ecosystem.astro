@@ -1,0 +1,113 @@
+---
+import PlatformMatrix from '@/components/PlatformMatrix.astro'
+import ProjectCard from '@/components/ProjectCard.astro'
+import TdxLineageDiagram from '@/components/TdxLineageDiagram.astro'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { excludedRepos, projects } from '@/lib/data'
+import { withBase } from '@/lib/url'
+
+const auditedProjects = projects.filter((p) => Boolean(p.note))
+---
+
+<BaseLayout
+  title="生态图谱与选型指南 — Awesome A-Share"
+  description="通达信 7709 协议开源项目血缘图谱、开源量化平台正交选型维度、22 项深度实测工程注解与收录边界透明公示。"
+  activeNav="ecosystem"
+>
+  <section class="border-b border-[var(--border)] bg-[var(--surface)]">
+    <div class="mx-auto max-w-[1360px] px-4 py-7 sm:px-6">
+      <nav class="flex items-center gap-2 text-xs text-[var(--ink-muted)]" aria-label="面包屑导航">
+        <a href={withBase('/')} class="hover:text-[var(--accent)]">全部项目</a>
+        <span>/</span>
+        <span class="text-[var(--ink-secondary)]">生态图谱与选型指南</span>
+      </nav>
+      <h1 class="mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-[var(--ink)]">
+        A 股量化开源生态图谱与工程选型指南
+      </h1>
+      <p class="mt-2 max-w-3xl text-sm leading-relaxed text-[var(--ink-secondary)]">
+        不仅是链接清单——本页汇总对核心数据层（通达信 7709 协议、CNEquity 数据湖、同花顺接口）与回测/研究框架的源码级对照观察，帮助你快速理清项目血缘、规避已停更或口径陷阱。
+      </p>
+      <div class="mt-4 flex flex-wrap gap-2 text-xs">
+        <a href="#tdx-lineage" class="filter-chip">1. 通达信协议血缘图</a>
+        <a href="#platform-taxonomy" class="filter-chip">2. 量化平台正交选型</a>
+        <a href="#audited-notes" class="filter-chip">3. 实测工程注解 ({auditedProjects.length})</a>
+        <a href="#curation-policy" class="filter-chip">4. 收录标准与排除清单</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-[1360px] px-4 py-8 sm:px-6 space-y-10">
+    <div id="tdx-lineage" class="scroll-mt-20">
+      <TdxLineageDiagram />
+    </div>
+
+    <div id="platform-taxonomy" class="scroll-mt-20">
+      <PlatformMatrix />
+    </div>
+
+    <section id="audited-notes" class="scroll-mt-20">
+      <div class="mb-4 border-b border-[var(--border)] pb-3">
+        <span class="inline-flex items-center rounded bg-[var(--accent-soft)] px-2 py-0.5 text-[0.72rem] font-semibold text-[var(--accent)] border border-[var(--accent-border)]">
+          源码对照与避坑
+        </span>
+        <h2 class="mt-2 text-lg sm:text-xl font-semibold text-[var(--ink)]">
+          实测工程注解汇总（{auditedProjects.length} 项）
+        </h2>
+        <p class="mt-1 text-sm text-[var(--ink-secondary)]">
+          记录各热门项目的真实维护状态、协议边界、数据口径或架构限制，避免仅凭 Star 数选型踩坑。
+        </p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+        {auditedProjects.map((project) => (
+          <ProjectCard project={project} showCategoryBadge />
+        ))}
+      </div>
+    </section>
+
+    <section id="curation-policy" class="scroll-mt-20 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
+      <h2 class="text-base sm:text-lg font-semibold text-[var(--ink)]">收录标准与排除清单透明公示</h2>
+      <p class="mt-1.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+        本站项目池持续同步自维护者 GitHub Stars 量化清单，并执行严格的领域纯度筛选：保留所有 A 股专属、多市场含 A 股以及 A 股量化高频复用的通用底层库，同时透明剔除以下 {excludedRepos.length} 个非量化专向或声明仅供娱乐的仓库，确保目录高信噪比。
+      </p>
+      <div class="mt-4 overflow-x-auto">
+        <table class="w-full min-w-[560px] border-collapse text-left text-xs">
+          <thead>
+            <tr class="border-b border-[var(--border-strong)] text-[var(--ink-muted)]">
+              <th class="py-2 pr-4 font-semibold">仓库</th>
+              <th class="py-2 font-semibold">排除说明</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border)]">
+            {excludedRepos.map((item) => (
+              <tr>
+                <td class="py-2 pr-4 font-mono-num text-[var(--ink-secondary)] whitespace-nowrap">
+                  <a
+                    href={`https://github.com/${item.repo}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="hover:text-[var(--accent)]"
+                  >
+                    {item.repo}
+                  </a>
+                </td>
+                <td class="py-2 text-[var(--ink-muted)]">{item.reason}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <div
+    id="copy-toast"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none fixed bottom-5 right-5 z-50 translate-y-2 rounded-md border border-[var(--border-strong)] bg-[var(--ink)] px-3.5 py-2 text-xs font-mono-num text-[var(--surface)] opacity-0 shadow-lg transition-all duration-150"
+  ></div>
+</BaseLayout>
+
+<script>
+  import { initCopyButtons } from '@/scripts/explorer'
+  initCopyButtons()
+</script>

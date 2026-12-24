@@ -1,0 +1,42 @@
+[
+  {
+    "repo": "microsoft/Data-Science-For-Beginners",
+    "reason": "通用数据科学入门课程，非量化金融专向项目"
+  },
+  {
+    "repo": "longbridge/gpui-kit",
+    "reason": "Rust 通用跨平台桌面 UI 组件库，非量化策略或数据工具"
+  },
+  {
+    "repo": "RyanCodrai/turbovec",
+    "reason": "Rust 通用向量检索索引库（与量化交易无关）"
+  },
+  {
+    "repo": "alibaba/zvec",
+    "reason": "通用嵌入式向量数据库，属泛 AI/RAG 基础设施"
+  },
+  {
+    "repo": "EverMind-AI/MSA",
+    "reason": "通用大模型稀疏记忆注意力研究框架，非金融量化专向"
+  },
+  {
+    "repo": "janestreet/magic-trace",
+    "reason": "Linux 通用底层进程性能追踪工具，非量化业务组件"
+  },
+  {
+    "repo": "LearningCircuit/local-deep-research",
+    "reason": "通用本地深度检索 Agent，非金融量化专向"
+  },
+  {
+    "repo": "MiroMindAI/MiroThinker",
+    "reason": "通用深度研究推理 Agent，非金融量化专向"
+  },
+  {
+    "repo": "666ghj/MiroFish",
+    "reason": "通用群体智能预测引擎，非金融量化专向"
+  },
+  {
+    "repo": "conimade/quant_trade",
+    "reason": "仓库 README 明确声明为娱乐拼接代码，不具参考价值"
+  }
+]

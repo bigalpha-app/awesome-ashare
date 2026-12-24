@@ -1,0 +1,62 @@
+---
+import '@/styles/global.css'
+import Footer from '@/components/Footer.astro'
+import Header from '@/components/Header.astro'
+import { withBase } from '@/lib/url'
+
+interface Props {
+  title: string
+  description?: string
+  activeNav?: 'home' | 'ecosystem' | 'category'
+}
+
+const {
+  title,
+  description = '精选 300+ A股与量化金融开源项目：通达信协议、免费行情数据湖、回测实盘引擎、AI 投研 Agent、金融 MCP 与 Agent Skills、缠论与短线复盘工具全栈导航。',
+  activeNav = 'home',
+} = Astro.props
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site)
+---
+
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL.toString()} />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL.toString()} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- Anti-flash theme script -->
+    <script is:inline>
+      (function () {
+        try {
+          const saved = localStorage.getItem('theme-mode') || 'light';
+          const mode = saved === 'dark' || saved === 'system' ? saved : 'light';
+          document.documentElement.setAttribute('data-theme', mode);
+          const meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta) meta.setAttribute('content', mode === 'system' ? 'light dark' : mode);
+        } catch {
+          // ignore
+        }
+      })();
+    </script>
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <Header activeNav={activeNav} />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
