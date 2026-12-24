@@ -1,8 +1,6 @@
 ---
 import CategoryIcon from '@/components/CategoryIcon.astro'
-import PlatformMatrix from '@/components/PlatformMatrix.astro'
 import ProjectCard from '@/components/ProjectCard.astro'
-import TdxLineageDiagram from '@/components/TdxLineageDiagram.astro'
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import { categories, projects } from '@/lib/data'
 import type { Category, Project } from '@/lib/types'
@@ -112,8 +110,34 @@ if (otherItems.length > 0) {
   </section>
 
   <div class="mx-auto max-w-[1360px] px-4 py-8 sm:px-6 space-y-10">
-    {category.slug === 'data-feeds' && <TdxLineageDiagram compact />}
-    {category.slug === 'backtest-engines' && <PlatformMatrix compact />}
+    {category.slug === 'data-feeds' && (
+      <div class="rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)] px-4 py-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between text-xs">
+        <div class="text-[var(--ink-secondary)]">
+          <strong class="text-[var(--ink)] mr-1.5">通达信 7709 协议选型参考：</strong>
+          <span>三大开源血缘路线（pytdx / injoyai / 独立逆向）与 8 项目协议能力对照表已统一收录在生态图谱页。</span>
+        </div>
+        <a
+          href={withBase('/ecosystem/#tdx-lineage')}
+          class="shrink-0 font-semibold text-[var(--accent)] hover:underline"
+        >
+          查看 TDX 协议血缘图与矩阵 →
+        </a>
+      </div>
+    )}
+    {category.slug === 'backtest-engines' && (
+      <div class="rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)] px-4 py-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between text-xs">
+        <div class="text-[var(--ink-secondary)]">
+          <strong class="text-[var(--ink)] mr-1.5">开源量化平台选型指南：</strong>
+          <span>按引擎架构、信号方法论与实盘能力三个正交维度对比主流回测与交易框架。</span>
+        </div>
+        <a
+          href={withBase('/ecosystem/#platform-taxonomy')}
+          class="shrink-0 font-semibold text-[var(--accent)] hover:underline"
+        >
+          查看平台正交选型矩阵 →
+        </a>
+      </div>
+    )}
 
     {subGroups.map((grp, idx) => (
       <section id={`sub-${idx}`} class="scroll-mt-20">

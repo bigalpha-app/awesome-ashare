@@ -94,6 +94,29 @@ export function initExplorer(): void {
   const activeTagBanner = document.getElementById('active-tag-banner')
   const activeTagText = document.getElementById('active-tag-text')
   const clearTagBtn = document.getElementById('clear-tag-btn')
+  const activeCatBanner = document.getElementById('active-cat-banner')
+  const activeCatName = document.getElementById('active-cat-name')
+  const activeCatDesc = document.getElementById('active-cat-desc')
+  const activeCatLink = document.getElementById('active-cat-link') as HTMLAnchorElement | null
+
+  interface CatMeta {
+    slug: string
+    name: string
+    description: string
+    url: string
+  }
+  const catMetaMap = new Map<string, CatMeta>()
+  const catMetaEl = document.getElementById('categories-meta')
+  if (catMetaEl?.textContent) {
+    try {
+      const parsed = JSON.parse(catMetaEl.textContent) as CatMeta[]
+      for (const item of parsed) {
+        catMetaMap.set(item.slug, item)
+      }
+    } catch {
+      // ignore malformed metadata
+    }
+  }
 
   const params = new URLSearchParams(window.location.search)
   const initialSort = params.get('sort')
@@ -260,6 +283,16 @@ export function initExplorer(): void {
     }
     if (sortSelect && sortSelect.value !== state.sort) {
       sortSelect.value = state.sort
+    }
+
+    if (activeCatBanner && activeCatName && activeCatDesc && activeCatLink) {
+      const meta = state.cat !== 'all' ? catMetaMap.get(state.cat) : undefined
+      activeCatBanner.classList.toggle('hidden', !meta)
+      if (meta) {
+        activeCatName.textContent = meta.name
+        activeCatDesc.textContent = meta.description
+        activeCatLink.href = meta.url
+      }
     }
 
     if (activeTagBanner && activeTagText) {

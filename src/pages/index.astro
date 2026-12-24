@@ -134,7 +134,7 @@ const topLangs = stats.topLanguages.filter((item) => item.count >= 2)
                 <a
                   href={withBase(`/category/${cat.slug}/`)}
                   title={`打开「${cat.name}」独立专题页`}
-                  class="opacity-0 group-hover:opacity-100 focus:opacity-100 rounded p-0.5 text-[var(--ink-muted)] hover:text-[var(--accent)] transition-opacity"
+                  class="opacity-55 group-hover:opacity-100 focus:opacity-100 rounded p-0.5 text-[var(--ink-muted)] hover:bg-[var(--surface)] hover:text-[var(--accent)] transition-all"
                   aria-label={`打开${cat.name}专题页`}
                 >
                   <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -300,6 +300,25 @@ const topLangs = stats.topLanguages.filter((item) => item.count >= 2)
           </div>
         </div>
 
+        <!-- Active Category Context Banner (shown when filtering by a category) -->
+        <div
+          id="active-cat-banner"
+          class="hidden mt-4 rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)] px-4 py-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"
+        >
+          <div class="min-w-0">
+            <div id="active-cat-name" class="text-sm font-semibold text-[var(--ink)]"></div>
+            <p id="active-cat-desc" class="mt-0.5 text-xs text-[var(--ink-secondary)]"></p>
+          </div>
+          <a
+            id="active-cat-link"
+            href={withBase('/')}
+            class="shrink-0 inline-flex items-center gap-1 rounded-md bg-[var(--accent)] px-3 py-1.5 text-xs font-medium text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] transition-colors"
+          >
+            <span>按子分类浏览专题页</span>
+            <span>→</span>
+          </a>
+        </div>
+
         <!-- Status / Active Tag Bar -->
         <div class="mt-4 mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--ink-muted)]">
           <div class="flex items-center gap-2.5">
@@ -323,6 +342,20 @@ const topLangs = stats.topLanguages.filter((item) => item.count >= 2)
             重置全部筛选
           </button>
         </div>
+
+        <!-- Category metadata for client-side context banner -->
+        <script
+          id="categories-meta"
+          type="application/json"
+          set:html={JSON.stringify(
+            categories.map((c) => ({
+              slug: c.slug,
+              name: c.name,
+              description: c.description,
+              url: withBase(`/category/${c.slug}/`),
+            })),
+          )}
+        />
 
         <!-- Projects Grid / Compact List -->
         <div id="projects-container" class="grid grid-cols-1 xl:grid-cols-2 gap-3.5">

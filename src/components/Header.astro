@@ -1,4 +1,6 @@
 ---
+import CategoryIcon from '@/components/CategoryIcon.astro'
+import { categories, getCategoryCounts } from '@/lib/data'
 import { withBase } from '@/lib/url'
 
 interface Props {
@@ -6,6 +8,7 @@ interface Props {
 }
 
 const { activeNav = 'home' } = Astro.props
+const catCounts = getCategoryCounts()
 ---
 
 <header
@@ -44,6 +47,40 @@ const { activeNav = 'home' } = Astro.props
         >
           全量目录
         </a>
+
+        <!-- All 10 Category Pages Dropdown -->
+        <details class="relative group" data-nav-dropdown>
+          <summary
+            class:list={[
+              'list-none inline-flex items-center gap-1 px-3 py-1.5 rounded-md transition-colors cursor-pointer select-none',
+              activeNav === 'category'
+                ? 'bg-[var(--accent-soft)] text-[var(--accent)] font-medium'
+                : 'text-[var(--ink-secondary)] hover:text-[var(--ink)] hover:bg-[var(--surface-subtle)]',
+            ]}
+          >
+            <span>分类专题</span>
+            <svg class="h-3.5 w-3.5 transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </summary>
+          <div class="absolute left-0 top-full mt-1.5 w-72 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] p-1.5 shadow-lg z-50">
+            {categories.map((cat) => (
+              <a
+                href={withBase(`/category/${cat.slug}/`)}
+                class="flex items-center justify-between gap-2 rounded-md px-2.5 py-2 text-xs text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)] hover:text-[var(--accent)] transition-colors"
+              >
+                <span class="flex items-center gap-2 min-w-0">
+                  <CategoryIcon name={cat.icon} class="h-3.5 w-3.5 shrink-0 opacity-75" />
+                  <span class="truncate font-medium">{cat.name}</span>
+                </span>
+                <span class="font-mono-num text-[0.72rem] text-[var(--ink-muted)] shrink-0">
+                  {catCounts[cat.slug] ?? 0}
+                </span>
+              </a>
+            ))}
+          </div>
+        </details>
+
         <a
           href={withBase('/ecosystem/')}
           class:list={[
@@ -54,18 +91,6 @@ const { activeNav = 'home' } = Astro.props
           ]}
         >
           生态图谱与选型
-        </a>
-        <a
-          href={withBase('/category/data-feeds/')}
-          class="px-3 py-1.5 rounded-md text-[var(--ink-secondary)] hover:text-[var(--ink)] hover:bg-[var(--surface-subtle)] transition-colors"
-        >
-          TDX 协议血缘
-        </a>
-        <a
-          href={withBase('/category/skills-mcp/')}
-          class="px-3 py-1.5 rounded-md text-[var(--ink-secondary)] hover:text-[var(--ink)] hover:bg-[var(--surface-subtle)] transition-colors"
-        >
-          Skills &amp; MCP
         </a>
       </nav>
     </div>
@@ -134,6 +159,9 @@ const { activeNav = 'home' } = Astro.props
     color: var(--accent);
     box-shadow: var(--shadow-sm);
   }
+  details > summary::-webkit-details-marker {
+    display: none;
+  }
 </style>
 
 <script is:inline>
@@ -165,6 +193,13 @@ const { activeNav = 'home' } = Astro.props
     applyTheme(saved);
 
     document.addEventListener('click', (e) => {
+      // Close nav dropdown when clicking outside
+      document.querySelectorAll('details[data-nav-dropdown][open]').forEach((el) => {
+        if (e.target instanceof Node && !el.contains(e.target)) {
+          el.removeAttribute('open');
+        }
+      });
+
       const btn = e.target instanceof Element ? e.target.closest('[data-theme-btn]') : null;
       if (!btn) return;
       const mode = btn.getAttribute('data-theme-btn') || 'light';
