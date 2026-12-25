@@ -2,8 +2,11 @@
 /**
  * Sync repository metadata + health telemetry (stars, forks, pushedAt, commits90d,
  * issueCloseRate, mergedPRs, latestRelease, healthScore, healthGrade, starsDelta7d/30d)
- * from GitHub Stars List (clong365/lists/量化) + curated entries in data/overrides.json
- * into data/projects.json and rolling 35-day snapshot data/star-history.json.
+ * for all curated entries in data/overrides.json into data/projects.json
+ * and rolling 35-day snapshot data/star-history.json.
+ *
+ * Optional: if GITHUB_LIST_ID is explicitly provided, also scans that GitHub UserList
+ * to report any newly starred uncurated repos.
  *
  * Auth priority:
  *   1. process.env.GITHUB_TOKEN (GitHub Actions / CI)
@@ -16,7 +19,7 @@ import { fileURLToPath } from 'node:url'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const ROOT = resolve(__dirname, '..')
-const LIST_ID = process.env.GITHUB_LIST_ID || 'UL_kwDOAAJLk84AZqBz'
+const OPTIONAL_LIST_ID = (process.env.GITHUB_LIST_ID || '').trim()
 const HISTORY_PATH = resolve(ROOT, 'data/star-history.json')
 const HISTORY_KEEP_DAYS = 35
 
@@ -100,17 +103,26 @@ async function runGraphQL(query, variables = {}) {
 
 async function fetchExtraRepos(repoNames, sinceIso) {
   const nodes = []
-  for (let i = 0; i < repoNames.length; i += 15) {
-    const chunk = repoNames.slice(i, i + 15)
-    const parts = chunk.map((full, idx) => {
-      const [owner, name] = full.split('/')
-      return `r${idx}: repository(owner: ${JSON.stringify(owner)}, name: ${JSON.stringify(name)}) { ${REPO_FIELDS} }`
-    })
-    const query = `query($since: GitTimestamp!) {\n${parts.join('\n')}\n}`
-    const res = await runGraphQL(query, { since: sinceIso })
-    for (const val of Object.values(res?.data || {})) {
-      if (val?.nameWithOwner) nodes.push(val)
-    }
+  const BATCH_SIZE = 30
+  const CONCURRENCY = 3
+  const chunks = []
+  for (let i = 0; i < repoNames.length; i += BATCH_SIZE) {
+    chunks.push(repoNames.slice(i, i + BATCH_SIZE))
+  }
+  for (let i = 0; i < chunks.length; i += CONCURRENCY) {
+    const wave = chunks.slice(i, i + CONCURRENCY)
+    const results = await Promise.all(
+      wave.map(async (chunk) => {
+        const parts = chunk.map((full, idx) => {
+          const [owner, name] = full.split('/')
+          return `r${idx}: repository(owner: ${JSON.stringify(owner)}, name: ${JSON.stringify(name)}) { ${REPO_FIELDS} }`
+        })
+        const query = `query($since: GitTimestamp!) {\n${parts.join('\n')}\n}`
+        const res = await runGraphQL(query, { since: sinceIso })
+        return Object.values(res?.data || {}).filter((val) => val?.nameWithOwner)
+      }),
+    )
+    for (const group of results) nodes.push(...group)
   }
   return nodes
 }
@@ -315,32 +327,38 @@ async function main() {
   const byRepo = new Map()
   let listCount = 0
 
-  try {
-    let cursor = null
-    while (true) {
-      const res = await runGraphQL(LIST_QUERY, { id: LIST_ID, cursor, since: since90d })
-      const items = res?.data?.node?.items
-      if (!items) throw new Error('Unexpected UserList GraphQL response shape')
-      for (const node of items.nodes) {
-        if (node?.nameWithOwner) byRepo.set(node.nameWithOwner, node)
+  if (OPTIONAL_LIST_ID) {
+    try {
+      let cursor = null
+      while (true) {
+        const res = await runGraphQL(LIST_QUERY, {
+          id: OPTIONAL_LIST_ID,
+          cursor,
+          since: since90d,
+        })
+        const items = res?.data?.node?.items
+        if (!items) throw new Error('Unexpected UserList GraphQL response shape')
+        for (const node of items.nodes) {
+          if (node?.nameWithOwner) byRepo.set(node.nameWithOwner, node)
+        }
+        if (!items.pageInfo?.hasNextPage) break
+        cursor = items.pageInfo.endCursor
       }
-      if (!items.pageInfo?.hasNextPage) break
-      cursor = items.pageInfo.endCursor
+      listCount = byRepo.size
+    } catch (err) {
+      console.warn(
+        `Warning: Unable to read optional GITHUB_LIST_ID (${err.message}). Continuing with data/overrides.json.`,
+      )
     }
-    listCount = byRepo.size
-  } catch (err) {
-    console.warn(
-      `Warning: Unable to read GitHub Stars List (${err.message}). Falling back to data/overrides.json batch sync.`,
-    )
   }
 
-  // Fetch any curated repo in overrides.json not yet retrieved from the Stars List
-  const extraNames = Object.keys(overrides).filter(
+  // Batch-fetch all curated repos in overrides.json not yet retrieved
+  const batchNames = Object.keys(overrides).filter(
     (name) => !byRepo.has(name) && !excludedSet.has(name),
   )
-  if (extraNames.length > 0) {
-    const extraNodes = await fetchExtraRepos(extraNames, since90d)
-    for (const node of extraNodes) {
+  if (batchNames.length > 0) {
+    const batchNodes = await fetchExtraRepos(batchNames, since90d)
+    for (const node of batchNodes) {
       byRepo.set(node.nameWithOwner, node)
     }
   }
@@ -459,9 +477,10 @@ async function main() {
     return acc
   }, {})
 
-  console.log(
-    `Synced ${projects.length} curated repos (${listCount} from Stars List + ${extraNames.length} extra overrides).`,
-  )
+  const sourceSummary = OPTIONAL_LIST_ID
+    ? `${batchNames.length} from overrides.json + ${listCount} via optional list`
+    : `${batchNames.length} from data/overrides.json`
+  console.log(`Synced ${projects.length} curated repos (${sourceSummary}).`)
   console.log(
     `Health distribution: A=${dist.A || 0}, B=${dist.B || 0}, C=${dist.C || 0}, D=${dist.D || 0}, Archived=${dist.Archived || 0}`,
   )

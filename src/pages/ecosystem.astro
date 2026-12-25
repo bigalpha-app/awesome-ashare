@@ -67,7 +67,7 @@ const auditedProjects = projects.filter((p) => Boolean(p.note))
     <section id="curation-policy" class="scroll-mt-20 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
       <h2 class="text-base sm:text-lg font-semibold text-[var(--ink)]">收录标准与排除清单透明公示</h2>
       <p class="mt-1.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
-        本站项目池持续同步自维护者 GitHub Stars 量化清单，并执行严格的领域纯度筛选：保留所有 A 股专属、多市场含 A 股以及 A 股量化高频复用的通用底层库，同时透明剔除以下 {excludedRepos.length} 个非量化专向或声明仅供娱乐的仓库，确保目录高信噪比。
+        本站以仓库内 <code class="text-[0.8rem]">data/overrides.json</code> 为唯一精校数据源，结合每周四轨道自动发现与人工把关持续扩充，并由 GitHub Actions 每日刷新健康度评分。保留所有 A 股专属、多市场含 A 股以及 A 股量化高频复用的通用底层库，同时透明剔除以下 {excludedRepos.length} 个非量化专向或声明仅供娱乐的仓库，确保目录高信噪比。
       </p>
       <div class="mt-4 overflow-x-auto">
         <table class="w-full min-w-[560px] border-collapse text-left text-xs">

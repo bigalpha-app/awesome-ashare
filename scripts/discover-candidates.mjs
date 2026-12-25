@@ -61,6 +61,89 @@ async function githubRest(path) {
   return JSON.parse(out)
 }
 
+async function githubGraphQL(query, variables = {}) {
+  const token = process.env.GITHUB_TOKEN
+  if (token) {
+    const res = await fetch('https://api.github.com/graphql', {
+      method: 'POST',
+      headers: {
+        Authorization: `bearer ${token}`,
+        'Content-Type': 'application/json',
+        'User-Agent': 'awesome-ashare-discovery',
+      },
+      body: JSON.stringify({ query, variables }),
+    })
+    if (!res.ok) {
+      throw new Error(`GitHub GraphQL ${res.status}: ${(await res.text()).slice(0, 200)}`)
+    }
+    return res.json()
+  }
+  const args = ['api', 'graphql', '-f', `query=${query}`]
+  for (const [k, v] of Object.entries(variables)) {
+    if (v !== null && v !== undefined) args.push('-f', `${k}=${v}`)
+  }
+  return JSON.parse(execFileSync('gh', args, { encoding: 'utf8', maxBuffer: 10 * 1024 * 1024 }))
+}
+
+async function discoverFromInboxList(listId) {
+  const repos = new Map()
+  if (!listId) return repos
+  const query = `
+  query($id: ID!, $cursor: String) {
+    node(id: $id) {
+      ... on UserList {
+        items(first: 100, after: $cursor) {
+          pageInfo { hasNextPage endCursor }
+          nodes {
+            ... on Repository {
+              nameWithOwner
+              url
+              stargazerCount
+              forkCount
+              primaryLanguage { name }
+              pushedAt
+              createdAt
+              description
+              isArchived
+              isFork
+              repositoryTopics(first: 10) { nodes { topic { name } } }
+            }
+          }
+        }
+      }
+    }
+  }
+  `
+  try {
+    let cursor = null
+    while (true) {
+      const res = await githubGraphQL(query, { id: listId, cursor })
+      const items = res?.data?.node?.items
+      if (!items) break
+      for (const item of items.nodes || []) {
+        if (!item?.nameWithOwner || item.isArchived || item.isFork) continue
+        repos.set(item.nameWithOwner.toLowerCase(), {
+          repo: item.nameWithOwner,
+          url: item.url,
+          stars: item.stargazerCount ?? 0,
+          forks: item.forkCount ?? 0,
+          language: item.primaryLanguage?.name || 'Other',
+          pushedAt: (item.pushedAt || '').slice(0, 10),
+          createdAt: (item.createdAt || '').slice(0, 10),
+          description: (item.description || '').replace(/\s+/g, ' ').trim(),
+          topics: (item.repositoryTopics?.nodes || []).map((t) => t?.topic?.name).filter(Boolean),
+          tracks: ['Track-0:Inbox'],
+        })
+      }
+      if (!items.pageInfo?.hasNextPage) break
+      cursor = items.pageInfo.endCursor
+    }
+  } catch (err) {
+    console.warn(`Inbox list discovery warning: ${err.message}`)
+  }
+  return repos
+}
+
 async function fetchReadmeHead(fullName) {
   try {
     const data = await githubRest(`repos/${fullName}/readme`)
@@ -151,6 +234,7 @@ async function discoverFromArxiv() {
 
 function scoreCandidate(c) {
   let score = Math.log1p(c.stars) * 12
+  if (c.tracks.includes('Track-0:Inbox')) score += 120
   if (c.tracks.some((t) => t.startsWith('Track-A'))) score += 22
   if (c.tracks.some((t) => t.startsWith('Track-B'))) score += 18
   if (c.tracks.some((t) => t.startsWith('Track-C'))) score += 25
@@ -506,15 +590,21 @@ async function main() {
   ]
 
   console.log(`Running 4-track discovery (known skip set: ${knownSet.size} repos)...`)
+  const inboxListId = (process.env.INBOX_LIST_ID || '').trim()
+  const inboxCandidates = await discoverFromInboxList(inboxListId)
   const ghCandidates = await searchGitHubRepos(queries)
   const arxivCandidates = await discoverFromArxiv()
 
-  for (const [k, v] of arxivCandidates.entries()) {
-    if (ghCandidates.has(k)) {
-      const cur = ghCandidates.get(k)
-      if (!cur.tracks.includes('Track-C:arXiv')) cur.tracks.push('Track-C:arXiv')
-    } else {
-      ghCandidates.set(k, v)
+  for (const sourceMap of [inboxCandidates, arxivCandidates]) {
+    for (const [k, v] of sourceMap.entries()) {
+      if (ghCandidates.has(k)) {
+        const cur = ghCandidates.get(k)
+        for (const t of v.tracks) {
+          if (!cur.tracks.includes(t)) cur.tracks.unshift(t)
+        }
+      } else {
+        ghCandidates.set(k, v)
+      }
     }
   }
 

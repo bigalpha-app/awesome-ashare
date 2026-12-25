@@ -76,7 +76,7 @@
 - [**chengzuopeng/stock-sdk**](https://github.com/chengzuopeng/stock-sdk) (2.1k★ · TypeScript) `多市场含A股` — 面向前端与 Node.js 的零依赖 TypeScript 股票数据 SDK，无需 Python 或后端即可拉取 A 股等行情。
 - [**kingschan1204/istock**](https://github.com/kingschan1204/istock) (840★ · Java) `A股专属` — 基于 Spring Boot + Vue 的 Java A 股数据爬虫与历史行情入库管理系统。
 - [**tickflow-org/tickflow**](https://github.com/tickflow-org/tickflow) (656★ · Python) `多市场含A股` — 面向 A 股、美股与港股的专业金融数据 Python SDK，提供实时行情、K 线与 ETF 数据接口。
-- [**zzquant/zzshare**](https://github.com/zzquant/zzshare) (492★ · Python) `A股专属` — 自在量化开源的免费 A 股量化数据接口库，主打轻量与开箱即用。
+- [**zzquant/zzshare**](https://github.com/zzquant/zzshare) (493★ · Python) `A股专属` — 自在量化开源的免费 A 股量化数据接口库，主打轻量与开箱即用。
 - [**felixglow/Stock**](https://github.com/felixglow/Stock) (328★ · Python) `A股专属` — 基于 Python 线程池在终端并发实时拉取与监控 A 股股价的轻量脚本工具。
 - [**mouday/stock-open-api**](https://github.com/mouday/stock-open-api) (188★ · Python) `A股专属` — 聚合互联网公开行情接口的轻量 Python 股票数据抓取封装库。
 - [**StellarDust-AI/miniqmt-tushare-xtquant-Ashare**](https://github.com/StellarDust-AI/miniqmt-tushare-xtquant-Ashare) (102★ · Python) `A股专属` — 整合 Ashare 免费双源行情、Tushare 结构化数据与 MiniQMT/xtquant 实盘接口的 A 股组合工具包。
@@ -413,7 +413,7 @@
 - [**stockServ/chzhshch-108-plus**](https://github.com/stockServ/chzhshch-108-plus) (374★ · JavaScript) `A股专属` — 《缠中说禅教你炒股票 108 课》开源加强版电子整理与注释项目。
 - [**chan2zen/rust-chan**](https://github.com/chan2zen/rust-chan) (369★ · Rust) `A股专属` — 使用 Rust 编写的高性能缠论通达信 DLL 插件，直接在通达信客户端主图实时绘制笔段与中枢。
 - [**gavfu/chzhshch-blog-site**](https://github.com/gavfu/chzhshch-blog-site) (322★ · HTML) `A股专属` — 缠中说禅博客全集开源归档站点，系统收录全网公开原文与回复，便于检索研读。
-- [**liverpooler001/chanlun-02**](https://github.com/liverpooler001/chanlun-02) (148★ · Python) `多市场含A股` — 严格对照《教你炒股票》108 课原文的可自检缠论引擎，完整实现包含处理（含停牌/除权断点）、分型、笔、线段、中枢、9 段升级与三类买卖点，附概念卡与 TradingView 指标。 *（实测注：内置全量不变量自检脚本（selfcheck.py）与停牌/除权边界断点防护，并逐条标注原著课次出处，工程严谨度高。）*
+- [**liverpooler001/chanlun-02**](https://github.com/liverpooler001/chanlun-02) (150★ · Python) `多市场含A股` — 严格对照《教你炒股票》108 课原文的可自检缠论引擎，完整实现包含处理（含停牌/除权断点）、分型、笔、线段、中枢、9 段升级与三类买卖点，附概念卡与 TradingView 指标。 *（实测注：内置全量不变量自检脚本（selfcheck.py）与停牌/除权边界断点防护，并逐条标注原著课次出处，工程严谨度高。）*
 - [**chanlunym666/chanlun-engine**](https://github.com/chanlunym666/chanlun-engine) (98★ · Rust) `A股专属` — Rust 全量开源的五级递归缠论主图与选股引擎，开箱适配 64 位通达信客户端，自动标注买卖点与递归本级选股。
 - [**yescion/chanlun**](https://github.com/yescion/chanlun) (54★ · Python) `A股专属` — 轻量 Python 缠论分析引擎，支持笔/线段/中枢划分及逐 K 推送与批量计算。
 
@@ -595,7 +595,7 @@
 
 ## 收录口径
 
-- 数据源持续同步自 GitHub Stars 清单 [`clong365/lists/量化`](https://github.com/stars/clong365/lists/%E9%87%8F%E5%8C%96)（最近同步日期：2026-12-25；由 GitHub Actions 每日自动刷新健康度评分与星标趋势，每周自动扫描四轨道新品候选 PR）。
+- 数据以仓库内 [`data/overrides.json`](data/overrides.json) 为唯一精校数据源（最近同步日期：2026-12-25），由 GitHub Actions 每日自动刷新项目健康度评分与星标趋势，每周自动扫描四轨道新品并生成候选 PR。
 - 采用高纯度量化筛选口径，已剔除 10 个非量化专向或声明仅供娱乐的仓库，并通过 `A股专属 / 多市场含A股 / 通用底座 / 外盘参考` 四档标签明确适用边界。
 
 ## 本地开发与部署

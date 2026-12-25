@@ -60,8 +60,9 @@
 2. **分类原则（少增分类、善用标签）**：
    - 优先融入 `data/categories.json` 现有的十大主分类与既有二级分类，避免因短期热点频繁膨胀目录层级。
    - 跨分类的新兴技术主线（如 `自进化`、`MCP`、`Agent Skill`、`多智能体`）优先通过 `tags` 与 `src/lib/data.ts` 中的 `QUICK_TAGS` 提供一键横向筛选。
-3. **GitHub Stars List 同步注意事项**：
-   - 使用 GitHub GraphQL `updateUserListsForItem` 将新仓库加入 `💵 量化` List（`UL_kwDOAAJLk84AZqBz`）前，**必须先查询该仓库当前已归属的所有 UserList**，将新 List ID **追加**到原有 `listIds` 中，切勿直接覆盖导致仓库从其他 List（如 `AI Coding`、`Tools`）丢失。
+3. **唯一数据源与个人收件箱（单向流）**：
+   - `data/overrides.json` 是本站唯一主数据源；`npm run sync:stars` 默认直接按 `data/overrides.json` 批量拉取健康度与星标，不强绑定任何个人 GitHub Stars List。
+   - 如希望把个人 GitHub Stars List 当作随手收藏的「单向收件箱（Inbox）」，只需在仓库 Actions Variables 配置可选的 `INBOX_LIST_ID`；每周 Discovery 会自动将其作为最高优先级 `Track-0:Inbox` 捞入同一个候选 PR，无需反向回写个人 List。
 4. **本地编译与验证**：
    ```bash
    npm run sync:stars && npm run gen:readme && npm run typecheck && npm run lint && npm run build

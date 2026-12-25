@@ -37,7 +37,7 @@ jobs:
 
       - name: Sync GitHub metadata, health scores & star history
         env:
-          GITHUB_TOKEN: ${{ secrets.STARS_LIST_TOKEN || secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           npm run sync:stars
           npm run gen:readme
