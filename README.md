@@ -125,7 +125,7 @@
 - [**QuantFans/quantdigger**](https://github.com/QuantFans/quantdigger) (1.8k★ · Python) `多市场含A股` — 早期国产 Python 开源量化回测框架，支持股票与期货事件驱动回测及图表展示。
 - [**FinHackCN/finhack**](https://github.com/FinHackCN/finhack) (1.3k★ · Python) `A股专属` — 易于扩展的国产全流程量化金融框架，贯通数据采集、因子计算/挖掘、机器学习、策略回测到实盘接入。
 - [**xxjwxc/shares**](https://github.com/xxjwxc/shares) (672★ · PLpgSQL) `A股专属` — Go + UniApp 构建的开源 A 股量化选股与交易辅助系统，包含数据库结构与移动端界面。
-- [**AlphaPilotHQ/apilot**](https://github.com/AlphaPilotHQ/apilot) (224★ · Python) `多市场含A股` — 自带免费数据源的开源量化交易引擎，覆盖 A 股、美股与加密资产，支持从因子研究到实盘执行。
+- [**AlphaPilotHQ/apilot**](https://github.com/AlphaPilotHQ/apilot) (225★ · Python) `多市场含A股` — 自带免费数据源的开源量化交易引擎，覆盖 A 股、美股与加密资产，支持从因子研究到实盘执行。
 - [**mvpbaggio/backtest-system**](https://github.com/mvpbaggio/backtest-system) (2★ · Python) `A股专属` — 专注严谨验证的 A 股轻量回测框架，集成 easy-tdx 数据、自研前复权、7 窗样本外 Walk-Forward 与真实交易成本。
 
 ### 券商实盘与柜台接口
@@ -515,7 +515,7 @@
 - ⭐ [**je-suis-tm/quant-trading**](https://github.com/je-suis-tm/quant-trading) (11.5k★ · Python) `通用底座` — 高星经典 Python 量化策略代码大全，涵盖 CTA、配对交易、蒙特卡洛、形态识别与期权定价等独立实现。
 - ⭐ [**hugo2046/QuantsPlaybook**](https://github.com/hugo2046/QuantsPlaybook) (7.1k★ · Jupyter Notebook) `A股专属` — 国内最具口碑的券商金融工程研报开源复现仓库，覆盖择时、行业轮动、高频因子与资金流等大量实战代码。
 - ⭐ [**WAYLON/ashare-quant-strategies**](https://github.com/WAYLON/ashare-quant-strategies) (618★ · Python) `A股专属` — 收录 119 篇 A 股量化策略研究文章与配套 Python 代码的实战学习语料库。
-- [**suoha888/Trader-Archives**](https://github.com/suoha888/Trader-Archives) (848★ · HTML) `通用底座` — 公开收录全球顶级实战派交易员长文与思维模型的开源语料与认知大典。
+- [**suoha888/Trader-Archives**](https://github.com/suoha888/Trader-Archives) (849★ · HTML) `通用底座` — 公开收录全球顶级实战派交易员长文与思维模型的开源语料与认知大典。
 - [**brainbrick-trades/The-Quant-Trading-Vault**](https://github.com/brainbrick-trades/The-Quant-Trading-Vault) (417★ · Other) `通用底座` — 整理收录 5800+ 量化交易策略思路与公开资料的索引宝库。
 - [**chinobing/QuantInvest**](https://github.com/chinobing/QuantInvest) (83★ · Jupyter Notebook) `A股专属` — 以 Jupyter Notebook 呈现的 A 股市场微观现象统计、策略建模与量化杂谈实证代码集。
 
@@ -595,7 +595,7 @@
 
 ## 收录口径
 
-- 数据源持续同步自 GitHub Stars 清单 [`clong365/lists/量化`](https://github.com/stars/clong365/lists/%E9%87%8F%E5%8C%96)（最近同步日期：2026-12-25）。
+- 数据源持续同步自 GitHub Stars 清单 [`clong365/lists/量化`](https://github.com/stars/clong365/lists/%E9%87%8F%E5%8C%96)（最近同步日期：2026-12-25；由 GitHub Actions 每日自动刷新健康度评分与星标趋势，每周自动扫描四轨道新品候选 PR）。
 - 采用高纯度量化筛选口径，已剔除 10 个非量化专向或声明仅供娱乐的仓库，并通过 `A股专属 / 多市场含A股 / 通用底座 / 外盘参考` 四档标签明确适用边界。
 
 ## 本地开发与部署

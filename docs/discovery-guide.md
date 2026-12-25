@@ -27,7 +27,7 @@
 - `通达信 OR tdx OR QMT OR miniqmt OR xtquant OR PTrade pushed:>=YYYY-MM-DD stars:>=20`
 - `缠论 OR 龙虎榜 OR 涨停 OR 可转债 pushed:>=YYYY-MM-DD stars:>=20`
 - `A股 MCP OR Skill OR Agent pushed:>=YYYY-MM-DD stars:>=20`
-- `topic:a-share OR topic:a-shares OR topic:china-stock-market stars:>=20`
+- `topic:a-share stars:>=20`、`topic:a-shares stars:>=20`、`topic:china-stock-market stars:>=20`（注意：GitHub Search 不支持用 `OR` 拼接多个 `topic:` 限定符，需分条查询）
 
 ### 轨道 B：学术前沿与 AI 因子/策略挖掘（拆开短语 `OR`，不强制 Topic，低 Star 门槛）
 > 核心原则：**绝不把 4 个以上通用词堆成一条隐式 `AND` 查询**，而是拆成聚焦短语 + 宽松领域词，且将门槛下探至 `stars:>=10` 并适度放宽 `pushed` 时间窗：
@@ -47,8 +47,8 @@
 
 ### 轨道 D：通用量化底座补漏（中 Star 门槛，按语言与细分能力分桶）
 - `topic:quantitative-finance stars:>=200`（翻页或按 `updated` 排序，避免永远只看前 30 个老牌仓库）
-- `topic:backtesting OR topic:algorithmic-trading stars:>=200`
-- `topic:portfolio-optimization OR topic:technical-analysis stars:>=200`
+- `topic:backtesting stars:>=200` / `topic:algorithmic-trading stars:>=200`
+- `topic:portfolio-optimization stars:>=200` / `topic:technical-analysis stars:>=200`
 
 ---
 

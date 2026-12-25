@@ -55,6 +55,8 @@
   --status-stale-bg: rgba(217, 119, 6, 0.1);
   --status-archived-ink: #64748b;
   --status-archived-bg: rgba(100, 116, 139, 0.12);
+  --status-danger-ink: #be123c;
+  --status-danger-bg: rgba(225, 29, 72, 0.1);
 
   --note-bg: #f8fafc;
   --note-border: #cbd5e1;
@@ -109,6 +111,8 @@
   --status-stale-bg: rgba(245, 158, 11, 0.15);
   --status-archived-ink: #94a3b8;
   --status-archived-bg: rgba(148, 163, 184, 0.14);
+  --status-danger-ink: #fda4af;
+  --status-danger-bg: rgba(244, 63, 94, 0.16);
 
   --note-bg: #0f1724;
   --note-border: #253349;

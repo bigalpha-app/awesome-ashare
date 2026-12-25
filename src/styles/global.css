@@ -91,6 +91,31 @@
   background-color: var(--status-archived-bg);
 }
 
+.pill-health-A {
+  color: var(--status-active-ink);
+  background-color: var(--status-active-bg);
+}
+
+.pill-health-B {
+  color: var(--status-stable-ink);
+  background-color: var(--status-stable-bg);
+}
+
+.pill-health-C {
+  color: var(--status-stale-ink);
+  background-color: var(--status-stale-bg);
+}
+
+.pill-health-D {
+  color: var(--status-danger-ink);
+  background-color: var(--status-danger-bg);
+}
+
+.pill-health-Archived {
+  color: var(--status-archived-ink);
+  background-color: var(--status-archived-bg);
+}
+
 .filter-chip {
   display: inline-flex;
   align-items: center;

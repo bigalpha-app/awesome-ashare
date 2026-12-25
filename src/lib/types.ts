@@ -2,6 +2,8 @@ export type MarketScope = 'ashare' | 'multi_ashare' | 'general' | 'global_crypto
 
 export type ActivityStatus = 'active' | 'stable' | 'stale' | 'archived'
 
+export type HealthGrade = 'A' | 'B' | 'C' | 'D' | 'Archived'
+
 export interface Category {
   slug: string
   name: string
@@ -25,6 +27,18 @@ export interface Project {
   createdAt: string
   isArchived: boolean
   activity: ActivityStatus
+  commits90d: number
+  openIssues: number
+  closedIssues: number
+  hasIssuesEnabled: boolean
+  issueCloseRate: number | null
+  mergedPRs: number
+  latestReleaseTag: string
+  latestReleaseAt: string
+  starsDelta7d: number | null
+  starsDelta30d: number | null
+  healthScore: number
+  healthGrade: HealthGrade
   topics: string[]
   rawDescription: string
   category: string

@@ -1,4 +1,4 @@
-type SortMode = 'featured' | 'stars' | 'updated' | 'name'
+type SortMode = 'featured' | 'health' | 'stars' | 'updated' | 'name'
 type ViewMode = 'grid' | 'list'
 
 interface ExplorerState {
@@ -8,6 +8,7 @@ interface ExplorerState {
   lang: string
   tag: string
   featuredOnly: boolean
+  healthyOnly: boolean
   auditedOnly: boolean
   hideArchived: boolean
   sort: SortMode
@@ -25,6 +26,8 @@ interface CardRecord {
   featured: boolean
   audited: boolean
   stars: number
+  healthScore: number
+  healthGrade: string
   pushed: string
   tags: string[]
   search: string
@@ -78,6 +81,8 @@ export function initExplorer(): void {
     featured: el.dataset.featured === 'true',
     audited: el.dataset.audited === 'true',
     stars: Number(el.dataset.stars ?? 0),
+    healthScore: Number(el.dataset.healthScore ?? 0),
+    healthGrade: el.dataset.healthGrade ?? 'C',
     pushed: el.dataset.pushed ?? '',
     tags: (el.dataset.tags ?? '').split('|').filter(Boolean),
     search: el.dataset.search ?? '',
@@ -129,10 +134,12 @@ export function initExplorer(): void {
     lang: params.get('lang') ?? 'all',
     tag: params.get('tag') ?? '',
     featuredOnly: params.get('featured') === '1',
+    healthyOnly: params.get('healthy') === '1',
     auditedOnly: params.get('audited') === '1',
     hideArchived: params.get('hideArchived') === '1',
     sort:
       initialSort === 'stars' ||
+      initialSort === 'health' ||
       initialSort === 'updated' ||
       initialSort === 'name' ||
       initialSort === 'featured'
@@ -149,6 +156,7 @@ export function initExplorer(): void {
     }
     if (state.lang !== 'all' && rec.language !== state.lang) return false
     if (state.featuredOnly && !rec.featured) return false
+    if (state.healthyOnly && rec.healthGrade !== 'A' && rec.healthGrade !== 'B') return false
     if (state.auditedOnly && !rec.audited) return false
     if (state.hideArchived && rec.archived) return false
     if (state.tag && !rec.tags.includes(state.tag)) return false
@@ -166,6 +174,7 @@ export function initExplorer(): void {
     if (state.lang !== 'all') next.set('lang', state.lang)
     if (state.tag) next.set('tag', state.tag)
     if (state.featuredOnly) next.set('featured', '1')
+    if (state.healthyOnly) next.set('healthy', '1')
     if (state.auditedOnly) next.set('audited', '1')
     if (state.hideArchived) next.set('hideArchived', '1')
     if (state.sort !== 'featured') next.set('sort', state.sort)
@@ -177,6 +186,7 @@ export function initExplorer(): void {
 
   function applySort(visible: CardRecord[]): void {
     const sorted = [...visible].sort((a, b) => {
+      if (state.sort === 'health') return b.healthScore - a.healthScore || b.stars - a.stars
       if (state.sort === 'stars') return b.stars - a.stars
       if (state.sort === 'updated') return b.pushed.localeCompare(a.pushed) || b.stars - a.stars
       if (state.sort === 'name') return a.name.localeCompare(b.name)
@@ -242,6 +252,7 @@ export function initExplorer(): void {
       const key = btn.dataset.toggleFilter
       const active =
         (key === 'featured' && state.featuredOnly) ||
+        (key === 'healthy' && state.healthyOnly) ||
         (key === 'audited' && state.auditedOnly) ||
         (key === 'hideArchived' && state.hideArchived)
       btn.setAttribute('aria-pressed', String(active))
@@ -307,6 +318,7 @@ export function initExplorer(): void {
       state.lang !== 'all' ||
       Boolean(state.tag) ||
       state.featuredOnly ||
+      state.healthyOnly ||
       state.auditedOnly ||
       state.hideArchived
 
@@ -327,6 +339,7 @@ export function initExplorer(): void {
     state.lang = 'all'
     state.tag = ''
     state.featuredOnly = false
+    state.healthyOnly = false
     state.auditedOnly = false
     state.hideArchived = false
     render()
@@ -358,7 +371,7 @@ export function initExplorer(): void {
 
   sortSelect?.addEventListener('change', () => {
     const v = sortSelect.value
-    if (v === 'featured' || v === 'stars' || v === 'updated' || v === 'name') {
+    if (v === 'featured' || v === 'health' || v === 'stars' || v === 'updated' || v === 'name') {
       state.sort = v
       render()
     }
@@ -392,6 +405,7 @@ export function initExplorer(): void {
     if (toggleBtn) {
       const key = toggleBtn.dataset.toggleFilter
       if (key === 'featured') state.featuredOnly = !state.featuredOnly
+      if (key === 'healthy') state.healthyOnly = !state.healthyOnly
       if (key === 'audited') state.auditedOnly = !state.auditedOnly
       if (key === 'hideArchived') state.hideArchived = !state.hideArchived
       render()

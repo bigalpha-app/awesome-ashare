@@ -1,0 +1,81 @@
+name: Weekly Quant Discovery PR
+
+on:
+  schedule:
+    # 09:00 Beijing Time (01:00 UTC) every Monday
+    - cron: '0 1 * * 1'
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: 'Maximum number of new candidates to include in PR'
+        required: false
+        default: '10'
+
+permissions:
+  contents: write
+  pull-requests: write
+  models: read
+
+concurrency:
+  group: weekly-discovery
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run 4-track discovery & pre-classification
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ENABLE_GITHUB_MODELS: 'true'
+          DISCOVER_LIMIT: ${{ github.event.inputs.limit || '10' }}
+        run: |
+          node scripts/discover-candidates.mjs --apply --report /tmp/discovery-pr.md
+
+      - name: Sync metadata, verify build, and open/update Draft PR
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet data/overrides.json; then
+            echo "No new curated candidates this week; skipping PR."
+            exit 0
+          fi
+
+          npm run sync:stars
+          npm run gen:readme
+          npm run typecheck
+          npm run build
+
+          BRANCH="chore/weekly-discovery"
+          WEEK=$(date -u +%G-W%V)
+          TITLE="chore(discovery): weekly quant candidates (${WEEK})"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "${BRANCH}"
+          git add data/overrides.json data/projects.json data/star-history.json README.md
+          git commit -m "${TITLE}"
+          git push --force origin "${BRANCH}"
+
+          EXISTING_PR=$(gh pr list --head "${BRANCH}" --state open --json number --jq '.[0].number // empty')
+          if [ -n "${EXISTING_PR}" ]; then
+            gh pr edit "${EXISTING_PR}" --title "${TITLE}" --body-file /tmp/discovery-pr.md
+            echo "Updated existing Draft PR #${EXISTING_PR}"
+          else
+            gh pr create --draft --base main --head "${BRANCH}" --title "${TITLE}" --body-file /tmp/discovery-pr.md
+          fi

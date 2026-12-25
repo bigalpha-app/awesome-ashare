@@ -235,6 +235,7 @@ const topLangs = stats.topLanguages.filter((item) => item.count >= 2)
                 class="rounded-md border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5 text-xs text-[var(--ink)] cursor-pointer"
               >
                 <option value="featured">编辑精选优先</option>
+                <option value="health">健康度最高</option>
                 <option value="stars">Star 最高</option>
                 <option value="updated">最近更新</option>
                 <option value="name">名称 A–Z</option>
@@ -279,6 +280,9 @@ const topLangs = stats.topLanguages.filter((item) => item.count >= 2)
           <div class="flex flex-wrap items-center gap-1.5 pt-2.5 border-t border-[var(--border)]">
             <button type="button" data-toggle-filter="featured" aria-pressed="false" class="filter-chip text-xs">
               ★ 仅看精选
+            </button>
+            <button type="button" data-toggle-filter="healthy" aria-pressed="false" class="filter-chip text-xs">
+              健康度 A/B ({stats.healthyCount})
             </button>
             <button type="button" data-toggle-filter="audited" aria-pressed="false" class="filter-chip text-xs">
               实测注解 ({stats.auditedCount})

@@ -176,7 +176,7 @@ lines.push('')
 lines.push('## 收录口径')
 lines.push('')
 lines.push(
-  `- 数据源持续同步自 GitHub Stars 清单 [\`clong365/lists/量化\`](https://github.com/stars/clong365/lists/%E9%87%8F%E5%8C%96)（最近同步日期：${today}）。`,
+  `- 数据源持续同步自 GitHub Stars 清单 [\`clong365/lists/量化\`](https://github.com/stars/clong365/lists/%E9%87%8F%E5%8C%96)（最近同步日期：${today}；由 GitHub Actions 每日自动刷新健康度评分与星标趋势，每周自动扫描四轨道新品候选 PR）。`,
 )
 lines.push(
   `- 采用高纯度量化筛选口径，已剔除 ${excluded.length} 个非量化专向或声明仅供娱乐的仓库，并通过 \`A股专属 / 多市场含A股 / 通用底座 / 外盘参考\` 四档标签明确适用边界。`,

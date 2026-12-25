@@ -149,6 +149,7 @@ export function getSiteStats() {
   ).length
   const ashareOnly = projects.filter((p) => p.market === 'ashare').length
   const activeCount = projects.filter((p) => p.activity === 'active').length
+  const healthyCount = projects.filter((p) => p.healthGrade === 'A' || p.healthGrade === 'B').length
   const auditedCount = projects.filter((p) => Boolean(p.note)).length
   const featuredCount = projects.filter((p) => p.featured).length
 
@@ -165,6 +166,7 @@ export function getSiteStats() {
     ashareDirect,
     ashareOnly,
     activeCount,
+    healthyCount,
     auditedCount,
     featuredCount,
     categoryCount: categories.length,

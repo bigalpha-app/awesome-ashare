@@ -15,7 +15,8 @@
     "lint": "biome check src scripts",
     "format": "biome format --write src scripts",
     "sync:stars": "node scripts/sync-stars.mjs",
-    "gen:readme": "node scripts/generate-readme.mjs"
+    "gen:readme": "node scripts/generate-readme.mjs",
+    "discover": "node scripts/discover-candidates.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.0",
