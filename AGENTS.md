@@ -18,7 +18,9 @@
 - `data/overrides.json` — Curated human editorial metadata (`category`, `subcategory`, `market`, `summary`, `tags`, `featured`, optional `note`).
 - `data/excluded.json` — Transparent list of excluded non-quant repos.
 - `data/projects.json` — Compiled dataset consumed by Astro SSG and `scripts/generate-readme.mjs`.
+- `data/papers.json` — Curated AI quant & statistical-rigor research papers with optional bi-directional `codeRepo` links into `data/projects.json`.
 - `data/tdx-lineage.json` & `data/platform-taxonomy.json` — Structured data for the Ecosystem Guide diagrams and matrices.
+- `docs/discovery-guide.md` — GitHub search & curation playbook (root-cause lessons, multi-track search queries, and SOP for adding new repos).
 
 ## Common Commands
 

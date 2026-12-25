@@ -12,6 +12,15 @@ const ROOT = resolve(__dirname, '..')
 const categories = JSON.parse(readFileSync(resolve(ROOT, 'data/categories.json'), 'utf8'))
 const projects = JSON.parse(readFileSync(resolve(ROOT, 'data/projects.json'), 'utf8'))
 const excluded = JSON.parse(readFileSync(resolve(ROOT, 'data/excluded.json'), 'utf8'))
+const papers = JSON.parse(readFileSync(resolve(ROOT, 'data/papers.json'), 'utf8'))
+
+const PAPER_TRACK_LABELS = [
+  ['self-evolving-alpha', '自进化因子与自主量化'],
+  ['multi-agent-trading', '多智能体投研与交易决策'],
+  ['foundation-models', '金融基础模型与基准平台'],
+  ['statistical-rigor', '防过拟合、多重检验与外生裁判'],
+  ['general-rsi', '通用 AI 递归自进化上游范式'],
+]
 
 const MARKET_BADGE = {
   ashare: '`A股专属`',
@@ -45,12 +54,13 @@ lines.push('')
 lines.push(
   '[![Awesome](https://awesome.re/badge.svg)](https://awesome.re) ' +
     `[![Projects](https://img.shields.io/badge/Projects-${projects.length}-1A4BFF.svg)](https://bigalpha-app.github.io/awesome-ashare/) ` +
+    `[![Papers](https://img.shields.io/badge/Papers-${papers.length}-7C3AED.svg)](https://bigalpha-app.github.io/awesome-ashare/papers/) ` +
     `[![A-Share](https://img.shields.io/badge/A--Share_Direct-${ashareDirect}-DC2626.svg)](https://bigalpha-app.github.io/awesome-ashare/?market=ashare_direct) ` +
     '[![Website](https://img.shields.io/badge/Website-Live-059669.svg)](https://bigalpha-app.github.io/awesome-ashare/)',
 )
 lines.push('')
 lines.push(
-  `> 面向中国 A 股量化研究与工程落地的开源生态精选目录，当前收录 **${projects.length}** 个高质量项目（其中 **${ashareDirect}** 个直连或显式适配 A 股，附 **${auditedCount}** 篇源码级实测工程注解）。`,
+  `> 面向中国 A 股量化研究与工程落地的开源生态精选目录，当前收录 **${projects.length}** 个高质量开源项目（其中 **${ashareDirect}** 个直连或显式适配 A 股，附 **${auditedCount}** 篇源码级实测工程注解）与 **${papers.length}** 篇 AI 量化核心前沿论文。`,
 )
 lines.push('>')
 lines.push(
@@ -66,6 +76,7 @@ for (const cat of categories) {
   const heading = `${cat.name} (${cat.enName})`
   lines.push(`- [${cat.name} — ${cat.enName}](#${slugAnchor(heading)}) (${count})`)
 }
+lines.push(`- [前沿论文与核心方法论精选](#前沿论文与核心方法论精选) (${papers.length})`)
 lines.push('- [数据层血缘：通达信（TDX 7709）三大技术路线](#数据层血缘通达信tdx-7709三大技术路线)')
 lines.push('- [本地开发与部署](#本地开发与部署)')
 lines.push('')
@@ -135,6 +146,33 @@ for (const cat of categories) {
 
 lines.push('---')
 lines.push('')
+lines.push('## 前沿论文与核心方法论精选')
+lines.push('')
+lines.push(
+  '> 完整交互式检索与“论文 ↔ 开源代码”双向联动视图见：[前沿论文与方法论专题页](https://bigalpha-app.github.io/awesome-ashare/papers/)。',
+)
+lines.push('')
+for (const [trackId, trackName] of PAPER_TRACK_LABELS) {
+  const items = papers
+    .filter((p) => p.track === trackId)
+    .sort((a, b) => Number(b.featured) - Number(a.featured) || b.date.localeCompare(a.date))
+  if (items.length === 0) continue
+  lines.push(`### ${trackName}`)
+  lines.push('')
+  for (const p of items) {
+    const feat = p.featured ? '⭐ ' : ''
+    const codePart = p.codeRepo
+      ? ` · 代码: [\`${p.codeRepo}\`](https://github.com/${p.codeRepo})`
+      : ''
+    lines.push(
+      `- ${feat}[**${p.shortName}**](${p.url}) (\`${p.venue}\` · ${p.institution})${codePart} — ${p.summary}`,
+    )
+  }
+  lines.push('')
+}
+
+lines.push('---')
+lines.push('')
 lines.push('## 收录口径')
 lines.push('')
 lines.push(
@@ -169,5 +207,5 @@ lines.push('')
 
 writeFileSync(resolve(ROOT, 'README.md'), lines.join('\n'), 'utf8')
 console.log(
-  `Generated README.md (${projects.length} projects across ${categories.length} categories).`,
+  `Generated README.md (${projects.length} projects across ${categories.length} categories, ${papers.length} papers).`,
 )

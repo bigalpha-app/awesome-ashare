@@ -5,6 +5,7 @@ import {
   formatStars,
   LANGUAGE_COLORS,
   MARKET_LABELS,
+  papersByRepoMap,
 } from '@/lib/data'
 import type { Project } from '@/lib/types'
 import { withBase } from '@/lib/url'
@@ -21,6 +22,7 @@ const marketMeta = MARKET_LABELS[project.market]
 const activityLabel = ACTIVITY_LABELS[project.activity]
 const langColor = LANGUAGE_COLORS[project.language] ?? '#8B949E'
 const categoryObj = categoryMap.get(project.category)
+const linkedPapers = papersByRepoMap.get(project.repo) ?? []
 
 const searchBlob = [
   project.repo,
@@ -93,6 +95,15 @@ const searchBlob = [
         <span class:list={['inline-flex items-center rounded px-1.5 py-0.5 font-medium', `pill-status-${project.activity}`]}>
           {activityLabel}
         </span>
+        {linkedPapers.length > 0 && (
+          <a
+            href={withBase(`/papers/#${linkedPapers[0].id}`)}
+            class="inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 font-medium border border-[var(--border-strong)] bg-[var(--surface-subtle)] text-[var(--ink-secondary)] hover:border-[var(--accent-border)] hover:text-[var(--accent)] transition-colors"
+            title={`查看关联论文：${linkedPapers[0].title}`}
+          >
+            <span>论文</span>
+          </a>
+        )}
         {showCategoryBadge && categoryObj && (
           <a
             href={withBase(`/category/${categoryObj.slug}/`)}

@@ -1,8 +1,9 @@
 ---
-import { categories, getSiteStats } from '@/lib/data'
+import { categories, getPaperStats, getSiteStats } from '@/lib/data'
 import { withBase } from '@/lib/url'
 
 const stats = getSiteStats()
+const paperStats = getPaperStats()
 ---
 
 <footer class="mt-16 border-t border-[var(--border)] bg-[var(--surface)]">
@@ -28,7 +29,7 @@ const stats = getSiteStats()
           Awesome A-Share · A股量化与金融开源生态导航
         </p>
         <p>
-          收录 {stats.total} 个精选开源项目（源自
+          收录 {stats.total} 个精选开源项目与 {paperStats.total} 篇前沿论文（开源项目源自
           <a
             href="https://github.com/stars/clong365/lists/%E9%87%8F%E5%8C%96"
             target="_blank"
@@ -42,6 +43,7 @@ const stats = getSiteStats()
       </div>
       <div class="flex flex-wrap items-center gap-4 shrink-0">
         <a href={withBase('/')} class="hover:text-[var(--accent)]">全量目录</a>
+        <a href={withBase('/papers/')} class="hover:text-[var(--accent)]">前沿论文</a>
         <a href={withBase('/ecosystem/')} class="hover:text-[var(--accent)]">生态图谱</a>
         <a
           href="https://github.com/bigalpha-app/awesome-ashare"

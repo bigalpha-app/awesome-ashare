@@ -41,6 +41,34 @@ export interface ExcludedRepo {
   reason: string
 }
 
+export type PaperTrack =
+  | 'self-evolving-alpha'
+  | 'multi-agent-trading'
+  | 'foundation-models'
+  | 'statistical-rigor'
+  | 'general-rsi'
+
+export interface Paper {
+  id: string
+  shortName: string
+  title: string
+  institution: string
+  venue: string
+  year: number
+  date: string
+  arxivId?: string
+  url: string
+  track: PaperTrack
+  market: MarketScope
+  summary: string
+  metrics?: string
+  note?: string
+  codeRepo?: string
+  codeLabel?: string
+  tags: string[]
+  featured: boolean
+}
+
 export interface TdxLineageNode {
   repo: string
   role: string

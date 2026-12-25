@@ -55,7 +55,7 @@
     "name": "因子工程、ML 与金融大模型",
     "enName": "Factors, ML & Foundation Models",
     "icon": "brain",
-    "description": "K 线与时序基础模型（Kronos/TimesFM）、Qlib 与 RD-Agent 因子挖掘、强化学习交易与机器学习基础设施。",
+    "description": "K 线与时序基础模型（Kronos/TimesFM）、Qlib 与自进化 AI 因子挖掘（RD-Agent/QuantaAlpha）、强化学习与机器学习基础设施。",
     "subcategories": [
       "金融时序与 K 线基础模型",
       "因子库、清洗与自动化挖掘",

@@ -11,7 +11,7 @@ const auditedProjects = projects.filter((p) => Boolean(p.note))
 
 <BaseLayout
   title="生态图谱与选型指南 — Awesome A-Share"
-  description="通达信 7709 协议开源项目血缘图谱、开源量化平台正交选型维度、22 项深度实测工程注解与收录边界透明公示。"
+  description={`通达信 7709 协议开源项目血缘图谱、开源量化平台正交选型维度、${auditedProjects.length} 项深度实测工程注解与收录边界透明公示。`}
   activeNav="ecosystem"
 >
   <section class="border-b border-[var(--border)] bg-[var(--surface)]">

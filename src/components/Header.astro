@@ -4,7 +4,7 @@ import { categories, getCategoryCounts } from '@/lib/data'
 import { withBase } from '@/lib/url'
 
 interface Props {
-  activeNav?: 'home' | 'ecosystem' | 'category'
+  activeNav?: 'home' | 'ecosystem' | 'category' | 'papers'
 }
 
 const { activeNav = 'home' } = Astro.props
@@ -82,6 +82,18 @@ const catCounts = getCategoryCounts()
         </details>
 
         <a
+          href={withBase('/papers/')}
+          class:list={[
+            'px-3 py-1.5 rounded-md transition-colors',
+            activeNav === 'papers'
+              ? 'bg-[var(--accent-soft)] text-[var(--accent)] font-medium'
+              : 'text-[var(--ink-secondary)] hover:text-[var(--ink)] hover:bg-[var(--surface-subtle)]',
+          ]}
+        >
+          前沿论文
+        </a>
+
+        <a
           href={withBase('/ecosystem/')}
           class:list={[
             'px-3 py-1.5 rounded-md transition-colors',
@@ -96,6 +108,18 @@ const catCounts = getCategoryCounts()
     </div>
 
     <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+      <a
+        href={withBase('/papers/')}
+        class:list={[
+          'md:hidden inline-flex items-center rounded-md border px-2 py-1.5 text-xs font-medium transition-colors',
+          activeNav === 'papers'
+            ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
+            : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink-secondary)] hover:text-[var(--ink)]',
+        ]}
+      >
+        论文
+      </a>
+
       <a
         href="https://github.com/bigalpha-app/awesome-ashare"
         target="_blank"

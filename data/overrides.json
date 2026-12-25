@@ -2119,12 +2119,14 @@
     "market": "general",
     "summary": "微软亚洲研究院开源的自动化研发 Agent 框架，支持自动提出金融因子假设、生成代码并联动 Qlib 迭代演化。",
     "tags": [
+      "自进化",
       "因子挖掘",
       "Qlib",
       "AI研发",
       "微软"
     ],
-    "featured": true
+    "featured": true,
+    "note": "NeurIPS 2025 RD-Agent(Q) 范式：R（研究假设）↔ D（Co-STEER 编码调试）+ MAB 调度，在 Qlib 上实现因子与下游预测模型协同进化。"
   },
   "qusong0627/QuantMind": {
     "category": "factors-ml",
@@ -4214,5 +4216,267 @@
       "A股"
     ],
     "featured": false
+  },
+  "QuantaAlpha/QuantaAlpha": {
+    "category": "factors-ml",
+    "subcategory": "因子库、清洗与自动化挖掘",
+    "market": "multi_ashare",
+    "summary": "上财/北大/中大/斯坦福开源的轨迹级自进化量化因子挖掘框架，支持整轮挖掘轨迹的定向变异、交叉重组与假设-公式-代码一致性约束。",
+    "tags": [
+      "自进化",
+      "因子挖掘",
+      "轨迹进化",
+      "Qlib"
+    ],
+    "featured": true,
+    "note": "arXiv:2602.07085；在沪深 300 挖掘因子并零样本迁移至中证 500 与标普 500，采用多样性规划与复杂度/冗余度正则防过拟合。"
+  },
+  "RndmVariableQ/AlphaAgent": {
+    "category": "factors-ml",
+    "subcategory": "因子库、清洗与自动化挖掘",
+    "market": "ashare",
+    "summary": "KDD 2025 AlphaAgent 官方开源仓，已演进为面向 A 股中证 1000 的 Tushare + DSL + FactorZoo 多因子研究与 LLM 抗衰减挖掘框架。",
+    "tags": [
+      "自进化",
+      "因子挖掘",
+      "A股",
+      "Tushare"
+    ],
+    "featured": true,
+    "note": "arXiv:2502.16789；引入 AST 结构原创性惩罚、假设-公式语义一致性校验与复杂度上限三大抗 Alpha 衰减正则器，支持 AgentScope 挖掘。"
+  },
+  "minihellboy/factorminer": {
+    "category": "factors-ml",
+    "subcategory": "因子库、清洗与自动化挖掘",
+    "market": "general",
+    "summary": "FactorMiner 开源符号因子自进化挖掘引擎，内置 Typed DSL、Ralph/Helix 经验记忆闭环、试验台账（Trial Ledger）与 MCP Server。",
+    "tags": [
+      "自进化",
+      "因子挖掘",
+      "经验记忆",
+      "MCP"
+    ],
+    "featured": true,
+    "note": "对应 arXiv:2602.14670 架构思路，针对因子相关性红海引入成功/失败结构化经验记忆、血缘追踪与可复现证据包。"
+  },
+  "jarrettyu/alphamemo": {
+    "category": "factors-ml",
+    "subcategory": "因子库、清洗与自动化挖掘",
+    "market": "multi_ashare",
+    "summary": "悉尼大学/爱丁堡/京东开源的 AlphaMemo 官方实现，提出结构化搜索过程记忆（SSPM）与非对称过程否决（APV），基于 Qlib 评测中证 500 与标普 500。",
+    "tags": [
+      "自进化",
+      "因子挖掘",
+      "过程记忆",
+      "Qlib"
+    ],
+    "featured": false,
+    "note": "arXiv:2606.20625；不仅记录因子得分，更沉淀 AST 编辑母题与高置信失败路径否决先验。"
+  },
+  "OpenFinMind/CogAlpha_Prompt": {
+    "category": "factors-ml",
+    "subcategory": "因子库、清洗与自动化挖掘",
+    "market": "general",
+    "summary": "ACL 2026 CogAlpha 论文官方公开 Prompt 模板仓，呈现七层智能体架构下的代码级认知演化因子挖掘提示词体系。",
+    "tags": [
+      "自进化",
+      "因子挖掘",
+      "Prompt",
+      "论文复现"
+    ],
+    "featured": false,
+    "note": "对应 arXiv:2511.18850，适合研究分层多智能体因子质量审核、变异交叉与思考演化提示词设计。"
+  },
+  "ZhuZhouFan/AlphaQCM": {
+    "category": "factors-ml",
+    "subcategory": "因子库、清洗与自动化挖掘",
+    "market": "multi_ashare",
+    "summary": "ICML 2025 厦大/港大官方实现，采用分布式强化学习（IQN + 分位条件矩）在 Qlib 沪深 300/中证 500 上自动化搜索协同因子组合。",
+    "tags": [
+      "强化学习",
+      "因子挖掘",
+      "Qlib",
+      "ICML"
+    ],
+    "featured": false,
+    "note": "非 LLM 路线的自动因子挖掘 SOTA 对照标杆，适合与 LLM 驱动的语义因子挖掘框架横向对比。"
+  },
+  "tarsyang/quantevolve": {
+    "category": "ai-agents",
+    "subcategory": "全球 AI 投研与自主交易 Agent",
+    "market": "general",
+    "summary": "基于 OpenEvolve（AlphaEvolve 开源复刻）改造的进化式量化交易策略研发系统，结合 LLM 代码变异与进化档案库迭代策略。",
+    "tags": [
+      "自进化",
+      "进化算法",
+      "策略研发",
+      "OpenEvolve"
+    ],
+    "featured": false
+  },
+  "TraderAlice/Auto-Quant": {
+    "category": "ai-agents",
+    "subcategory": "全球 AI 投研与自主交易 Agent",
+    "market": "global_crypto",
+    "summary": "Karpathy autoresearch 范式的代表性量化移植项目，将 LLM 自主修改-回测-棘轮保留闭环接入 FreqTrade 加密多币种策略研究。",
+    "tags": [
+      "自进化",
+      "autoresearch",
+      "FreqTrade",
+      "策略研发"
+    ],
+    "featured": true,
+    "note": "明确记录了无约束 Agent 在固定历史回测上剪裁参数的 Oracle-Gaming 过拟合教训，具重要工程警示意义。"
+  },
+  "dietmarwo/autoresearch-trading": {
+    "category": "ai-agents",
+    "subcategory": "全球 AI 投研与自主交易 Agent",
+    "market": "general",
+    "summary": "受 Karpathy autoresearch 启发的“分脑架构”自主策略发现框架，将 LLM 离散策略逻辑变异与进化算法连续超参优化彻底解耦。",
+    "tags": [
+      "自进化",
+      "autoresearch",
+      "进化优化",
+      "策略研发"
+    ],
+    "featured": false,
+    "note": "解决了 LLM 擅长写交易逻辑但不擅长猜连续参数阈值的痛点，避免优质策略因初值不佳被误杀。"
+  },
+  "yllvar/Quant-Autoresearch": {
+    "category": "ai-agents",
+    "subcategory": "全球 AI 投研与自主交易 Agent",
+    "market": "general",
+    "summary": "基于 OPENDEV 终端 Agent 的自主量化策略进化框架，引入不可变“宪法约束（Constitution）”与 Walk-Forward / 强制信号滞后校验。",
+    "tags": [
+      "自进化",
+      "autoresearch",
+      "防过拟合",
+      "RAG"
+    ],
+    "featured": false,
+    "note": "结合 bm25s 论文检索与强制防前视偏差验证环，探索受控自主策略进化。"
+  },
+  "sakchhams/strategy-dev": {
+    "category": "ai-agents",
+    "subcategory": "全球 AI 投研与自主交易 Agent",
+    "market": "general",
+    "summary": "受 Karpathy autoresearch 启发的极简 LLM 交易策略迭代研发模板，通过 PROGRAM.md 契约与 results.tsv 棘轮日志驱动 Codex/Claude 自动迭代。",
+    "tags": [
+      "自进化",
+      "autoresearch",
+      "模板",
+      "策略研发"
+    ],
+    "featured": false
+  },
+  "VictorFouquet/AutoresearchTrading": {
+    "category": "ai-agents",
+    "subcategory": "全球 AI 投研与自主交易 Agent",
+    "market": "global_crypto",
+    "summary": "从零实现 Karpathy autoresearch 爬山优化环的自主 Claude 交易策略实验仓，以收益回撤比为单一裁判在历史加密数据上迭代。",
+    "tags": [
+      "自进化",
+      "autoresearch",
+      "爬山优化",
+      "Claude"
+    ],
+    "featured": false
+  },
+  "karpathy/autoresearch": {
+    "category": "factors-ml",
+    "subcategory": "强化学习与传统 ML 建模",
+    "market": "general",
+    "summary": "Andrej Karpathy 开源的极简 3 文件自主科研闭环（不可变评测 + 单文件变异 + program.md 指导 + git 棘轮），2026 量化自主进化移植潮的直接源头。",
+    "tags": [
+      "自进化",
+      "autoresearch",
+      "科研闭环",
+      "通用底座"
+    ],
+    "featured": true,
+    "note": "原用于单卡自主训练调优，因结构极简且天然契合“不可变裁判 + 策略代码变异”模式，成为 2026 量化自主进化核心范式参考。"
+  },
+  "algorithmicsuperintelligence/openevolve": {
+    "category": "factors-ml",
+    "subcategory": "强化学习与传统 ML 建模",
+    "market": "general",
+    "summary": "Google DeepMind AlphaEvolve 的开源实现，基于 MAP-Elites 质量多样性（QD）档案库、岛屿模型与多 LLM 代码 diff 变异器。",
+    "tags": [
+      "自进化",
+      "AlphaEvolve",
+      "MAP-Elites",
+      "通用底座"
+    ],
+    "featured": true,
+    "note": "QuantEvolve 等进化式量化系统的直接上游引擎，其 MAP-Elites 分桶思想可直接迁移至多支柱正交因子库维护。"
+  },
+  "SakanaAI/ShinkaEvolve": {
+    "category": "factors-ml",
+    "subcategory": "强化学习与传统 ML 建模",
+    "market": "general",
+    "summary": "Sakana AI 开源的高样本效率程序进化框架，通过平衡父代采样、代码新颖性拒绝采样与多臂老虎机模型集成将进化采样压缩至百次量级。",
+    "tags": [
+      "自进化",
+      "进化算法",
+      "样本效率",
+      "通用底座"
+    ],
+    "featured": false,
+    "note": "arXiv:2509.19349；其代码新颖性拒绝采样与极高样本效率对节约量化多重检验（DSR）统计预算极具参考价值。"
+  },
+  "Y-Research-SBU/QuantHarness": {
+    "category": "ai-agents",
+    "subcategory": "多智能体投研辩论框架",
+    "market": "general",
+    "summary": "QuantAgent（arXiv:2509.09995，石溪/CMU/UBC/耶鲁/复旦）官方仓，面向短周期与高频行情的价格驱动多智能体 LLM 交易框架。",
+    "tags": [
+      "多智能体",
+      "高频交易",
+      "LLM",
+      "论文复现"
+    ],
+    "featured": true,
+    "note": "原名 QuantAgent，现升级为 QuantHarness；由指标、形态、趋势与风控四类专业智能体协作分析价格微结构。"
+  },
+  "Harvard-AI-and-Robotics-Lab/TradingAgent": {
+    "category": "ai-agents",
+    "subcategory": "多智能体投研辩论框架",
+    "market": "general",
+    "summary": "哈佛团队 TrustTrade（arXiv:2603.22567）官方实现，引入类人选择性共识与动态信息源加权以降低 LLM 交易智能体的决策不确定性。",
+    "tags": [
+      "多智能体",
+      "共识机制",
+      "LLM",
+      "论文复现"
+    ],
+    "featured": false
+  },
+  "terence-lim/quant-agents": {
+    "category": "ai-agents",
+    "subcategory": "全球 AI 投研与自主交易 Agent",
+    "market": "general",
+    "summary": "QRAFTI（arXiv:2604.18500）官方开源框架，整合面板数据实证研究 Python 工具包、金融 MCP Server 与 Pydantic-AI 因子研究多智能体。",
+    "tags": [
+      "MCP",
+      "多智能体",
+      "因子挖掘",
+      "Pydantic-AI"
+    ],
+    "featured": false,
+    "note": "率先将 MCP 协议系统化引入实证因子研究工具链，覆盖数据操作、因子检验与标准化研报生成。"
+  },
+  "liverpooler001/chanlun-02": {
+    "category": "ashare-workflows",
+    "subcategory": "缠论（缠中说禅）专题",
+    "market": "multi_ashare",
+    "summary": "严格对照《教你炒股票》108 课原文的可自检缠论引擎，完整实现包含处理（含停牌/除权断点）、分型、笔、线段、中枢、9 段升级与三类买卖点，附概念卡与 TradingView 指标。",
+    "tags": [
+      "缠论",
+      "自检引擎",
+      "概念卡",
+      "TradingView"
+    ],
+    "featured": false,
+    "note": "内置全量不变量自检脚本（selfcheck.py）与停牌/除权边界断点防护，并逐条标注原著课次出处，工程严谨度高。"
   }
 }

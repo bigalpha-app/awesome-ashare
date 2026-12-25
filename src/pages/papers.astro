@@ -1,0 +1,210 @@
+---
+import PaperCard from '@/components/PaperCard.astro'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { getPaperStats, PAPER_TRACKS, papers } from '@/lib/data'
+import { withBase } from '@/lib/url'
+
+const stats = getPaperStats()
+const sortedPapers = [...papers].sort(
+  (a, b) => Number(b.featured) - Number(a.featured) || b.date.localeCompare(a.date),
+)
+---
+
+<BaseLayout
+  title={`前沿论文与方法论 (${stats.total}) — Awesome A-Share`}
+  description={`精选 ${stats.total} 篇 AI 量化、自进化因子挖掘（Quant RSI）、多智能体交易、金融基础模型与防过拟合统计学核心论文，支持与开源代码仓双向联动检索。`}
+  activeNav="papers"
+>
+  <!-- Hero Strip -->
+  <section class="border-b border-[var(--border)] bg-[var(--surface)]">
+    <div class="mx-auto max-w-[1360px] px-4 py-7 sm:px-6 sm:py-8">
+      <nav class="flex items-center gap-2 text-xs text-[var(--ink-muted)]" aria-label="面包屑导航">
+        <a href={withBase('/')} class="hover:text-[var(--accent)]">全部项目</a>
+        <span>/</span>
+        <span class="text-[var(--ink-secondary)]">前沿论文与方法论</span>
+      </nav>
+
+      <div class="mt-3 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 rounded-md border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2.5 py-1 text-xs font-medium text-[var(--accent)]">
+            <span class="h-1.5 w-1.5 rounded-full bg-[var(--accent)]"></span>
+            <span>论文 ↔ 开源代码双向联动</span>
+          </div>
+          <h1 class="mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-[var(--ink)]">
+            AI 量化前沿论文与核心方法论精选
+          </h1>
+          <p class="mt-2 text-sm sm:text-[0.94rem] leading-relaxed text-[var(--ink-secondary)]">
+            补齐纯开源代码目录的方法论视野——系统整理 <strong class="font-mono-num text-[var(--ink)]">{stats.total}</strong> 篇代表性学术论文与统计基石，覆盖自进化因子挖掘（Quant RSI）、多智能体交易、金融基础模型、防过拟合外生裁判（SEAL / DSR / FDR）及通用 AI 进化上游范式。
+          </p>
+        </div>
+
+        <!-- KPI Strip -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 shrink-0">
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5">
+            <div class="text-[0.7rem] text-[var(--ink-muted)]">精选论文</div>
+            <div class="mt-0.5 text-lg font-bold font-mono-num text-[var(--ink)]">{stats.total}</div>
+          </div>
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5">
+            <div class="text-[0.7rem] text-[var(--ink-muted)]">已关联代码仓</div>
+            <div class="mt-0.5 text-lg font-bold font-mono-num text-[var(--accent)]">{stats.withCode}</div>
+          </div>
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5">
+            <div class="text-[0.7rem] text-[var(--ink-muted)]">含 A 股评测</div>
+            <div class="mt-0.5 text-lg font-bold font-mono-num text-[var(--ink)]">{stats.ashareDirect}</div>
+          </div>
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5">
+            <div class="text-[0.7rem] text-[var(--ink-muted)]">必读精选</div>
+            <div class="mt-0.5 text-lg font-bold font-mono-num text-[var(--ink)]">{stats.featured}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search Input -->
+      <div class="mt-5 relative max-w-3xl">
+        <div class="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-[var(--ink-muted)]">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+        </div>
+        <input
+          id="paper-search"
+          type="search"
+          autocomplete="off"
+          placeholder="搜索论文简称、arXiv 编号、机构、方法关键词（如 RD-Agent、QuantaAlpha、SEAL、DSR、Kronos）..."
+          class="w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] py-2.5 pl-10 pr-20 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent)] focus:bg-[var(--surface)] transition-colors"
+        />
+        <div class="absolute inset-y-0 right-2.5 flex items-center gap-1.5">
+          <button
+            id="clear-paper-search"
+            type="button"
+            class="hidden rounded px-1.5 py-0.5 text-xs text-[var(--ink-muted)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)] cursor-pointer"
+          >
+            清空
+          </button>
+          <span class="kbd-hint hidden sm:inline-block" title="按 / 快速聚焦搜索框">/</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filters + Grid -->
+  <div class="mx-auto max-w-[1360px] px-4 py-6 sm:px-6 space-y-6">
+    <!-- Track Filter Bar -->
+    <div class="space-y-3">
+      <div class="flex flex-wrap items-center gap-2" role="group" aria-label="研究专题筛选">
+        <button
+          type="button"
+          data-paper-track-btn="all"
+          aria-pressed="true"
+          class="filter-chip is-active"
+        >
+          <span>全部专题</span>
+          <span class="font-mono-num text-[0.72rem] opacity-75">{stats.total}</span>
+        </button>
+        {PAPER_TRACKS.map((track) => (
+          <button
+            type="button"
+            data-paper-track-btn={track.id}
+            aria-pressed="false"
+            class="filter-chip"
+            title={track.description}
+          >
+            <span>{track.name}</span>
+            <span class="font-mono-num text-[0.72rem] opacity-75">
+              {stats.trackCounts[track.id] ?? 0}
+            </span>
+          </button>
+        ))}
+      </div>
+
+      <!-- Secondary toggles + Sort -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-3.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            data-paper-toggle="code"
+            aria-pressed="false"
+            class="filter-chip text-xs"
+          >
+            仅看含开源代码
+          </button>
+          <button
+            type="button"
+            data-paper-toggle="ashare"
+            aria-pressed="false"
+            class="filter-chip text-xs"
+          >
+            仅看含 A 股评测
+          </button>
+          <button
+            type="button"
+            data-paper-toggle="featured"
+            aria-pressed="false"
+            class="filter-chip text-xs"
+          >
+            仅看必读精选
+          </button>
+
+          <span
+            id="paper-active-tag"
+            class="hidden inline-flex items-center gap-1 rounded-md border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2 py-1 text-xs font-medium text-[var(--accent)]"
+          >
+            <span id="paper-active-tag-text"></span>
+            <button
+              id="paper-clear-tag"
+              type="button"
+              class="ml-0.5 hover:opacity-75 cursor-pointer"
+              aria-label="清除标签筛选"
+            >
+              ×
+            </button>
+          </span>
+        </div>
+
+        <div class="flex items-center gap-3 text-xs text-[var(--ink-muted)]">
+          <span>
+            显示 <strong id="papers-visible-count" class="font-mono-num text-[var(--ink)]">{stats.total}</strong> / {stats.total} 篇
+          </span>
+          <select
+            id="paper-sort"
+            aria-label="论文排序方式"
+            class="rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-xs text-[var(--ink)] focus:border-[var(--accent)]"
+          >
+            <option value="featured">精选与时间优先</option>
+            <option value="newest">按发表时间最新</option>
+            <option value="stars">按关联代码 Star 降序</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Papers Grid -->
+    <div id="papers-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      {sortedPapers.map((paper) => (
+        <PaperCard paper={paper} />
+      ))}
+    </div>
+
+    <!-- Empty State -->
+    <div
+      id="papers-empty"
+      class="hidden rounded-xl border border-dashed border-[var(--border-strong)] bg-[var(--surface)] px-6 py-12 text-center"
+    >
+      <p class="text-sm font-medium text-[var(--ink)]">没有找到符合当前筛选条件的论文</p>
+      <p class="mt-1 text-xs text-[var(--ink-muted)]">尝试清除关键词或放宽专题/开源代码限制。</p>
+      <button
+        id="papers-reset-btn"
+        type="button"
+        class="mt-4 rounded-md border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3.5 py-1.5 text-xs font-medium text-[var(--accent)] hover:border-[var(--accent)] cursor-pointer"
+      >
+        重置所有筛选
+      </button>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { initPapersExplorer } from '@/scripts/papers'
+  initPapersExplorer()
+</script>
