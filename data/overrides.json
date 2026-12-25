@@ -4478,5 +4478,19 @@
     ],
     "featured": false,
     "note": "内置全量不变量自检脚本（selfcheck.py）与停牌/除权边界断点防护，并逐条标注原著课次出处，工程严谨度高。"
+  },
+  "RitOnchain/opentick": {
+    "category": "terminals-viz",
+    "subcategory": "开源金融终端与行情大屏",
+    "market": "global_crypto",
+    "summary": "基于 Anthropic Rattle 形式化验证语言编写的极轻量自托管开源 TradingView 替代终端：130 KB 单文件前端、约 8 MB 内存、零外部依赖，集成 K 线回放、11 种画线工具、L2 盘口与模拟交易。",
+    "tags": [
+      "开源终端",
+      "TradingView",
+      "K线回放",
+      "零依赖"
+    ],
+    "featured": true,
+    "note": "单二进制 FROM scratch 部署，核心域类型经 AnTT 证明助手校验；原生默认内置离线模拟行情，浏览器演示直连 Binance，可通过 MarketDataProvider trait 扩展自定义行情源。"
   }
 }

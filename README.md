@@ -1,8 +1,8 @@
 # Awesome A-Share · A股量化开源生态精选
 
-[![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![Projects](https://img.shields.io/badge/Projects-368-1A4BFF.svg)](https://bigalpha-app.github.io/awesome-ashare/) [![Papers](https://img.shields.io/badge/Papers-22-7C3AED.svg)](https://bigalpha-app.github.io/awesome-ashare/papers/) [![A-Share](https://img.shields.io/badge/A--Share_Direct-222-DC2626.svg)](https://bigalpha-app.github.io/awesome-ashare/?market=ashare_direct) [![Website](https://img.shields.io/badge/Website-Live-059669.svg)](https://bigalpha-app.github.io/awesome-ashare/)
+[![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![Projects](https://img.shields.io/badge/Projects-369-1A4BFF.svg)](https://bigalpha-app.github.io/awesome-ashare/) [![Papers](https://img.shields.io/badge/Papers-22-7C3AED.svg)](https://bigalpha-app.github.io/awesome-ashare/papers/) [![A-Share](https://img.shields.io/badge/A--Share_Direct-222-DC2626.svg)](https://bigalpha-app.github.io/awesome-ashare/?market=ashare_direct) [![Website](https://img.shields.io/badge/Website-Live-059669.svg)](https://bigalpha-app.github.io/awesome-ashare/)
 
-> 面向中国 A 股量化研究与工程落地的开源生态精选目录，当前收录 **368** 个高质量开源项目（其中 **222** 个直连或显式适配 A 股，附 **39** 篇源码级实测工程注解）与 **22** 篇 AI 量化核心前沿论文。
+> 面向中国 A 股量化研究与工程落地的开源生态精选目录，当前收录 **369** 个高质量开源项目（其中 **222** 个直连或显式适配 A 股，附 **40** 篇源码级实测工程注解）与 **22** 篇 AI 量化核心前沿论文。
 >
 > 🌐 **交互式检索网站（支持瞬时搜索、市场分层、标签筛选与 TDX 协议血缘图）**：<https://bigalpha-app.github.io/awesome-ashare/>
 
@@ -17,7 +17,7 @@
 - [因子工程、ML 与金融大模型 — Factors, ML & Foundation Models](#因子工程ml-与金融大模型-factors-ml-foundation-models) (50)
 - [A 股选股、复盘与特色生态 — A-Share Workflows & Alpha](#a-股选股复盘与特色生态-a-share-workflows-alpha) (42)
 - [技术指标、组合优化与风控 — Indicators, Portfolio & Risk](#技术指标组合优化与风控-indicators-portfolio-risk) (23)
-- [金融终端与可视化 — Terminals & Visualization](#金融终端与可视化-terminals-visualization) (16)
+- [金融终端与可视化 — Terminals & Visualization](#金融终端与可视化-terminals-visualization) (17)
 - [舆情监控与资讯雷达 — News, Sentiment & Macro](#舆情监控与资讯雷达-news-sentiment-macro) (8)
 - [量化学习、研报复现与导航 — Learning & Awesome Lists](#量化学习研报复现与导航-learning-awesome-lists) (29)
 - [前沿论文与核心方法论精选](#前沿论文与核心方法论精选) (22)
@@ -326,7 +326,7 @@
 - ⭐ [**qusong0627/QuantMind**](https://github.com/qusong0627/QuantMind) (2.1k★ · Python) `多市场含A股` — 深度集成微软 Qlib、RD-Agent 因子演化与 13 种 ML/DL 模型的开源 AI 原生多市场量化平台（300+ 维因子挖掘）。
 - ⭐ [**QuantaAlpha/QuantaAlpha**](https://github.com/QuantaAlpha/QuantaAlpha) (1.7k★ · Python) `多市场含A股` — 上财/北大/中大/斯坦福开源的轨迹级自进化量化因子挖掘框架，支持整轮挖掘轨迹的定向变异、交叉重组与假设-公式-代码一致性约束。 *（实测注：arXiv:2602.07085；在沪深 300 挖掘因子并零样本迁移至中证 500 与标普 500，采用多样性规划与复杂度/冗余度正则防过拟合。）*
 - ⭐ [**stefan-jansen/alphalens-reloaded**](https://github.com/stefan-jansen/alphalens-reloaded) (720★ · Python) `通用底座` — 由 ML4T 作者维护的 Quantopian Alphalens 现代兼容版，标准化的因子 IC/IR、分组收益与换手率检验工具。
-- ⭐ [**eliasswu/AlphaPurify**](https://github.com/eliasswu/AlphaPurify) (655★ · Python) `通用底座` — 基于 Polars 构建的极速量化因子去极值、中性化清洗与分层回测评估库。
+- ⭐ [**eliasswu/AlphaPurify**](https://github.com/eliasswu/AlphaPurify) (656★ · Python) `通用底座` — 基于 Polars 构建的极速量化因子去极值、中性化清洗与分层回测评估库。
 - ⭐ [**RndmVariableQ/AlphaAgent**](https://github.com/RndmVariableQ/AlphaAgent) (453★ · Python) `A股专属` — KDD 2025 AlphaAgent 官方开源仓，已演进为面向 A 股中证 1000 的 Tushare + DSL + FactorZoo 多因子研究与 LLM 抗衰减挖掘框架。 *（实测注：arXiv:2502.16789；引入 AST 结构原创性惩罚、假设-公式语义一致性校验与复杂度上限三大抗 Alpha 衰减正则器，支持 AgentScope 挖掘。）*
 - ⭐ [**minihellboy/factorminer**](https://github.com/minihellboy/factorminer) (138★ · Python) `通用底座` — FactorMiner 开源符号因子自进化挖掘引擎，内置 Typed DSL、Ralph/Helix 经验记忆闭环、试验台账（Trial Ledger）与 MCP Server。 *（实测注：对应 arXiv:2602.14670 架构思路，针对因子相关性红海引入成功/失败结构化经验记忆、血缘追踪与可复现证据包。）*
 - ⭐ [**JustinF8/qlib-factor-zoo**](https://github.com/JustinF8/qlib-factor-zoo) (23★ · Python) `A股专属` — 基于 Qlib 针对中国 A 股优化的六大因子动物园，涵盖 Alpha360/158/101、GTJA191、TDXGS 与 JQ110 共 1000+ 因子。
@@ -398,7 +398,7 @@
 - [**albert-feng/blade-fury**](https://github.com/albert-feng/blade-fury) (209★ · Python) `A股专属` — 基于统计计算与历史数据采集的轻量 A 股策略选股工具。
 - [**imdodd/AIStock4A**](https://github.com/imdodd/AIStock4A) (179★ · Python) `A股专属` — 内置温斯坦（Weinstein）四阶段理论的 A 股 AI 辅助工具，帮助识别大盘与板块筑底/上升/滞涨/下跌阶段并指导仓位。
 - [**Theclues/TradeGenuis-box**](https://github.com/Theclues/TradeGenuis-box) (137★ · Python) `多市场含A股` — 面向 A 股与加密货币的箱体突破与震荡区间形态自动识别工具。
-- [**markmini1234/AJstock**](https://github.com/markmini1234/AJstock) (76★ · Python) `A股专属` — A 股正乖离趋势延续短线策略系统，基于 MA20/MA60 正乖离区间与成交额放量条件进行分层筛选。
+- [**markmini1234/AJstock**](https://github.com/markmini1234/AJstock) (77★ · Python) `A股专属` — A 股正乖离趋势延续短线策略系统，基于 MA20/MA60 正乖离区间与成交额放量条件进行分层筛选。
 - [**Shanvision-star/a-share-quant-selector-Stock**](https://github.com/Shanvision-star/a-share-quant-selector-Stock) (15★ · Python) `A股专属` — 在 a-share-quant-selector 基础上进行策略优化与参数改进的 A 股技术形态选股衍生版。
 - [**OuterCloud/tdx-quant**](https://github.com/OuterCloud/tdx-quant) (2★ · TypeScript) `A股专属` — 基于 FastAPI + React + PostgreSQL 的 4 层漏斗 A 股量化选股平台（基础过滤→趋势确认→量价择时→风控）。
 - [**mvpbaggio/chaogexuangu**](https://github.com/mvpbaggio/chaogexuangu) (2★ · Python) `A股专属` — 结合 Serenity 瓶颈投资法与 Python+AKShare 的 A 股漏斗选股工具链：全市场粗筛→财务拐点→精确终审→红队证伪。
@@ -469,6 +469,7 @@
 
 - ⭐ [**openbq-org/OpenBB**](https://github.com/openbq-org/OpenBB) (76.9k★ · Python) `通用底座` — 全球星标最高的开源金融数据与投研工作台平台，面向分析师、量化研究者与 AI Agent 提供统一工作区与扩展生态。
 - ⭐ [**Fincept-Corporation/FinceptTerminal**](https://github.com/Fincept-Corporation/FinceptTerminal) (35.1k★ · C++) `通用底座` — 现代开源类彭博金融终端（C++ 驱动），提供市场分析、宏微观经济指标、投研模块与专业终端交互。
+- ⭐ [**RitOnchain/opentick**](https://github.com/RitOnchain/opentick) (1.5k★ · HTML) `外盘参考` — 基于 Anthropic Rattle 形式化验证语言编写的极轻量自托管开源 TradingView 替代终端：130 KB 单文件前端、约 8 MB 内存、零外部依赖，集成 K 线回放、11 种画线工具、L2 盘口与模拟交易。 *（实测注：单二进制 FROM scratch 部署，核心域类型经 AnTT 证明助手校验；原生默认内置离线模拟行情，浏览器演示直连 Binance，可通过 MarketDataProvider trait 扩展自定义行情源。）*
 - ⭐ [**theBigGavin/marketingdashboard**](https://github.com/theBigGavin/marketingdashboard) (760★ · TypeScript) `多市场含A股` — 面向金融与产业研究的一屏式实时行情大屏：A/港/美股指数、板块热点、主力资金流、美债商品、7×24 快讯与 AI 追踪。
 - ⭐ [**Leaderxin/quant-desktop**](https://github.com/Leaderxin/quant-desktop) (133★ · Rust) `A股专属` — 基于 Tauri 2 + Rust 打造的跨平台零广告免注册 A 股实时行情桌面终端，支持自选股、分时、K 线与五档盘口，安装包极轻。
 - [**Open-Dev-Society/OpenStock**](https://github.com/Open-Dev-Society/OpenStock) (22.7k★ · TypeScript) `外盘参考` — 面向个人投资者的开源现代行情追踪与预警 Web 平台（Next.js + shadcn/ui），定位付费行情软件平替。
@@ -476,7 +477,7 @@
 - [**ErTasselli/OpenTerminal**](https://github.com/ErTasselli/OpenTerminal) (2.6k★ · TypeScript) `外盘参考` — 完全基于免费公开行情源构建的终端风格交易看板，无需 API Key 与订阅费用。
 - [**feremabraz/bloomberg-terminal**](https://github.com/feremabraz/bloomberg-terminal) (1.8k★ · TypeScript) `外盘参考` — 集成 AI 分析与 Redis 缓存模拟的开源类彭博 Web 金融终端。
 - [**investbrainapp/investbrain**](https://github.com/investbrainapp/investbrain) (944★ · PHP) `外盘参考` — 支持自托管与 LLM 辅助的跨券商投资组合统一记账与净值监控平台。
-- [**nhovongoc0-max/trend-workbench**](https://github.com/nhovongoc0-max/trend-workbench) (616★ · TypeScript) `多市场含A股` — 支持 A 股、美股、加密与大宗商品的本地多周期趋势判断与多空方向复盘看盘工作台。
+- [**nhovongoc0-max/trend-workbench**](https://github.com/nhovongoc0-max/trend-workbench) (617★ · TypeScript) `多市场含A股` — 支持 A 股、美股、加密与大宗商品的本地多周期趋势判断与多空方向复盘看盘工作台。
 - [**tradoor-terminal/tradoor**](https://github.com/tradoor-terminal/tradoor) (614★ · TypeScript) `外盘参考` — 浏览器内运行的高性能开源订单流交易终端，支持足迹图（Footprint）、TPO 市场轮廓与订单簿热力图。
 - [**kain26/SPX-Price-Action-Compass**](https://github.com/kain26/SPX-Price-Action-Compass) (97★ · TypeScript) `外盘参考` — 聚焦标普 500（SPX）价格行为结构与关键位的可视化罗盘看板。
 
