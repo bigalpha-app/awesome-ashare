@@ -49,8 +49,8 @@
 
 ### 通达信（TDX）协议与解析
 
-- ⭐ [**electkismet/eltdx**](https://github.com/electkismet/eltdx) (869★ · Rust) `A股专属` — Rust + Python 通达信 A 股行情协议库，支持快照、分时、逐笔、K 线、集合竞价与 HTTP/WebSocket/MCP 服务。 *（实测注：代码质量与单元测试覆盖度在 TDX 开源生态中居前，原 Python 实现现已演进为 Rust 内核 + Python 绑定。）*
-- ⭐ [**injoyai/tdx**](https://github.com/injoyai/tdx) (868★ · Go) `A股专属` — Go 生态通达信协议解析基石，v1/v2 双线维护，覆盖主行情、扩展市场、集合竞价与财务数据包。 *（实测注：Go 侧 TDX 协议核心参考实现，tdx-api 与 eltdx 均受其架构启发，2026 年持续修正 K 线时间与财务字段细节。）*
+- ⭐ [**injoyai/tdx**](https://github.com/injoyai/tdx) (872★ · Go) `A股专属` — Go 生态通达信协议解析基石，v1/v2 双线维护，覆盖主行情、扩展市场、集合竞价与财务数据包。 *（实测注：Go 侧 TDX 协议核心参考实现，tdx-api 与 eltdx 均受其架构启发，2026 年持续修正 K 线时间与财务字段细节。）*
+- ⭐ [**electkismet/eltdx**](https://github.com/electkismet/eltdx) (870★ · Rust) `A股专属` — Rust + Python 通达信 A 股行情协议库，支持快照、分时、逐笔、K 线、集合竞价与 HTTP/WebSocket/MCP 服务。 *（实测注：代码质量与单元测试覆盖度在 TDX 开源生态中居前，原 Python 实现现已演进为 Rust 内核 + Python 绑定。）*
 - ⭐ [**jing2uo/tdx2db**](https://github.com/jing2uo/tdx2db) (486★ · Go) `A股专属` — Go 编写的高速通达信 A 股行情入库工具，30 秒搭建个人本地 DuckDB 日线行情数据库。 *（实测注：数据管道设计简洁高效，专注 .day/日线快速落库；使用历史早期数据时需留意成交量溢出边界版本。）*
 - ⭐ [**bensema/gotdx**](https://github.com/bensema/gotdx) (365★ · Go) `A股专属` — Go 语言完全独立逆向的通达信 7709 协议客户端，覆盖 50+ 命令（主行情、扩展市场、MAC、F10、财务、板块）并自带 Web Viewer。 *（实测注：TDX 协议命令覆盖最全的开源参考实现之一（50+ 命令），服务器列表与边界防护维护活跃。）*
 - [**mootdx/mootdx**](https://github.com/mootdx/mootdx) (2.5k★ · Python) `A股专属` — 基于 pytdx/tdxpy 封装的 Python 通达信高层接口库，集成在线行情、离线 .day 读取与财务数据包下载。 *（实测注：经典 Python TDX 封装，但已自 2024-07 起停更；新项目建议优先评估 eltdx 或 xmtdx。）*
@@ -75,8 +75,8 @@
 - [**zhangxiangliang/stock-api**](https://github.com/zhangxiangliang/stock-api) (2.1k★ · TypeScript) `多市场含A股` — TypeScript 跨市场行情查询工具，支持 A 股、美股、港股与场内基金，可通过 Node.js、浏览器、CLI 或 MCP 接入。
 - [**chengzuopeng/stock-sdk**](https://github.com/chengzuopeng/stock-sdk) (2.1k★ · TypeScript) `多市场含A股` — 面向前端与 Node.js 的零依赖 TypeScript 股票数据 SDK，无需 Python 或后端即可拉取 A 股等行情。
 - [**kingschan1204/istock**](https://github.com/kingschan1204/istock) (840★ · Java) `A股专属` — 基于 Spring Boot + Vue 的 Java A 股数据爬虫与历史行情入库管理系统。
-- [**tickflow-org/tickflow**](https://github.com/tickflow-org/tickflow) (656★ · Python) `多市场含A股` — 面向 A 股、美股与港股的专业金融数据 Python SDK，提供实时行情、K 线与 ETF 数据接口。
-- [**zzquant/zzshare**](https://github.com/zzquant/zzshare) (493★ · Python) `A股专属` — 自在量化开源的免费 A 股量化数据接口库，主打轻量与开箱即用。
+- [**tickflow-org/tickflow**](https://github.com/tickflow-org/tickflow) (658★ · Python) `多市场含A股` — 面向 A 股、美股与港股的专业金融数据 Python SDK，提供实时行情、K 线与 ETF 数据接口。
+- [**zzquant/zzshare**](https://github.com/zzquant/zzshare) (498★ · Python) `A股专属` — 自在量化开源的免费 A 股量化数据接口库，主打轻量与开箱即用。
 - [**felixglow/Stock**](https://github.com/felixglow/Stock) (328★ · Python) `A股专属` — 基于 Python 线程池在终端并发实时拉取与监控 A 股股价的轻量脚本工具。
 - [**mouday/stock-open-api**](https://github.com/mouday/stock-open-api) (188★ · Python) `A股专属` — 聚合互联网公开行情接口的轻量 Python 股票数据抓取封装库。
 - [**StellarDust-AI/miniqmt-tushare-xtquant-Ashare**](https://github.com/StellarDust-AI/miniqmt-tushare-xtquant-Ashare) (102★ · Python) `A股专属` — 整合 Ashare 免费双源行情、Tushare 结构化数据与 MiniQMT/xtquant 实盘接口的 A 股组合工具包。
@@ -87,22 +87,22 @@
 - ⭐ [**hello245m/free-stockdb**](https://github.com/hello245m/free-stockdb) (3.3k★ · HTML) `A股专属` — 面向 A 股日 K、分钟 K 与 ETF 分钟数据的本地量化数据库引擎，集成增量同步、复权、批量查询、指标与轻量回测。
 - ⭐ [**man-group/ArcticDB**](https://github.com/man-group/ArcticDB) (3.1k★ · C++) `通用底座` — 全球知名量化对冲基金 Man Group 开源的高性能无服务器 DataFrame 时序数据库，C++ 内核 + Python API。
 - ⭐ [**rootSunc/CNEquity**](https://github.com/rootSunc/CNEquity) (1.2k★ · Python) `A股专属` — 开源 A 股本地数据湖（DuckDB/Parquet），内置 86 个日更数据集、复权、历史成分、PIT 溯源与原生 MCP，免注册使用。 *（实测注：离线架构审计显示其数据契约、strict_adj 校验与 PIT 口径定义极为严谨；注意历史回填行属 reconstructed 级别而非实时观测 strict PIT。）*
-- ⭐ [**electkismet/AxData**](https://github.com/electkismet/AxData) (393★ · Python) `A股专属` — eltdx 同作者开源的 A 股多源量化数据库框架，统一聚合通达信、巨潮资讯、腾讯、新浪、东方财富、财联社等公开数据源。
+- ⭐ [**electkismet/AxData**](https://github.com/electkismet/AxData) (394★ · Python) `A股专属` — eltdx 同作者开源的 A 股多源量化数据库框架，统一聚合通达信、巨潮资讯、腾讯、新浪、东方财富、财联社等公开数据源。
 - ⭐ [**zer0quant/zer0share**](https://github.com/zer0quant/zer0share) (202★ · Python) `A股专属` — 面向 A 股、期货与期权的本地化现代数据管道：Tushare Pro 拉取 → Parquet 分区存储 → DuckDB 高速查询与增量定时调度。
-- ⭐ [**submato/ashare-l2**](https://github.com/submato/ashare-l2) (30★ · Python) `A股专属` — A 股 Level2 高频数据（十档盘口、逐笔委托、逐笔成交 CSV，2017 年至今）免费下载索引与 Python 读取样例。
+- ⭐ [**submato/ashare-l2**](https://github.com/submato/ashare-l2) (31★ · Python) `A股专属` — A 股 Level2 高频数据（十档盘口、逐笔委托、逐笔成交 CSV，2017 年至今）免费下载索引与 Python 读取样例。
 - [**asxinyu/Stock**](https://github.com/asxinyu/Stock) (437★ · C#) `A股专属` — 中国 A 股 2000–2018 年历史基础信息与日线交易数据归档仓库（C# 工具与静态数据集）。
 - [**YangSal/ashares_data_collect**](https://github.com/YangSal/ashares_data_collect) (45★ · Python) `A股专属` — 自动化 A 股金融数据采集平台，支持行情/财务/Tick 的 DAG 编排、定时调度与自动查漏补缺。
 
 ### 同花顺 / 雪球 / 全球行情源
 
-- ⭐ [**Hithink-Tech-Org/Financial-API**](https://github.com/Hithink-Tech-Org/Financial-API) (7.7k★ · HTML) `A股专属` — 同花顺官方推出的 A 股金融数据服务，提供实时/历史行情、财报、板块与涨停数据，原生支持 API、MCP、CLI 与 Python。
+- ⭐ [**Hithink-Tech-Org/Financial-API**](https://github.com/Hithink-Tech-Org/Financial-API) (8.0k★ · HTML) `A股专属` — 同花顺官方推出的 A 股金融数据服务，提供实时/历史行情、财报、板块与涨停数据，原生支持 API、MCP、CLI 与 Python。
 - [**JerBouma/FinanceDatabase**](https://github.com/JerBouma/FinanceDatabase) (9.8k★ · Python) `外盘参考` — 收录全球 30 万+ 证券标的（股票、ETF、基金、指数、外汇与加密资产）的分类元数据检索库。
 - [**decaywood/XueQiuSuperSpider**](https://github.com/decaywood/XueQiuSuperSpider) (2.5k★ · Java) `多市场含A股` — Java 实现的雪球网组合调仓、讨论与行情信息分布式爬虫。
 - [**simonlin1212/global-stock-data**](https://github.com/simonlin1212/global-stock-data) (2.1k★ · Python) `外盘参考` — 面向 AI 编程助手的美股与全球市场数据工具包，主打官方源优先、零鉴权与合规级别标注。
 - [**uname-yang/pysnowball**](https://github.com/uname-yang/pysnowball) (1.9k★ · Python) `多市场含A股` — 雪球股票数据 Python 接口封装，获取实时行情、资金流、公告、机构评级与财务指标。
 - [**zsrl/pywencai**](https://github.com/zsrl/pywencai) (906★ · JavaScript) `A股专属` — 通过 Python 获取同花顺问财自然语言选股与条件筛选结果的效率工具。 *（实测注：因问财上游风控策略调整，当前版本必须手动配置登录 Cookie 方可调用。）*
-- [**AllTick-Official/alltick-realtime-forex-crypto-stock-tick-finance-websocket-api**](https://github.com/AllTick-Official/alltick-realtime-forex-crypto-stock-tick-finance-websocket-api) (632★ · Java) `外盘参考` — AllTick 实时行情 REST/WebSocket 接口示例集，覆盖美港股、外汇、大宗商品与加密货币逐笔行情。
-- [**panghu11033/thsdk**](https://github.com/panghu11033/thsdk) (415★ · Python) `多市场含A股` — 同花顺协议 Python 同步证券数据 SDK，覆盖股/指/基/债/期权/板块与问财选股及自选管理。 *（实测注：2.0 版本已改为封装闭源 native 动态库（hq.so/dll）；1.x 纯协议参考对理解同花顺竞价异动类型表颇有价值。）*
+- [**AllTick-Official/alltick-realtime-forex-crypto-stock-tick-finance-websocket-api**](https://github.com/AllTick-Official/alltick-realtime-forex-crypto-stock-tick-finance-websocket-api) (633★ · Java) `外盘参考` — AllTick 实时行情 REST/WebSocket 接口示例集，覆盖美港股、外汇、大宗商品与加密货币逐笔行情。
+- [**panghu11033/thsdk**](https://github.com/panghu11033/thsdk) (416★ · Python) `多市场含A股` — 同花顺协议 Python 同步证券数据 SDK，覆盖股/指/基/债/期权/板块与问财选股及自选管理。 *（实测注：2.0 版本已改为封装闭源 native 动态库（hq.so/dll）；1.x 纯协议参考对理解同花顺竞价异动类型表颇有价值。）*
 - [**longbridge/developers**](https://github.com/longbridge/developers) (67★ · TypeScript) `外盘参考` — 长桥证券（Longbridge）OpenAPI 开发者文档与多语言行情/交易接口生态站点。
 
 ## 回测与实盘交易框架 (Backtest & Trading Engines)
@@ -125,7 +125,7 @@
 - [**QuantFans/quantdigger**](https://github.com/QuantFans/quantdigger) (1.8k★ · Python) `多市场含A股` — 早期国产 Python 开源量化回测框架，支持股票与期货事件驱动回测及图表展示。
 - [**FinHackCN/finhack**](https://github.com/FinHackCN/finhack) (1.3k★ · Python) `A股专属` — 易于扩展的国产全流程量化金融框架，贯通数据采集、因子计算/挖掘、机器学习、策略回测到实盘接入。
 - [**xxjwxc/shares**](https://github.com/xxjwxc/shares) (672★ · PLpgSQL) `A股专属` — Go + UniApp 构建的开源 A 股量化选股与交易辅助系统，包含数据库结构与移动端界面。
-- [**AlphaPilotHQ/apilot**](https://github.com/AlphaPilotHQ/apilot) (225★ · Python) `多市场含A股` — 自带免费数据源的开源量化交易引擎，覆盖 A 股、美股与加密资产，支持从因子研究到实盘执行。
+- [**AlphaPilotHQ/apilot**](https://github.com/AlphaPilotHQ/apilot) (275★ · Python) `多市场含A股` — 自带免费数据源的开源量化交易引擎，覆盖 A 股、美股与加密资产，支持从因子研究到实盘执行。
 - [**mvpbaggio/backtest-system**](https://github.com/mvpbaggio/backtest-system) (2★ · Python) `A股专属` — 专注严谨验证的 A 股轻量回测框架，集成 easy-tdx 数据、自研前复权、7 窗样本外 Walk-Forward 与真实交易成本。
 
 ### 券商实盘与柜台接口
@@ -135,7 +135,7 @@
 - ⭐ [**openctp/openctp**](https://github.com/openctp/openctp) (3.0k★ · C++) `A股专属` — 国内全柜台 CTPAPI 兼容中间层，让 CTP 程序无缝对接中泰 XTP、华鑫奇点 TORA、东方 OST、东财 EMT 等证券柜台。
 - ⭐ [**litaolemo/xtquant_big_convert**](https://github.com/litaolemo/xtquant_big_convert) (837★ · Python) `A股专属` — 将券商完整版 QMT（大 QMT）接口无缝转接兼容 MiniQMT（xtquant）调用协议的桥接工具，突破部分券商不开通 MiniQMT 的限制。
 - ⭐ [**quant-king299/EasyXT**](https://github.com/quant-king299/EasyXT) (764★ · Python) `A股专属` — 面向券商 MiniQMT（xtquant）的二次开发封装库，统一接口、智能参数校验与错误处理，大幅降低实盘接入门槛。
-- ⭐ [**liqimore/quant-qmt-proxy**](https://github.com/liqimore/quant-qmt-proxy) (224★ · Python) `A股专属` — 跨平台 QMT/xtquant 量化代理（gRPC / REST / WebSocket），同时兼容 MiniQMT 与完整版大 QMT，让 Linux/macOS 策略端远程查行情与报单。
+- ⭐ [**liqimore/quant-qmt-proxy**](https://github.com/liqimore/quant-qmt-proxy) (223★ · Python) `A股专属` — 跨平台 QMT/xtquant 量化代理（gRPC / REST / WebSocket），同时兼容 MiniQMT 与完整版大 QMT，让 Linux/macOS 策略端远程查行情与报单。
 - [**timercrack/trader**](https://github.com/timercrack/trader) (8.5k★ · C) `A股专属` — 基于原生 CTP 网关（C/C++）与 Django 管理后台构建的期货自动交易与监控系统。
 - [**shidenggui/easyquant**](https://github.com/shidenggui/easyquant) (3.7k★ · Python) `A股专属` — 与 easyquotation/easytrader 配套的事件驱动轻量 Python A 股量化行情与交易框架。
 - [**sinall/StrategyEase-Python-SDK**](https://github.com/sinall/StrategyEase-Python-SDK) (1.3k★ · Python) `A股专属` — 策略易（StrategyEase）Python SDK，提供 A 股自动化报单与账户监控 HTTP API 接入。
@@ -166,7 +166,7 @@
 - [**Superalgos/Superalgos**](https://github.com/Superalgos/Superalgos) (5.9k★ · JavaScript) `外盘参考` — 全开源可视化加密货币算法交易与数据挖掘平台，具备图形化策略编排与集群回测能力。
 - [**51bitquant/howtrader**](https://github.com/51bitquant/howtrader) (977★ · Python) `外盘参考` — 脱胎于 vn.py 架构的加密货币量化交易框架，支持策略研发、回测与主流交易所实盘部署。
 - [**squidKid-deluxe/QTradeX-Algo-Trading-SDK**](https://github.com/squidKid-deluxe/QTradeX-Algo-Trading-SDK) (92★ · Python) `外盘参考` — 集成多目标优化引擎与回测模块的 AI 量化交易 SDK，支持对接 100+ 加密与衍生品交易所。
-- [**AlephTX/aleph-tx**](https://github.com/AlephTX/aleph-tx) (79★ · Rust) `外盘参考` — Rust + Go 编写的永续合约交易基础设施，具备多交易所订单簿录制、按到达序精准回放与守护执行能力。
+- [**AlephTX/aleph-tx**](https://github.com/AlephTX/aleph-tx) (81★ · Rust) `外盘参考` — Rust + Go 编写的永续合约交易基础设施，具备多交易所订单簿录制、按到达序精准回放与守护执行能力。
 
 ## AI Agent 与智能投研 (AI Agents & Research)
 
@@ -174,11 +174,11 @@
 
 ### 多智能体投研辩论框架
 
-- ⭐ [**TauricResearch/TradingAgents**](https://github.com/TauricResearch/TradingAgents) (127.3k★ · TypeScript) `通用底座` — 现象级开源多智能体金融投研框架，模拟真实机构团队（基本面/技术面/新闻/情绪分析师 + 多空辩论 + 风控经理）协作决策。
+- ⭐ [**TauricResearch/TradingAgents**](https://github.com/TauricResearch/TradingAgents) (127.4k★ · TypeScript) `通用底座` — 现象级开源多智能体金融投研框架，模拟真实机构团队（基本面/技术面/新闻/情绪分析师 + 多空辩论 + 风控经理）协作决策。
 - ⭐ [**virattt/ai-hedge-fund**](https://github.com/virattt/ai-hedge-fund) (65.3k★ · Python) `外盘参考` — 极高人气的开源 AI 对冲基金模拟框架，内置巴菲特、芒格、估值、技术面与风控等多个投资大师 Agent 联合投票。
-- ⭐ [**HKUDS/Vibe-Trading**](https://github.com/HKUDS/Vibe-Trading) (43.5k★ · Python) `通用底座` — 港大数据科学实验室出品的个人多智能体交易助手，打通自然语言策略构想、自动回测与量化研究闭环。
+- ⭐ [**HKUDS/Vibe-Trading**](https://github.com/HKUDS/Vibe-Trading) (43.7k★ · Python) `通用底座` — 港大数据科学实验室出品的个人多智能体交易助手，打通自然语言策略构想、自动回测与量化研究闭环。
 - ⭐ [**hsliuping/TradingAgents-CN**](https://github.com/hsliuping/TradingAgents-CN) (33.4k★ · Python) `多市场含A股` — TradingAgents 中文增强版，深度适配国产大模型与 A/港/美股数据源，提供开箱即用的 Web 投研界面。
-- ⭐ [**HKUDS/AI-Trader**](https://github.com/HKUDS/AI-Trader) (23.7k★ · Python) `通用底座` — 港大开源的 100% 全自动 Agent 原生交易实验框架，评测与运行大模型在真实市场环境下的自主交易表现。
+- ⭐ [**HKUDS/AI-Trader**](https://github.com/HKUDS/AI-Trader) (23.8k★ · Python) `通用底座` — 港大开源的 100% 全自动 Agent 原生交易实验框架，评测与运行大模型在真实市场环境下的自主交易表现。
 - ⭐ [**AI4Finance-Foundation/FinGPT**](https://github.com/AI4Finance-Foundation/FinGPT) (21.9k★ · Jupyter Notebook) `通用底座` — 开源金融大语言模型全栈框架，涵盖金融语料管线、LoRA 轻量微调与多任务情绪/研报分析模型。
 - ⭐ [**AI4Finance-Foundation/FinRobot**](https://github.com/AI4Finance-Foundation/FinRobot) (8.6k★ · Python) `通用底座` — AI4Finance 开源的企业级金融 AI Agent 平台，内置市场预测、财报深度研报生成与多角色投研工作流。
 - ⭐ [**simonlin1212/TradingAgents-astock**](https://github.com/simonlin1212/TradingAgents-astock) (4.3k★ · Python) `A股专属` — 针对大 A 规则深度改造的多 Agent 投研框架，原生接入龙虎榜、游资、解禁等数据，由 7 位分析师按 A 股逻辑辩论决策。
@@ -186,7 +186,7 @@
 - [**ValueCell-ai/valuecell**](https://github.com/ValueCell-ai/valuecell) (11.1k★ · Python) `外盘参考` — 社区驱动的开源金融多智能体应用平台，支持模块化组合行情、研报与交易分析 Agent。
 - [**HuaYaoAI/FinGenius**](https://github.com/HuaYaoAI/FinGenius) (2.8k★ · Python) `A股专属` — 面向 A 股市场博弈逻辑设计的多智能体投研应用，通过多视角研判与对抗推理生成标的诊断。
 - [**oficcejo/aiagents-stock**](https://github.com/oficcejo/aiagents-stock) (2.2k★ · Python) `A股专属` — 复合多 AI 智能体 A 股盯盘与分析系统，集成游资龙虎榜跟踪、板块轮动预警、关键点位监测并预留 MiniQMT 接入。
-- [**KylinMountain/TradingAgents-AShare**](https://github.com/KylinMountain/TradingAgents-AShare) (925★ · Python) `A股专属` — 基于 TradingAgents 架构扩展的 15 角色 A 股多智能体投研系统，支持全流程可视化、Claude Code 集成与 Docker 一键部署。
+- [**KylinMountain/TradingAgents-AShare**](https://github.com/KylinMountain/TradingAgents-AShare) (926★ · Python) `A股专属` — 基于 TradingAgents 架构扩展的 15 角色 A 股多智能体投研系统，支持全流程可视化、Claude Code 集成与 Docker 一键部署。
 - [**liangdabiao/easy_investment_Agent_crewai**](https://github.com/liangdabiao/easy_investment_Agent_crewai) (680★ · Python) `A股专属` — 基于 AKShare 与 CrewAI 的 A 股 4 角色协同投研平台，自动整合行情、财务、资金流向与市场情绪输出报告。
 - [**51bodila/Gemini-TradingAgents**](https://github.com/51bodila/Gemini-TradingAgents) (454★ · Python) `通用底座` — 结合 TradingAgents、Vibe-Trading 与 Google ADK 构建的多 Gemini 模型协同对冲基金投研工作台。
 - [**oficcejo/tradingagents-cn-plus**](https://github.com/oficcejo/tradingagents-cn-plus) (193★ · Python) `多市场含A股` — TradingAgents-CN 运营增强版，扩展批量股票并行分析、会员点数计费与多用户部署能力。
@@ -198,8 +198,8 @@
 
 ### A 股 AI 盯盘与自动化分析
 
-- ⭐ [**ZhuLinsen/daily_stock_analysis**](https://github.com/ZhuLinsen/daily_stock_analysis) (78.7k★ · Python) `多市场含A股` — 超高人气 LLM 多市场股票每日智能分析系统，聚合多源行情、实时新闻与决策看板，支持 GitHub Actions 零成本定时推送。
-- ⭐ [**shy3130/tick-stock-panel**](https://github.com/shy3130/tick-stock-panel) (9.3k★ · Python) `A股专属` — 零运维自托管 A 股插件化量化工作台（DuckDB 底座），融合 LLM 辅助策略定制、个股分析、盘中监控与回测复盘。
+- ⭐ [**ZhuLinsen/daily_stock_analysis**](https://github.com/ZhuLinsen/daily_stock_analysis) (78.8k★ · Python) `多市场含A股` — 超高人气 LLM 多市场股票每日智能分析系统，聚合多源行情、实时新闻与决策看板，支持 GitHub Actions 零成本定时推送。
+- ⭐ [**shy3130/tick-stock-panel**](https://github.com/shy3130/tick-stock-panel) (9.4k★ · Python) `A股专属` — 零运维自托管 A 股插件化量化工作台（DuckDB 底座），融合 LLM 辅助策略定制、个股分析、盘中监控与回测复盘。
 - ⭐ [**ArvinLovegood/go-stock**](https://github.com/ArvinLovegood/go-stock) (8.5k★ · Go) `多市场含A股` — Go + Wails 打造的本地桌面 AI 股票分析工作台，支持 A/港/美/ETF K 线、15 路买卖点预警、提示词回测与本地 MCP。
 - ⭐ [**simonlin1212/Vibe-Research**](https://github.com/simonlin1212/Vibe-Research) (4.4k★ · TypeScript) `多市场含A股` — 面向 A/港/美股的全功能 AI 投研工作台，整合自选持仓、每日复盘、产业研究、个股深挖、回测与 216 个数据端点，支持 Claude Code/Codex。
 - ⭐ [**TNT-Likely/PanWatch**](https://github.com/TNT-Likely/PanWatch) (2.7k★ · Python) `多市场含A股` — 支持自托管与 PWA 的 AI 盯盘监控台，结合 TradingAgents 提供 A/港/美股持仓洞察与盘中异动推送。
@@ -207,7 +207,7 @@
 - [**24mlight/A_Share_investment_Agent**](https://github.com/24mlight/A_Share_investment_Agent) (2.5k★ · Python) `A股专属` — 面向 A 股投资决策辅助的开源 Python AI Agent 系统，提供多维度股票分析与策略研判工作流。
 - [**jundizhou/easy-stock**](https://github.com/jundizhou/easy-stock) (2.2k★ · Go) `A股专属` — Go 构建的轻量级 A 股 AI 智能投研桌面工作台，主打本地运行与流畅行情交互。
 - [**run-bigpig/jcp**](https://github.com/run-bigpig/jcp) (1.3k★ · Go) `A股专属` `[Archived]` — 韭菜盘（JCP AI），基于 Wails + Go + React 的桌面多 Agent 协作 A 股分析工具。 *（实测注：仓库已于 2026 年归档（Archived），可参考其 Wails + React 桌面端交互架构，不建议新部署依赖。）*
-- [**YoungCan-Wang/WyckoffTradingAgent**](https://github.com/YoungCan-Wang/WyckoffTradingAgent) (803★ · Python) `A股专属` — 融合威科夫（Wyckoff）量价分析方法论的开源 AI 选股与交易智能体，提供 A 股扫描与 CLI 工作流。
+- [**YoungCan-Wang/WyckoffTradingAgent**](https://github.com/YoungCan-Wang/WyckoffTradingAgent) (804★ · Python) `A股专属` — 融合威科夫（Wyckoff）量价分析方法论的开源 AI 选股与交易智能体，提供 A 股扫描与 CLI 工作流。
 - [**agentpit-io/hunter-community**](https://github.com/agentpit-io/hunter-community) (606★ · Python) `多市场含A股` — 开源本地化金融 AI Agent 工作台（社区版），支持 Docker Compose 部署与 MCP 工具扩展。
 - [**x-pai/AlphaBot**](https://github.com/x-pai/AlphaBot) (412★ · Python) `多市场含A股` — 对话式 AI 智能股票分析助手，支持行情查询、指标解读与趋势辅助研判。
 - [**hengruiyun/AI-Stock-Master**](https://github.com/hengruiyun/AI-Stock-Master) (399★ · Python) `多市场含A股` — 覆盖中/港/美三地的 AI 股票趋势分析平台，结合多维数据预分析与大模型解读。
@@ -225,7 +225,7 @@
 
 - ⭐ [**virattt/dexter**](https://github.com/virattt/dexter) (28.1k★ · TypeScript) `外盘参考` — TypeScript 构建的自主深度金融研究 Agent，能够自动拆解财报问题、多步拉取数据并交叉核验得出结论。
 - ⭐ [**OpenByteInc/QuantDinger**](https://github.com/OpenByteInc/QuantDinger) (14.7k★ · Python) `通用底座` — 全栈自托管开源 Agentic 量化操作系统，集成 AI 投研、Python 策略编写、因子发现与回测执行。
-- ⭐ [**BruceLanLan/augur**](https://github.com/BruceLanLan/augur) (727★ · Python) `多市场含A股` — 本地优先的投资研究记忆系统，内置 18 位投资大师独立分析与加权共识，带时间语义证据溯源与 MCP 接口。
+- ⭐ [**BruceLanLan/augur**](https://github.com/BruceLanLan/augur) (728★ · Python) `多市场含A股` — 本地优先的投资研究记忆系统，内置 18 位投资大师独立分析与加权共识，带时间语义证据溯源与 MCP 接口。
 - ⭐ [**TraderAlice/Auto-Quant**](https://github.com/TraderAlice/Auto-Quant) (405★ · Jupyter Notebook) `外盘参考` — Karpathy autoresearch 范式的代表性量化移植项目，将 LLM 自主修改-回测-棘轮保留闭环接入 FreqTrade 加密多币种策略研究。 *（实测注：明确记录了无约束 Agent 在固定历史回测上剪裁参数的 Oracle-Gaming 过拟合教训，具重要工程警示意义。）*
 - [**NoFxAiOS/nofx**](https://github.com/NoFxAiOS/nofx) (13.5k★ · Go) `外盘参考` — Go 编写的跨市场 AI 交易终端助手，支持美股、大宗商品、外汇与加密货币分析与套利辅助。
 - [**TraderAlice/OpenAlice**](https://github.com/TraderAlice/OpenAlice) (7.6k★ · TypeScript) `外盘参考` — 定位“一人华尔街”的 TypeScript AI 交易智能体，覆盖股票、加密、商品、外汇与宏观全链条投研。
@@ -255,7 +255,7 @@
 - [**6551Team/opennews-mcp**](https://github.com/6551Team/opennews-mcp) (2.5k★ · Python) `外盘参考` — 集实时财经新闻聚合、AI 情绪评级与交易信号推送于一体的 MCP Server。
 - [**komako-workshop/digital-oracle**](https://github.com/komako-workshop/digital-oracle) (1.1k★ · Python) `通用底座` — “少看新闻，直读价格”——零依赖开源宏观与全球市场真实价格图谱 MCP Server，专为 AI 投研 Agent 设计。
 - [**okx/agent-trade-kit**](https://github.com/okx/agent-trade-kit) (546★ · TypeScript) `外盘参考` — OKX 官方交易 MCP Server，支持 AI Agent 通过标准协议连接现货、合约、期权与网格机器人。
-- [**FtShare-Lab/FtShare-MCP**](https://github.com/FtShare-Lab/FtShare-MCP) (269★ · Other) `A股专属` — 面向 AI Agent 的标准金融数据 MCP Server，接入基础行情与 FtShare 特色因子，返回结构化可核对结果。
+- [**FtShare-Lab/FtShare-MCP**](https://github.com/FtShare-Lab/FtShare-MCP) (270★ · Other) `A股专属` — 面向 AI Agent 的标准金融数据 MCP Server，接入基础行情与 FtShare 特色因子，返回结构化可核对结果。
 - [**zwldarren/akshare-one-mcp**](https://github.com/zwldarren/akshare-one-mcp) (249★ · Python) `A股专属` — 基于 akshare-one 封装的轻量级中国股市数据 MCP Server，专注为 AI 助手提供规整的 A 股查询工具。
 - [**adambbhe/TDX-finance-mcp-plugin-v3**](https://github.com/adambbhe/TDX-finance-mcp-plugin-v3) (54★ · JavaScript) `A股专属` — 基于通达信（TDX）接口实测的 A 股金融数据 MCP 插件，内置 6 大核心行情/F10/选股工具与 45 项投资分析技能。
 
@@ -263,21 +263,21 @@
 
 - ⭐ [**wbh604/UZI-Skill**](https://github.com/wbh604/UZI-Skill) (7.9k★ · Python) `多市场含A股` — 游资（UZI）投研 Skills 集合，整合 66 位投资名家视角、22 维数据与 180 条量化规则，覆盖 A/港/美股。
 - ⭐ [**quantskills/quantskills**](https://github.com/quantskills/quantskills) (3.0k★ · JavaScript) `A股专属` — QuantSkills（PandaAI）开源量化 Agent Skill 全景导航，覆盖从数据、因子研究、回测验证到风险监控的契约化技能目录。 *（实测注：200+ 契约化量化技能目录，适合作为 AI Agent 工作流设计参考；具体策略与回测仍需搭配专业数据/引擎落地。）*
-- ⭐ [**jwangkun/claude-for-financial-services-cn**](https://github.com/jwangkun/claude-for-financial-services-cn) (952★ · Python) `A股专属` — 基于 Anthropic 官方金融技能库深度本土化的 63 个 Claude Skills，全面适配中国 A 股财报准则与国内投研流程。
+- ⭐ [**jwangkun/claude-for-financial-services-cn**](https://github.com/jwangkun/claude-for-financial-services-cn) (953★ · Python) `A股专属` — 基于 Anthropic 官方金融技能库深度本土化的 63 个 Claude Skills，全面适配中国 A 股财报准则与国内投研流程。
 - ⭐ [**terancejiang/financial-report-minesweeper**](https://github.com/terancejiang/financial-report-minesweeper) (460★ · Python) `A股专属` — 基于唐朝《手把手教你读财报》方法论打造的 A 股财报排雷 Claude Code Skill，内置 28 条财务造假与风险检测规则。
 - ⭐ [**quantskills/skill-b7-lhb-monitor**](https://github.com/quantskills/skill-b7-lhb-monitor) (13★ · HTML) `A股专属` — A 股龙虎榜监控与营业部席位标签匹配（北向/机构/游资/量化）Skill，自动生成次日关注清单与交互式 HTML 看板。
 - ⭐ [**zhangpelf/ashare-factor-agent-workflow**](https://github.com/zhangpelf/ashare-factor-agent-workflow) (5★ · Python) `A股专属` — A 股因子挖掘与 Agent 工作流引擎，支持 IC/IR、分组回测、Fama-MacBeth 回归、24 张出版级图表与对抗式评审。
 - [**lzwme/finance-quant-skills**](https://github.com/lzwme/finance-quant-skills) (545★ · Python) `A股专属` — 持续维护的金融量化交易 Agent Skills 技能仓，重点聚焦 A 股行情分析与策略辅助。
-- [**fqgate/FQGate-agent**](https://github.com/fqgate/FQGate-agent) (293★ · TypeScript) `A股专属` — 面向 Claude Code、Codex 与 DeepSeek 等 AI 工具的免费开源本机 A 股插件（原 tonghuasun-agent），直供实时行情与 K 线数据。
+- [**fqgate/FQGate-agent**](https://github.com/fqgate/FQGate-agent) (296★ · TypeScript) `A股专属` — 面向 Claude Code、Codex 与 DeepSeek 等 AI 工具的免费开源本机 A 股插件（原 tonghuasun-agent），直供实时行情与 K 线数据。
 - [**shouldnotappearcalm/a-share-skill**](https://github.com/shouldnotappearcalm/a-share-skill) (268★ · Python) `A股专属` — 基于 AKShare 的 A 股数据分析、量化选股与本地模拟买卖账户 Claude Code Skill 集合。
 - [**pseudo-longinus/quant-buddy-skills**](https://github.com/pseudo-longinus/quant-buddy-skills) (211★ · Python) `多市场含A股` — 宽宝 QuantBuddy 投资研究 Agent Skills 基础设施，覆盖 A/港/美股、期货、宏观与 ETF 的行情、估值与财务量化计算。
 - [**clawyi-com/china-market-data**](https://github.com/clawyi-com/china-market-data) (178★ · Python) `A股专属` — 面向 Claude Code 与 AI Agent 的中国股票市场数据 Python CLI & Skill，覆盖 A 股行情、逐笔、研报、资金流、公告、ETF 与宏观。
 - [**dfkai/xtquantai**](https://github.com/dfkai/xtquantai) (176★ · Python) `A股专属` — 专为迅投 QMT/xtquant 打造的量化 AI Agent Skills 集合，辅助将研报逻辑转为可执行因子回测与 QMT 实盘脚本。
-- [**quantskills/QuantStudio**](https://github.com/quantskills/QuantStudio) (146★ · JavaScript) `A股专属` — QuantSkills 配套的本地 AI 研究与办公工作台，用于编排量化技能、专家角色、本地数据与报告产出。
+- [**quantskills/QuantStudio**](https://github.com/quantskills/QuantStudio) (147★ · JavaScript) `A股专属` — QuantSkills 配套的本地 AI 研究与办公工作台，用于编排量化技能、专家角色、本地数据与报告产出。
 - [**VernonOY/alpha-skills**](https://github.com/VernonOY/alpha-skills) (135★ · Other) `A股专属` — 面向 AI 编程助手的中国 A 股量化因子挖掘与回测验证专用 Skills 集合。
 - [**Xiaoyuan-Liu/national-team-position**](https://github.com/Xiaoyuan-Liu/national-team-position) (82★ · Python) `A股专属` — 独具 A 股特色的 Claude Code Skill，基于公开成交与份额数据定量估算「国家队」（中央汇金）宽基 ETF 持仓变动趋势。
 - [**quantskills/skill-quant-factor-skill-factory**](https://github.com/quantskills/skill-quant-factor-skill-factory) (72★ · Python) `A股专属` — QuantSkills 因子研究专用 Skill 工厂仓库，封装标准化因子构建与检验工作流。
-- [**simonlin1212/Vibe-Quant**](https://github.com/simonlin1212/Vibe-Quant) (70★ · Python) `A股专属` — 面向 AI Agent 本机执行的 A 股与 ETF 回测技能仓库，内置 42 条公开策略与 66 个因子，涵盖数据清洗、多因子选股与交易复盘。
+- [**simonlin1212/Vibe-Quant**](https://github.com/simonlin1212/Vibe-Quant) (71★ · Python) `A股专属` — 面向 AI Agent 本机执行的 A 股与 ETF 回测技能仓库，内置 42 条公开策略与 66 个因子，涵盖数据清洗、多因子选股与交易复盘。
 - [**quantskills/skill-market-daily-review**](https://github.com/quantskills/skill-market-daily-review) (53★ · Python) `A股专属` — 面向 Claude/Codex/Cursor 的 A 股盘后每日市场复盘报告生成 Agent Skill。
 
 ### 机构方法论与产业链投研 Skills
@@ -288,17 +288,17 @@
 - [**lyra81604/zhengxi-views**](https://github.com/lyra81604/zhengxi-views) (1.8k★ · Python) `A股专属` — 可溯源原文的易方达郑希投研方法论 Agent Skill，结合全市场公募基金真实数据实现零杜撰问答与基金打分。
 - [**agi-now/buffett-skills**](https://github.com/agi-now/buffett-skills) (925★ · Other) `通用底座` — 基于巴菲特护城河与长期复利投资哲学构建的 AI 分析 Skills 集合。
 - [**haskaomni/serenity-skill**](https://github.com/haskaomni/serenity-skill) (632★ · Other) `通用底座` — 面向 Codex 的 Serenity 投研技能包，将市场动态转化为可验证的产业链投资假设框架。
-- [**fadewalk/serenity-stock-choke**](https://github.com/fadewalk/serenity-stock-choke) (541★ · Python) `多市场含A股` — 零依赖 A/港/美股“卡脖子”产业链瓶颈选股 Skill，适用于 Claude Code 与 Codex。
-- [**rollingSirius/equity-research-skill**](https://github.com/rollingSirius/equity-research-skill) (504★ · Python) `通用底座` — 深度个股与财报研究 AI Skill，按九章节机构研报范式输出单股深度剖析与 DCF 估值。
+- [**fadewalk/serenity-stock-choke**](https://github.com/fadewalk/serenity-stock-choke) (542★ · Python) `多市场含A股` — 零依赖 A/港/美股“卡脖子”产业链瓶颈选股 Skill，适用于 Claude Code 与 Codex。
+- [**rollingSirius/equity-research-skill**](https://github.com/rollingSirius/equity-research-skill) (505★ · Python) `通用底座` — 深度个股与财报研究 AI Skill，按九章节机构研报范式输出单股深度剖析与 DCF 估值。
 - [**yijiashu/serenity-skill**](https://github.com/yijiashu/serenity-skill) (195★ · Python) `多市场含A股` — 蒸馏 5000+ 条 Serenity 公开推文逻辑沉淀而成的产业链研究 Agent Skill。
 - [**leslieyeo/serenity-reply**](https://github.com/leslieyeo/serenity-reply) (132★ · Other) `通用底座` — 聚焦 AI 与半导体供应链分析的 Serenity 思维框架蒸馏提示词与技能库。
 - [**CheshireMew/Price-action-analysis**](https://github.com/CheshireMew/Price-action-analysis) (96★ · Python) `通用底座` — 面向 Codex 的价格行为学（Price Action）图表自动标注与结构分析 Skill。
 
 ### 通用金融 Agent Skills 生态
 
-- ⭐ [**anthropics/financial-services**](https://github.com/anthropics/financial-services) (42.2k★ · Python) `通用底座` — Anthropic 官方开源的金融服务领域参考 Agents、Skills 与数据连接器，覆盖投行、权益研究与私募工作流。
+- ⭐ [**anthropics/financial-services**](https://github.com/anthropics/financial-services) (42.3k★ · Python) `通用底座` — Anthropic 官方开源的金融服务领域参考 Agents、Skills 与数据连接器，覆盖投行、权益研究与私募工作流。
 - ⭐ [**tradermonty/claude-trading-skills**](https://github.com/tradermonty/claude-trading-skills) (11.3k★ · Python) `外盘参考` — 面向股票投资者与交易员的 Claude Code 技能库，覆盖大盘诊断、技术绘图、经济日历与条件选股。
-- ⭐ [**ml4t/skills**](https://github.com/ml4t/skills) (76★ · Python) `通用底座` — 《机器学习与算法交易（ML4T）》配套 Agent Skills，专注防数据泄露的量化 ML、严谨回测与样本外验证。
+- ⭐ [**ml4t/skills**](https://github.com/ml4t/skills) (77★ · Python) `通用底座` — 《机器学习与算法交易（ML4T）》配套 Agent Skills，专注防数据泄露的量化 ML、严谨回测与样本外验证。
 - [**himself65/finance-skills**](https://github.com/himself65/finance-skills) (3.7k★ · JavaScript) `通用底座` — 高关注度 AI 金融分析 Agent Skills 合集，开箱即用于 Claude Code 等主流 Agent 运行时。
 - [**RKiding/Awesome-finance-skills**](https://github.com/RKiding/Awesome-finance-skills) (3.2k★ · Python) `通用底座` — 免费开源的金融分析 Agent Skills 精选合集与快速入门指南。
 - [**HimanshuJ16/Algo-Trading-Skills**](https://github.com/HimanshuJ16/Algo-Trading-Skills) (63★ · Python) `通用底座` — 遵循 agentskills.io 标准的 500+ 算法交易技能库，每项技能均附带可执行 Python 量化代码。
@@ -310,11 +310,11 @@
 
 ### 金融时序与 K 线基础模型
 
-- ⭐ [**shiyu-coder/Kronos**](https://github.com/shiyu-coder/Kronos) (50.6k★ · Python) `多市场含A股` — 清华大学开源的金融市场 K 线语言基础模型（AAAI 2026），通过 BSQ 分层量化编码 OHLCV 实现零样本走势预测。 *（实测注：纯 OHLCV 形态预测基座模型（不含回测引擎）；在 A 股多头选股中直接当打分信号易受噪声影响，提取预测波动路径特征更有参考价值。）*
-- ⭐ [**google-research/timesfm**](https://github.com/google-research/timesfm) (36.6k★ · Python) `通用底座` — Google Research 开源的预训练时序基础模型（Time Series Foundation Model），支持零样本多步金融与宏观序列预测。
+- ⭐ [**shiyu-coder/Kronos**](https://github.com/shiyu-coder/Kronos) (50.7k★ · Python) `多市场含A股` — 清华大学开源的金融市场 K 线语言基础模型（AAAI 2026），通过 BSQ 分层量化编码 OHLCV 实现零样本走势预测。 *（实测注：纯 OHLCV 形态预测基座模型（不含回测引擎）；在 A 股多头选股中直接当打分信号易受噪声影响，提取预测波动路径特征更有参考价值。）*
+- ⭐ [**google-research/timesfm**](https://github.com/google-research/timesfm) (36.7k★ · Python) `通用底座` — Google Research 开源的预训练时序基础模型（Time Series Foundation Model），支持零样本多步金融与宏观序列预测。
 - [**awslabs/gluonts**](https://github.com/awslabs/gluonts) (5.3k★ · Python) `通用底座` — AWS 开源的概率时序深度学习建模工具包，支持输出分位数与预测区间（适合波动率与风险建模）。
 - [**Nixtla/mlforecast**](https://github.com/Nixtla/mlforecast) (1.3k★ · Python) `通用底座` — Nixtla 出品的高扩展机器学习时序预测框架，与 LightGBM/XGBoost 深度配合处理大规模多标的面板序列。
-- [**Fidingks/facecat-kronos**](https://github.com/Fidingks/facecat-kronos) (443★ · Python) `A股专属` — 花卷猫量化团队基于清华 Kronos 模型打造的 A 股历史走势分析与 K 线预测桌面/交互工具。
+- [**Fidingks/facecat-kronos**](https://github.com/Fidingks/facecat-kronos) (444★ · Python) `A股专属` — 花卷猫量化团队基于清华 Kronos 模型打造的 A 股历史走势分析与 K 线预测桌面/交互工具。
 - [**raydez/kronos-ai**](https://github.com/raydez/kronos-ai) (94★ · Python) `A股专属` — 基于 Kronos 金融大模型的前后端分离 A 股走势预测分析系统（FastAPI 后端 + 现代 Web 界面）。
 - [**poetony/Kronos-stock-prediction**](https://github.com/poetony/Kronos-stock-prediction) (88★ · Python) `A股专属` — 基于 Kronos 深度学习模型的交互式 A 股实时数据拉取与未来 K 线走势预测应用。
 - [**Vincentwei1021/kronos-guide-cn**](https://github.com/Vincentwei1021/kronos-guide-cn) (79★ · Other) `A股专属` — Kronos 金融 K 线基础模型中文实战指南，系统讲解 A 股数据准备、预测推理、模型微调与回测集成。
@@ -325,8 +325,8 @@
 - ⭐ [**microsoft/RD-Agent**](https://github.com/microsoft/RD-Agent) (15.9k★ · Python) `通用底座` — 微软亚洲研究院开源的自动化研发 Agent 框架，支持自动提出金融因子假设、生成代码并联动 Qlib 迭代演化。 *（实测注：NeurIPS 2025 RD-Agent(Q) 范式：R（研究假设）↔ D（Co-STEER 编码调试）+ MAB 调度，在 Qlib 上实现因子与下游预测模型协同进化。）*
 - ⭐ [**qusong0627/QuantMind**](https://github.com/qusong0627/QuantMind) (2.1k★ · Python) `多市场含A股` — 深度集成微软 Qlib、RD-Agent 因子演化与 13 种 ML/DL 模型的开源 AI 原生多市场量化平台（300+ 维因子挖掘）。
 - ⭐ [**QuantaAlpha/QuantaAlpha**](https://github.com/QuantaAlpha/QuantaAlpha) (1.7k★ · Python) `多市场含A股` — 上财/北大/中大/斯坦福开源的轨迹级自进化量化因子挖掘框架，支持整轮挖掘轨迹的定向变异、交叉重组与假设-公式-代码一致性约束。 *（实测注：arXiv:2602.07085；在沪深 300 挖掘因子并零样本迁移至中证 500 与标普 500，采用多样性规划与复杂度/冗余度正则防过拟合。）*
-- ⭐ [**stefan-jansen/alphalens-reloaded**](https://github.com/stefan-jansen/alphalens-reloaded) (720★ · Python) `通用底座` — 由 ML4T 作者维护的 Quantopian Alphalens 现代兼容版，标准化的因子 IC/IR、分组收益与换手率检验工具。
-- ⭐ [**eliasswu/AlphaPurify**](https://github.com/eliasswu/AlphaPurify) (656★ · Python) `通用底座` — 基于 Polars 构建的极速量化因子去极值、中性化清洗与分层回测评估库。
+- ⭐ [**stefan-jansen/alphalens-reloaded**](https://github.com/stefan-jansen/alphalens-reloaded) (721★ · Python) `通用底座` — 由 ML4T 作者维护的 Quantopian Alphalens 现代兼容版，标准化的因子 IC/IR、分组收益与换手率检验工具。
+- ⭐ [**eliasswu/AlphaPurify**](https://github.com/eliasswu/AlphaPurify) (657★ · Python) `通用底座` — 基于 Polars 构建的极速量化因子去极值、中性化清洗与分层回测评估库。
 - ⭐ [**RndmVariableQ/AlphaAgent**](https://github.com/RndmVariableQ/AlphaAgent) (453★ · Python) `A股专属` — KDD 2025 AlphaAgent 官方开源仓，已演进为面向 A 股中证 1000 的 Tushare + DSL + FactorZoo 多因子研究与 LLM 抗衰减挖掘框架。 *（实测注：arXiv:2502.16789；引入 AST 结构原创性惩罚、假设-公式语义一致性校验与复杂度上限三大抗 Alpha 衰减正则器，支持 AgentScope 挖掘。）*
 - ⭐ [**minihellboy/factorminer**](https://github.com/minihellboy/factorminer) (138★ · Python) `通用底座` — FactorMiner 开源符号因子自进化挖掘引擎，内置 Typed DSL、Ralph/Helix 经验记忆闭环、试验台账（Trial Ledger）与 MCP Server。 *（实测注：对应 arXiv:2602.14670 架构思路，针对因子相关性红海引入成功/失败结构化经验记忆、血缘追踪与可复现证据包。）*
 - ⭐ [**JustinF8/qlib-factor-zoo**](https://github.com/JustinF8/qlib-factor-zoo) (23★ · Python) `A股专属` — 基于 Qlib 针对中国 A 股优化的六大因子动物园，涵盖 Alpha360/158/101、GTJA191、TDXGS 与 JQ110 共 1000+ 因子。
@@ -343,7 +343,7 @@
 ### 强化学习与传统 ML 建模
 
 - ⭐ [**karpathy/autoresearch**](https://github.com/karpathy/autoresearch) (102.9k★ · Python) `通用底座` — Andrej Karpathy 开源的极简 3 文件自主科研闭环（不可变评测 + 单文件变异 + program.md 指导 + git 棘轮），2026 量化自主进化移植潮的直接源头。 *（实测注：原用于单卡自主训练调优，因结构极简且天然契合“不可变裁判 + 策略代码变异”模式，成为 2026 量化自主进化核心范式参考。）*
-- ⭐ [**mlflow/mlflow**](https://github.com/mlflow/mlflow) (30.1k★ · Python) `通用底座` — 开源机器学习与 AI 实验追踪、模型版本注册与评估管理平台，适合沉淀量化试验账本与回测对比。
+- ⭐ [**mlflow/mlflow**](https://github.com/mlflow/mlflow) (30.3k★ · Python) `通用底座` — 开源机器学习与 AI 实验追踪、模型版本注册与评估管理平台，适合沉淀量化试验账本与回测对比。
 - ⭐ [**dmlc/xgboost**](https://github.com/dmlc/xgboost) (29.2k★ · C++) `通用底座` — 分布式梯度提升树（GBDT）工业标杆库，A 股截面多因子非线性合成最常用的主力学习器之一。
 - ⭐ [**lightgbm-org/LightGBM**](https://github.com/lightgbm-org/LightGBM) (19.1k★ · C++) `通用底座` — 微软开源的高效分布式梯度提升树（GBDT）框架，训练速度快、内存占用低，是 A 股截面多因子非线性合成最核心的主力学习器。
 - ⭐ [**AI4Finance-Foundation/FinRL**](https://github.com/AI4Finance-Foundation/FinRL) (17.4k★ · Jupyter Notebook) `通用底座` — 最知名的金融深度强化学习（DRL）开源框架，内置 PPO/A2C/DDPG/SAC 等算法与多市场交易环境。
@@ -364,7 +364,7 @@
 - [**LightingFx/hs300_stock_predict**](https://github.com/LightingFx/hs300_stock_predict) (453★ · Python) `A股专属` — 沪深 300 成分股数据采集、清洗与 LSTM 深度学习走势预测全流程教学代码。
 - [**TorchTrade/torchtrade**](https://github.com/TorchTrade/torchtrade) (431★ · Python) `外盘参考` — 基于 PyTorch/TorchRL 的现代模块化算法交易强化学习框架，兼顾 LLM 特征融合。
 - [**sunnyswag/StockRL**](https://github.com/sunnyswag/StockRL) (365★ · Jupyter Notebook) `A股专属` — 基于 FinRL 在中国 A 股市场定制奖励函数并训练强化学习交易智能体的开源实验。
-- [**morganstanley/MSML**](https://github.com/morganstanley/MSML) (352★ · Jupyter Notebook) `通用底座` — 摩根士丹利机器学习研究团队（MSML）公开发表的金融 AI 与量化研究论文配套代码仓。
+- [**morganstanley/MSML**](https://github.com/morganstanley/MSML) (353★ · Jupyter Notebook) `通用底座` — 摩根士丹利机器学习研究团队（MSML）公开发表的金融 AI 与量化研究论文配套代码仓。
 - [**yupoet/aurumq-rl**](https://github.com/yupoet/aurumq-rl) (58★ · Python) `A股专属` — 基于 Polars 原生因子库（Alpha101 + GTJA191 共 296 因子）的中国 A 股强化学习选股框架。
 
 ## A 股选股、复盘与特色生态 (A-Share Workflows & Alpha)
@@ -374,31 +374,31 @@
 ### 短线情绪、复盘与龙虎榜
 
 - ⭐ [**simonlin1212/vibe-astock**](https://github.com/simonlin1212/vibe-astock) (1.3k★ · TypeScript) `A股专属` — A 股短线复盘与跟踪工作台，集成盘中异动、连板天梯、题材轮动、明日验证、交易日志与 230 个数据端点。
-- ⭐ [**LuQTest/Big-A-chovy**](https://github.com/LuQTest/Big-A-chovy) (430★ · Python) `A股专属` — 纯本地开源 A 股盘中资金异动雷达与看盘工作台，约 15 秒完成全市场成交额扫描并用主力/超大单净额二次核验。
+- ⭐ [**LuQTest/Big-A-chovy**](https://github.com/LuQTest/Big-A-chovy) (432★ · Python) `A股专属` — 纯本地开源 A 股盘中资金异动雷达与看盘工作台，约 15 秒完成全市场成交额扫描并用主力/超大单净额二次核验。
 - ⭐ [**wenyuanw/a-share-heatmap**](https://github.com/wenyuanw/a-share-heatmap) (378★ · TypeScript) `A股专属` — 免费开源的 A 股实时大盘云图与板块涨跌热力图 Web 应用，直观呈现全市场市值与资金强弱分布。
-- ⭐ [**tongxuanrui/ashare-trading-assistant**](https://github.com/tongxuanrui/ashare-trading-assistant) (31★ · Python) `A股专属` — 面向 A 股投研与交易复盘的本地工具，支持导入券商成交回执、核对真实盈亏、历史信号回看与飞书推送。
+- ⭐ [**tongxuanrui/ashare-trading-assistant**](https://github.com/tongxuanrui/ashare-trading-assistant) (32★ · Python) `A股专属` — 面向 A 股投研与交易复盘的本地工具，支持导入券商成交回执、核对真实盈亏、历史信号回看与飞书推送。
 - ⭐ [**314405571-star/a-share-sentiment-cycle**](https://github.com/314405571-star/a-share-sentiment-cycle) (20★ · Python) `A股专属` — 规则化的 A 股游资短线情绪周期量化引擎，从涨停宽度、板块领涨结构推导 L1/L2/L3 情绪分与仓位档位。
 - [**bankrollhunter/market-breadth**](https://github.com/bankrollhunter/market-breadth) (235★ · Python) `多市场含A股` — 计算 A 股与美股各行业市场宽度（高于均线个股占比）的经典情绪择时统计工具。
-- [**LostMoonkin/ashare-volpulse**](https://github.com/LostMoonkin/ashare-volpulse) (98★ · TypeScript) `A股专属` — A 股盘中桌面悬浮窗（HUD）实时量能监控看板，追踪两市总成交额、核心指数与自选股放缩量异动。
+- [**LostMoonkin/ashare-volpulse**](https://github.com/LostMoonkin/ashare-volpulse) (100★ · TypeScript) `A股专属` — A 股盘中桌面悬浮窗（HUD）实时量能监控看板，追踪两市总成交额、核心指数与自选股放缩量异动。
 - [**rausmenolascina-png/ashare-quant-workbench**](https://github.com/rausmenolascina-png/ashare-quant-workbench) (7★ · Python) `A股专属` — A 股全链路辅助决策工作台，含上证多周期 MACD×布林裁判、全市场情绪温度计、D1→D2/D3 主线雷达与回测校准。
 - [**b2522/hot_tdx**](https://github.com/b2522/hot_tdx) (6★ · HTML) `A股专属` — 基于 Flask 的 A 股涨停板与热门题材数据抓取、存储与盘后复盘分析 Web 系统。
 
 ### 形态扫描与策略选股
 
 - ⭐ [**myhhub/stock**](https://github.com/myhhub/stock) (15.7k★ · Python) `A股专属` — 高星 A 股综合选股与分析系统，涵盖数据抓取、技术指标、筹码分布、K 线形态识别、策略回测与移动端展示。
-- ⭐ [**sngyai/Sequoia-X**](https://github.com/sngyai/Sequoia-X) (9.5k★ · Python) `A股专属` — A 股盘后自动技术形态选股系统，内置海龟法则、放量突破等多种经典形态扫描并支持飞书推送。
+- ⭐ [**sngyai/Sequoia-X**](https://github.com/sngyai/Sequoia-X) (9.6k★ · Python) `A股专属` — A 股盘后自动技术形态选股系统，内置海龟法则、放量突破等多种经典形态扫描并支持飞书推送。
 - [**pythonstock/stock**](https://github.com/pythonstock/stock) (7.9k★ · Python) `A股专属` — 老牌 Docker 化 Python A 股全栈数据抓取、技术指标筛选与 Web 看板系统。
 - [**benitoro/stockholm**](https://github.com/benitoro/stockholm) (1.5k★ · Python) `A股专属` — 经典的沪深 A 股历史数据抓取与选股策略批量测试框架。
 - [**SebastienZh/StockTradebyZ**](https://github.com/SebastienZh/StockTradebyZ) (1.4k★ · Python) `A股专属` — A 股半自动选股与 AI 看图复评工具：Tushare 拉日线 → 规则初选 → 导出 K 线图交由 Gemini 视觉打分。
 - [**DR-lin-eng/stock-scanner**](https://github.com/DR-lin-eng/stock-scanner) (1.2k★ · Python) `A股专属` — 结合量化条件扫描与大语言模型二次研判的开源 A 股选股扫描器。
-- [**ling-0729/KHunter**](https://github.com/ling-0729/KHunter) (858★ · Python) `A股专属` — 开箱即用的个人 A 股量化选股与交易系统，集数据管理、形态选股、择时、风控与回测验证于一体。
+- [**ling-0729/KHunter**](https://github.com/ling-0729/KHunter) (860★ · Python) `A股专属` — 开箱即用的个人 A 股量化选股与交易系统，集数据管理、形态选股、择时、风控与回测验证于一体。
 - [**wkingnet/stock-analysis**](https://github.com/wkingnet/stock-analysis) (818★ · Python) `A股专属` — 基于 Python 实现的 A 股常见形态、资金与基本面选股分析脚本集。
-- [**henrylin99/quantitative_analysis**](https://github.com/henrylin99/quantitative_analysis) (690★ · Python) `A股专属` — 零外部中间件依赖（Parquet + SQLite + React + Flask）的 A 股多因子选股、机器学习建模、回测与盘后预警系统。
-- [**Dzy-HW-XD/a-share-quant-selector**](https://github.com/Dzy-HW-XD/a-share-quant-selector) (520★ · Python) `A股专属` — 基于碗口反弹等经典技术形态的 A 股量化选股工具，带 Web 界面与钉钉推送通知。
+- [**henrylin99/quantitative_analysis**](https://github.com/henrylin99/quantitative_analysis) (691★ · Python) `A股专属` — 零外部中间件依赖（Parquet + SQLite + React + Flask）的 A 股多因子选股、机器学习建模、回测与盘后预警系统。
+- [**Dzy-HW-XD/a-share-quant-selector**](https://github.com/Dzy-HW-XD/a-share-quant-selector) (521★ · Python) `A股专属` — 基于碗口反弹等经典技术形态的 A 股量化选股工具，带 Web 界面与钉钉推送通知。
 - [**albert-feng/blade-fury**](https://github.com/albert-feng/blade-fury) (209★ · Python) `A股专属` — 基于统计计算与历史数据采集的轻量 A 股策略选股工具。
-- [**imdodd/AIStock4A**](https://github.com/imdodd/AIStock4A) (179★ · Python) `A股专属` — 内置温斯坦（Weinstein）四阶段理论的 A 股 AI 辅助工具，帮助识别大盘与板块筑底/上升/滞涨/下跌阶段并指导仓位。
+- [**imdodd/AIStock4A**](https://github.com/imdodd/AIStock4A) (183★ · Python) `A股专属` — 内置温斯坦（Weinstein）四阶段理论的 A 股 AI 辅助工具，帮助识别大盘与板块筑底/上升/滞涨/下跌阶段并指导仓位。
 - [**Theclues/TradeGenuis-box**](https://github.com/Theclues/TradeGenuis-box) (137★ · Python) `多市场含A股` — 面向 A 股与加密货币的箱体突破与震荡区间形态自动识别工具。
-- [**markmini1234/AJstock**](https://github.com/markmini1234/AJstock) (77★ · Python) `A股专属` — A 股正乖离趋势延续短线策略系统，基于 MA20/MA60 正乖离区间与成交额放量条件进行分层筛选。
+- [**markmini1234/AJstock**](https://github.com/markmini1234/AJstock) (79★ · Python) `A股专属` — A 股正乖离趋势延续短线策略系统，基于 MA20/MA60 正乖离区间与成交额放量条件进行分层筛选。
 - [**Shanvision-star/a-share-quant-selector-Stock**](https://github.com/Shanvision-star/a-share-quant-selector-Stock) (15★ · Python) `A股专属` — 在 a-share-quant-selector 基础上进行策略优化与参数改进的 A 股技术形态选股衍生版。
 - [**OuterCloud/tdx-quant**](https://github.com/OuterCloud/tdx-quant) (2★ · TypeScript) `A股专属` — 基于 FastAPI + React + PostgreSQL 的 4 层漏斗 A 股量化选股平台（基础过滤→趋势确认→量价择时→风控）。
 - [**mvpbaggio/chaogexuangu**](https://github.com/mvpbaggio/chaogexuangu) (2★ · Python) `A股专属` — 结合 Serenity 瓶颈投资法与 Python+AKShare 的 A 股漏斗选股工具链：全市场粗筛→财务拐点→精确终审→红队证伪。
@@ -409,12 +409,12 @@
 - ⭐ [**Vespa314/chan.py**](https://github.com/Vespa314/chan.py) (2.5k★ · Python) `多市场含A股` — 开放式 Python 缠论完整计算框架，支持形态学/动力学买卖点、多级别联立、区间套、可视化绘图与策略对接。
 - ⭐ [**yijixiuxin/chanlun-pro**](https://github.com/yijixiuxin/chanlun-pro) (1.1k★ · Python) `多市场含A股` — 基于缠论理论的开源量化行情分析与图表工具，支持股票、期货与数字货币多品种缠论画线与监控。
 - [**neil-pan-s/one-quant-doc**](https://github.com/neil-pan-s/one-quant-doc) (621★ · Python) `多市场含A股` — 缠论实时自动笔段画线、中枢标识与递归走势分析开源量化工具与说明文档。
-- [**JustinGongjj/chan-structure-workstation**](https://github.com/JustinGongjj/chan-structure-workstation) (586★ · JavaScript) `多市场含A股` — 零依赖确定性缠论结构计算引擎与多市场交互式交易工作台，直观展示笔段中枢与买卖点演化。
+- [**JustinGongjj/chan-structure-workstation**](https://github.com/JustinGongjj/chan-structure-workstation) (588★ · JavaScript) `多市场含A股` — 零依赖确定性缠论结构计算引擎与多市场交互式交易工作台，直观展示笔段中枢与买卖点演化。
 - [**stockServ/chzhshch-108-plus**](https://github.com/stockServ/chzhshch-108-plus) (374★ · JavaScript) `A股专属` — 《缠中说禅教你炒股票 108 课》开源加强版电子整理与注释项目。
-- [**chan2zen/rust-chan**](https://github.com/chan2zen/rust-chan) (369★ · Rust) `A股专属` — 使用 Rust 编写的高性能缠论通达信 DLL 插件，直接在通达信客户端主图实时绘制笔段与中枢。
+- [**chan2zen/rust-chan**](https://github.com/chan2zen/rust-chan) (370★ · Rust) `A股专属` — 使用 Rust 编写的高性能缠论通达信 DLL 插件，直接在通达信客户端主图实时绘制笔段与中枢。
 - [**gavfu/chzhshch-blog-site**](https://github.com/gavfu/chzhshch-blog-site) (322★ · HTML) `A股专属` — 缠中说禅博客全集开源归档站点，系统收录全网公开原文与回复，便于检索研读。
-- [**liverpooler001/chanlun-02**](https://github.com/liverpooler001/chanlun-02) (150★ · Python) `多市场含A股` — 严格对照《教你炒股票》108 课原文的可自检缠论引擎，完整实现包含处理（含停牌/除权断点）、分型、笔、线段、中枢、9 段升级与三类买卖点，附概念卡与 TradingView 指标。 *（实测注：内置全量不变量自检脚本（selfcheck.py）与停牌/除权边界断点防护，并逐条标注原著课次出处，工程严谨度高。）*
-- [**chanlunym666/chanlun-engine**](https://github.com/chanlunym666/chanlun-engine) (98★ · Rust) `A股专属` — Rust 全量开源的五级递归缠论主图与选股引擎，开箱适配 64 位通达信客户端，自动标注买卖点与递归本级选股。
+- [**liverpooler001/chanlun-02**](https://github.com/liverpooler001/chanlun-02) (159★ · Python) `多市场含A股` — 严格对照《教你炒股票》108 课原文的可自检缠论引擎，完整实现包含处理（含停牌/除权断点）、分型、笔、线段、中枢、9 段升级与三类买卖点，附概念卡与 TradingView 指标。 *（实测注：内置全量不变量自检脚本（selfcheck.py）与停牌/除权边界断点防护，并逐条标注原著课次出处，工程严谨度高。）*
+- [**chanlunym666/chanlun-engine**](https://github.com/chanlunym666/chanlun-engine) (100★ · Rust) `A股专属` — Rust 全量开源的五级递归缠论主图与选股引擎，开箱适配 64 位通达信客户端，自动标注买卖点与递归本级选股。
 - [**yescion/chanlun**](https://github.com/yescion/chanlun) (54★ · Python) `A股专属` — 轻量 Python 缠论分析引擎，支持笔/线段/中枢划分及逐 K 推送与批量计算。
 
 ### 可转债、基金与基本面工具
@@ -448,11 +448,11 @@
 - ⭐ [**dcajasn/Riskfolio-Lib**](https://github.com/dcajasn/Riskfolio-Lib) (4.7k★ · C++) `通用底座` — 功能极其完备的凸优化与风险预算组合管理库，支持 CVaR、回撤约束、因子风险平价与稳健估计。
 - ⭐ [**skfolio/skfolio**](https://github.com/skfolio/skfolio) (2.8k★ · Python) `通用底座` — 遵循 scikit-learn API 范式的现代 Python 组合优化与风险模型库，原生支持组合交叉验证、HRP、CVaR、因子模型与压力测试。
 - ⭐ [**cvxgrp/cvxportfolio**](https://github.com/cvxgrp/cvxportfolio) (1.3k★ · Python) `通用底座` — 斯坦福 Stephen Boyd 凸优化实验室开源的多期投资组合优化与交易成本感知回测库（基于 CVXPY）。
-- ⭐ [**stefan-jansen/pyfolio-reloaded**](https://github.com/stefan-jansen/pyfolio-reloaded) (640★ · Jupyter Notebook) `通用底座` — Quantopian 经典组合绩效与风险归因库 pyfolio 的现代活跃维护版，修复旧版与新版 Pandas/SciPy 兼容性问题。
+- ⭐ [**stefan-jansen/pyfolio-reloaded**](https://github.com/stefan-jansen/pyfolio-reloaded) (645★ · Jupyter Notebook) `通用底座` — Quantopian 经典组合绩效与风险归因库 pyfolio 的现代活跃维护版，修复旧版与新版 Pandas/SciPy 兼容性问题。
 - [**goldmansachs/gs-quant**](https://github.com/goldmansachs/gs-quant) (14.9k★ · Python) `通用底座` — 高盛开源的机构级量化金融 Python 工具包，涵盖衍生品定价、风险因子拆解与组合分析框架。
 - [**quantopian/pyfolio**](https://github.com/quantopian/pyfolio) (6.5k★ · Jupyter Notebook) `通用底座` — Quantopian 出品的经典投资组合绩效与风险归因分析库，与 Zipline/Alphalens 深度集成。
 - [**JerBouma/FinanceToolkit**](https://github.com/JerBouma/FinanceToolkit) (5.7k★ · Python) `通用底座` — 透明开源的财务比率与风险分析工具包，内置 1400+ 财务估值模型、杜邦分解、绩效与行业对比指标。
-- [**shashankvemuri/Finance**](https://github.com/shashankvemuri/Finance) (4.4k★ · Python) `通用底座` — 聚合技术指标、股票分析、基础回测与组合优化功能的综合 Python 金融脚本库。
+- [**shashankvemuri/Finance**](https://github.com/shashankvemuri/Finance) (4.5k★ · Python) `通用底座` — 聚合技术指标、股票分析、基础回测与组合优化功能的综合 Python 金融脚本库。
 - [**pmorissette/ffn**](https://github.com/pmorissette/ffn) (2.7k★ · Python) `通用底座` — 简洁优雅的 Python 金融绩效函数库，方便快速统计净值回撤、滚动相关性与组合权重表现。
 - [**avhz/RustQuant**](https://github.com/avhz/RustQuant) (1.9k★ · Rust) `通用底座` — 纯 Rust 编写的高性能量化金融计算库，涵盖自动微分、随机过程模拟、期权定价、时间序列与投资组合分析。
 - [**quantopian/empyrical**](https://github.com/quantopian/empyrical) (1.5k★ · Python) `通用底座` — 轻量标准金融风险与收益指标库（Sharpe/Sortino/Calmar/Alpha/Beta/MaxDD），为 pyfolio 与 zipline 底层依赖。
@@ -467,18 +467,18 @@
 
 ### 开源金融终端与行情大屏
 
-- ⭐ [**openbq-org/OpenBB**](https://github.com/openbq-org/OpenBB) (76.9k★ · Python) `通用底座` — 全球星标最高的开源金融数据与投研工作台平台，面向分析师、量化研究者与 AI Agent 提供统一工作区与扩展生态。
+- ⭐ [**openbq-org/OpenBB**](https://github.com/openbq-org/OpenBB) (77.0k★ · Python) `通用底座` — 全球星标最高的开源金融数据与投研工作台平台，面向分析师、量化研究者与 AI Agent 提供统一工作区与扩展生态。
 - ⭐ [**Fincept-Corporation/FinceptTerminal**](https://github.com/Fincept-Corporation/FinceptTerminal) (35.1k★ · C++) `通用底座` — 现代开源类彭博金融终端（C++ 驱动），提供市场分析、宏微观经济指标、投研模块与专业终端交互。
-- ⭐ [**RitOnchain/opentick**](https://github.com/RitOnchain/opentick) (1.5k★ · HTML) `外盘参考` — 基于 Anthropic Rattle 形式化验证语言编写的极轻量自托管开源 TradingView 替代终端：130 KB 单文件前端、约 8 MB 内存、零外部依赖，集成 K 线回放、11 种画线工具、L2 盘口与模拟交易。 *（实测注：单二进制 FROM scratch 部署，核心域类型经 AnTT 证明助手校验；原生默认内置离线模拟行情，浏览器演示直连 Binance，可通过 MarketDataProvider trait 扩展自定义行情源。）*
-- ⭐ [**theBigGavin/marketingdashboard**](https://github.com/theBigGavin/marketingdashboard) (760★ · TypeScript) `多市场含A股` — 面向金融与产业研究的一屏式实时行情大屏：A/港/美股指数、板块热点、主力资金流、美债商品、7×24 快讯与 AI 追踪。
+- ⭐ [**RitOnchain/opentick**](https://github.com/RitOnchain/opentick) (1.6k★ · HTML) `外盘参考` — 基于 Anthropic Rattle 形式化验证语言编写的极轻量自托管开源 TradingView 替代终端：130 KB 单文件前端、约 8 MB 内存、零外部依赖，集成 K 线回放、11 种画线工具、L2 盘口与模拟交易。 *（实测注：单二进制 FROM scratch 部署，核心域类型经 AnTT 证明助手校验；原生默认内置离线模拟行情，浏览器演示直连 Binance，可通过 MarketDataProvider trait 扩展自定义行情源。）*
+- ⭐ [**theBigGavin/marketingdashboard**](https://github.com/theBigGavin/marketingdashboard) (761★ · TypeScript) `多市场含A股` — 面向金融与产业研究的一屏式实时行情大屏：A/港/美股指数、板块热点、主力资金流、美债商品、7×24 快讯与 AI 追踪。
 - ⭐ [**Leaderxin/quant-desktop**](https://github.com/Leaderxin/quant-desktop) (133★ · Rust) `A股专属` — 基于 Tauri 2 + Rust 打造的跨平台零广告免注册 A 股实时行情桌面终端，支持自选股、分时、K 线与五档盘口，安装包极轻。
 - [**Open-Dev-Society/OpenStock**](https://github.com/Open-Dev-Society/OpenStock) (22.7k★ · TypeScript) `外盘参考` — 面向个人投资者的开源现代行情追踪与预警 Web 平台（Next.js + shadcn/ui），定位付费行情软件平替。
 - [**gloom-sh/gloomberb**](https://github.com/gloom-sh/gloomberb) (3.0k★ · TypeScript) `外盘参考` — 在命令行终端内运行的极客风类彭博金融终端（TUI），支持行情监控与持仓追踪。
 - [**ErTasselli/OpenTerminal**](https://github.com/ErTasselli/OpenTerminal) (2.6k★ · TypeScript) `外盘参考` — 完全基于免费公开行情源构建的终端风格交易看板，无需 API Key 与订阅费用。
 - [**feremabraz/bloomberg-terminal**](https://github.com/feremabraz/bloomberg-terminal) (1.8k★ · TypeScript) `外盘参考` — 集成 AI 分析与 Redis 缓存模拟的开源类彭博 Web 金融终端。
 - [**investbrainapp/investbrain**](https://github.com/investbrainapp/investbrain) (944★ · PHP) `外盘参考` — 支持自托管与 LLM 辅助的跨券商投资组合统一记账与净值监控平台。
-- [**nhovongoc0-max/trend-workbench**](https://github.com/nhovongoc0-max/trend-workbench) (617★ · TypeScript) `多市场含A股` — 支持 A 股、美股、加密与大宗商品的本地多周期趋势判断与多空方向复盘看盘工作台。
-- [**tradoor-terminal/tradoor**](https://github.com/tradoor-terminal/tradoor) (614★ · TypeScript) `外盘参考` — 浏览器内运行的高性能开源订单流交易终端，支持足迹图（Footprint）、TPO 市场轮廓与订单簿热力图。
+- [**nhovongoc0-max/trend-workbench**](https://github.com/nhovongoc0-max/trend-workbench) (622★ · TypeScript) `多市场含A股` — 支持 A 股、美股、加密与大宗商品的本地多周期趋势判断与多空方向复盘看盘工作台。
+- [**tradoor-terminal/tradoor**](https://github.com/tradoor-terminal/tradoor) (617★ · TypeScript) `外盘参考` — 浏览器内运行的高性能开源订单流交易终端，支持足迹图（Footprint）、TPO 市场轮廓与订单簿热力图。
 - [**kain26/SPX-Price-Action-Compass**](https://github.com/kain26/SPX-Price-Action-Compass) (97★ · TypeScript) `外盘参考` — 聚焦标普 500（SPX）价格行为结构与关键位的可视化罗盘看板。
 
 ### K 线图表与数据可视化底座
@@ -498,7 +498,7 @@
 - ⭐ [**sansan0/TrendRadar**](https://github.com/sansan0/TrendRadar) (64.8k★ · TypeScript) `多市场含A股` — AI 驱动的全网多平台舆情热点、RSS 与智能告警雷达，支持 MCP 接入，适合捕捉 A 股题材发酵信号。
 - ⭐ [**newsnext/newsnow**](https://github.com/newsnext/newsnow) (22.8k★ · TypeScript) `多市场含A股` — 设计优雅的实时全网与财经热榜聚合阅读器，支持财联社、华尔街见闻等多源快讯一站浏览。
 - ⭐ [**simonlin1212/investment-news**](https://github.com/simonlin1212/investment-news) (524★ · JavaScript) `A股专属` — 专为 A 股投资者打造的全球产业链资讯看板，将 100+ 权威外媒映射至 12 大 A 股赛道并用本地大模型每日提炼中文要点。
-- [**Thysrael/Horizon**](https://github.com/Thysrael/Horizon) (17.1k★ · Python) `通用底座` — 可定制的个人 AI 驱动新闻雷达与中英双语每日情报简报生成器，支持 MCP 集成。
+- [**Thysrael/Horizon**](https://github.com/Thysrael/Horizon) (18.2k★ · Python) `通用底座` — 可定制的个人 AI 驱动新闻雷达与中英双语每日情报简报生成器，支持 MCP 集成。
 
 ### 市场情绪与证券知识图谱
 
@@ -515,8 +515,8 @@
 - ⭐ [**je-suis-tm/quant-trading**](https://github.com/je-suis-tm/quant-trading) (11.5k★ · Python) `通用底座` — 高星经典 Python 量化策略代码大全，涵盖 CTA、配对交易、蒙特卡洛、形态识别与期权定价等独立实现。
 - ⭐ [**hugo2046/QuantsPlaybook**](https://github.com/hugo2046/QuantsPlaybook) (7.1k★ · Jupyter Notebook) `A股专属` — 国内最具口碑的券商金融工程研报开源复现仓库，覆盖择时、行业轮动、高频因子与资金流等大量实战代码。
 - ⭐ [**WAYLON/ashare-quant-strategies**](https://github.com/WAYLON/ashare-quant-strategies) (618★ · Python) `A股专属` — 收录 119 篇 A 股量化策略研究文章与配套 Python 代码的实战学习语料库。
-- [**suoha888/Trader-Archives**](https://github.com/suoha888/Trader-Archives) (849★ · HTML) `通用底座` — 公开收录全球顶级实战派交易员长文与思维模型的开源语料与认知大典。
-- [**brainbrick-trades/The-Quant-Trading-Vault**](https://github.com/brainbrick-trades/The-Quant-Trading-Vault) (417★ · Other) `通用底座` — 整理收录 5800+ 量化交易策略思路与公开资料的索引宝库。
+- [**suoha888/Trader-Archives**](https://github.com/suoha888/Trader-Archives) (852★ · HTML) `通用底座` — 公开收录全球顶级实战派交易员长文与思维模型的开源语料与认知大典。
+- [**brainbrick-trades/The-Quant-Trading-Vault**](https://github.com/brainbrick-trades/The-Quant-Trading-Vault) (419★ · Other) `通用底座` — 整理收录 5800+ 量化交易策略思路与公开资料的索引宝库。
 - [**chinobing/QuantInvest**](https://github.com/chinobing/QuantInvest) (83★ · Jupyter Notebook) `A股专属` — 以 Jupyter Notebook 呈现的 A 股市场微观现象统计、策略建模与量化杂谈实证代码集。
 
 ### 量化入门教材与开源书
@@ -542,11 +542,11 @@
 
 ### 权威 Awesome 导航索引
 
-- ⭐ [**wilsonfreitas/awesome-quant**](https://github.com/wilsonfreitas/awesome-quant) (31.7k★ · Python) `通用底座` — GitHub 历史最悠久、星标最高的全球量化金融开源库与工具精选总导航。
+- ⭐ [**wilsonfreitas/awesome-quant**](https://github.com/wilsonfreitas/awesome-quant) (31.8k★ · Python) `通用底座` — GitHub 历史最悠久、星标最高的全球量化金融开源库与工具精选总导航。
 - ⭐ [**paperswithbacktest/awesome-systematic-trading**](https://github.com/paperswithbacktest/awesome-systematic-trading) (16.7k★ · Python) `通用底座` — 系统化交易（Systematic Trading）精选资源导航，涵盖开源库、经典书籍、论文、博客与回测研究工具。
 - ⭐ [**LLMQuant/awesome-trading-agents**](https://github.com/LLMQuant/awesome-trading-agents) (1.1k★ · Other) `通用底座` — 专注 LLM 驱动交易智能体、金融 MCP Server 与 Agent Skills 的专题精选 Awesome 列表。
 - [**wangzhe3224/awesome-systematic-trading**](https://github.com/wangzhe3224/awesome-systematic-trading) (5.6k★ · HTML) `通用底座` — 涵盖股票、期货、外汇与加密资产的系统化量化交易开源库与数据源综合 Awesome 列表。
-- [**leoncuhk/awesome-quant-ai**](https://github.com/leoncuhk/awesome-quant-ai) (708★ · Jupyter Notebook) `通用底座` — 聚焦人工智能、大语言模型与强化学习在量化投资与交易策略中应用的论文与开源资源导航。
+- [**leoncuhk/awesome-quant-ai**](https://github.com/leoncuhk/awesome-quant-ai) (709★ · Jupyter Notebook) `通用底座` — 聚焦人工智能、大语言模型与强化学习在量化投资与交易策略中应用的论文与开源资源导航。
 
 ---
 
@@ -595,7 +595,7 @@
 
 ## 收录口径
 
-- 数据以仓库内 [`data/overrides.json`](data/overrides.json) 为唯一精校数据源（最近同步日期：2026-12-25），由 GitHub Actions 每日自动刷新项目健康度评分与星标趋势，每周自动扫描四轨道新品并生成候选 PR。
+- 数据以仓库内 [`data/overrides.json`](data/overrides.json) 为唯一精校数据源（最近同步日期：2026-12-26），由 GitHub Actions 每日自动刷新项目健康度评分与星标趋势，每周自动扫描四轨道新品并生成候选 PR。
 - 采用高纯度量化筛选口径，已剔除 10 个非量化专向或声明仅供娱乐的仓库，并通过 `A股专属 / 多市场含A股 / 通用底座 / 外盘参考` 四档标签明确适用边界。
 
 ## 本地开发与部署
