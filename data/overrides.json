@@ -4492,5 +4492,119 @@
     ],
     "featured": true,
     "note": "单二进制 FROM scratch 部署，核心域类型经 AnTT 证明助手校验；原生默认内置离线模拟行情，浏览器演示直连 Binance，可通过 MarketDataProvider trait 扩展自定义行情源。"
+  },
+  "ashareapi/ashareapi-python": {
+    "category": "skills-mcp",
+    "subcategory": "金融数据 MCP Server",
+    "market": "ashare",
+    "summary": "[待审] A股数据 API 官方 Python SDK —— 行情/K线/分时/财务/资金/龙虎榜/板块/因子选股/量化回测（40 端点，免费端点无需注册）｜Official Python SDK for the A-Share Data API —",
+    "tags": [
+      "Python",
+      "MCP",
+      "因子挖掘",
+      "A股"
+    ],
+    "featured": false
+  },
+  "jones2000/HQChart": {
+    "category": "data-feeds",
+    "subcategory": "通达信（TDX）协议与解析",
+    "market": "multi_ashare",
+    "summary": "[待审] HQChart - H5, 微信小程序 沪深/港股/数字货币/期货/美股 K线图(kline),走势图,缩放,拖拽,十字光标,画图工具,截图,筹码图. 分析家语法,通达信语法,(麦语法),第3方数据替换接口",
+    "tags": [
+      "JavaScript",
+      "量化开源"
+    ],
+    "featured": false
+  },
+  "zzhahn/a_stock_level2_data": {
+    "category": "factors-ml",
+    "subcategory": "因子库、清洗与自动化挖掘",
+    "market": "ashare",
+    "summary": "[待审] A股level2行情数据接口 level2行情 level2数据 level2接口 level2实时行情 L2实时行情 level2实时 L2实时 实时level2 实时L2 实时行情 level2行情数据 level2数据接口 股票lev",
+    "tags": [
+      "因子挖掘",
+      "A股"
+    ],
+    "featured": false
+  },
+  "lululu811/zettaranc-skill": {
+    "category": "skills-mcp",
+    "subcategory": "A 股量化与复盘 Skills",
+    "market": "ashare",
+    "summary": "[待审] 利润是市场给的，都是概率的事儿，谁也别吹牛逼",
+    "tags": [
+      "Python",
+      "A股"
+    ],
+    "featured": false
+  },
+  "questdb/questdb": {
+    "category": "backtest-engines",
+    "subcategory": "国际通用回测与执行引擎",
+    "market": "general",
+    "summary": "[待审] QuestDB is a high performance, open-source, time-series database",
+    "tags": [
+      "Java",
+      "量化开源"
+    ],
+    "featured": false
+  },
+  "North-hub32/confident-ai": {
+    "category": "data-feeds",
+    "subcategory": "通达信（TDX）协议与解析",
+    "market": "ashare",
+    "summary": "[待审] Confident AI; machine learning confidence calibration toolkit for Python; prediction scoring, uncertainty estimation and",
+    "tags": [
+      "Rust",
+      "A股"
+    ],
+    "featured": false
+  },
+  "initial-d/ml-quant-trading": {
+    "category": "factors-ml",
+    "subcategory": "因子库、清洗与自动化挖掘",
+    "market": "global_crypto",
+    "summary": "[待审] Reproducible PyTorch multi-factor research: 213 mask-aware factors, public-data validation, portfolio optimization, and ",
+    "tags": [
+      "Python",
+      "因子挖掘"
+    ],
+    "featured": false
+  },
+  "jeokeo011222/quantbot": {
+    "category": "factors-ml",
+    "subcategory": "因子库、清洗与自动化挖掘",
+    "market": "general",
+    "summary": "[待审] QuantBot（AI 量化机器人）的全量源码。基于 **Go+React + TypeScript + Vite** 构建，通过 **Wails** 与 Go 后端通信，提供 A 股量化交易的图形界面：六维判势、多因子选股、AI 智能体决",
+    "tags": [
+      "Go",
+      "多智能体",
+      "因子挖掘"
+    ],
+    "featured": false
+  },
+  "jangviktor-web/NiuCap": {
+    "category": "factors-ml",
+    "subcategory": "因子库、清洗与自动化挖掘",
+    "market": "ashare",
+    "summary": "[待审] 牛来选股面板 Niucap：本地自托管的 A 股量化看盘面板，覆盖选股、择时与复盘全流程。内置小白选股、25+ 策略选股、条件选股、实时行情（约3分钟刷新）、连板梯队、情绪周期、题材雷达、龙虎榜后验、双源快讯分析、策略回测（T+1约束/夏普",
+    "tags": [
+      "Python",
+      "因子挖掘",
+      "A股"
+    ],
+    "featured": false
+  },
+  "Barca0412/Introduction-to-Quantitative-Finance": {
+    "category": "skills-mcp",
+    "subcategory": "金融数据 MCP Server",
+    "market": "general",
+    "summary": "[待审] AI+金融开放平台：Agent 时代的金融数据基础设施。每天更新全球 AI × 金融论文与要闻，收录研报与复现代码、融资、监管和量化教程，Claude、ChatGPT 可直接查询。The financial data infrastruct",
+    "tags": [
+      "Python",
+      "MCP"
+    ],
+    "featured": false
   }
 }
